@@ -117,9 +117,17 @@ def save_map(amap: dict, root: str = ".") -> None:
     os.replace(tmp, path)
 
 
-def lookup(amap: dict, url: str):
+def lookup(amap: dict, url: str, entry_id: str = None):
+    """The archived_url for `url`. A record's `entry_overrides` maps an
+    entry id to its own capture: a page that lists many releases (Alibaba
+    Cloud's "newly released models") needs a capture taken after the
+    release an entry cites, while older entries keep the capture they have."""
     rec = amap.get(url)
     if isinstance(rec, dict):
+        if entry_id:
+            o = (rec.get("entry_overrides") or {}).get(entry_id)
+            if o and not check_archived_url(o, url):
+                return o
         a = rec.get("archived_url")
         if a and not check_archived_url(a, url):
             return a
@@ -134,21 +142,22 @@ def apply_to_entry(entry: dict, amap: dict) -> bool:
     snapshot (its link changed or became NOT_DISCLOSED) is dropped so the
     entry stays valid."""
     before = json.dumps(entry, sort_keys=True)
+    eid = entry.get("id")
     for s in entry.get("sources", []):
-        a = lookup(amap, s.get("url"))
+        a = lookup(amap, s.get("url"), eid)
         if a:
             s["archived_url"] = a
     for b in entry.get("benchmarks", []):
         p = b.get("provenance")
         if isinstance(p, dict):
-            a = lookup(amap, p.get("source_url"))
+            a = lookup(amap, p.get("source_url"), eid)
             if a:
                 p["archived_url"] = a
     links = entry.get("disclosure_links") or {}
     current = dict(entry.get("disclosure_archived") or {})
     disc = {}
     for artifact, link in links.items():
-        a = lookup(amap, link)
+        a = lookup(amap, link, eid)
         if a:
             disc[artifact] = a
         elif artifact in current and not check_archived_url(current[artifact], link):
@@ -412,6 +421,9 @@ def archive_urls(urls: dict, amap: dict, archiver: Archiver,
     for i, url in enumerate(todo, 1):
         rec = archiver.archive(url, urls[url])
         rec["checked"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+        prior = amap.get(url)
+        if isinstance(prior, dict) and prior.get("entry_overrides"):
+            rec["entry_overrides"] = prior["entry_overrides"]
         amap[url] = rec
         if on_result:
             on_result(i, len(todo), url, rec)

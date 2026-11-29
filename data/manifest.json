@@ -4,13 +4,13 @@
       "sha256": "3a8df9ae94e23e14003ca212c5aefe1be45edc5e708e2da2f6b71656e1962525"
     },
     "data/derived/site_meta.json": {
-      "sha256": "1107b3dd487b2ed90beada2df2201a18a24d61d5f59ba509d6767ffb07a565db"
+      "sha256": "c9499a319d60ad748b854e62e2255248f584aab780f71c87c3e7798b02a71f51"
     },
     "data/derived/views.json.gz": {
-      "sha256": "59165085152e91785035e9c9271f79496452341e469aea4d75cf84bc7d1edbb5"
+      "sha256": "81402ea5ec6699fe6888cdfba229f2f9e6b9cc97d35fc4ffeef747e145dd9871"
     }
   },
-  "entry_count": 378,
+  "entry_count": 382,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -310,7 +310,7 @@
       "sha256": "04d5870ebbe735146e756bdef47a5ce6490f741420b75f85b83981412504bc2c"
     },
     "data/entries/2026.json.gz": {
-      "count": 105,
+      "count": 109,
       "ids": [
         "zai--glm-4.7-flash",
         "alibaba-qwen--qwen3-max-thinking",
@@ -416,9 +416,13 @@
         "anthropic--claude-fable-5.2",
         "meta--muse-ember",
         "google-deepmind--gemini-4-carbon",
-        "google-deepmind--gemini-4-hydrogen"
+        "google-deepmind--gemini-4-hydrogen",
+        "alibaba-qwen--qwen4-max",
+        "openai--gpt-6.2-astra",
+        "openai--gpt-6.2-sol",
+        "google-deepmind--gemini-4-neon"
       ],
-      "sha256": "7600a88dc7f1cdaf4780062f373e0ad8f586334d0fe2aa53950fc55f3e3f5783"
+      "sha256": "b4c3b8969e7e15645f0f0e2896140fc6b155cb9fb01ee8ff0ee483ee7b8ba8b9"
     }
   },
   "schema_version": 1

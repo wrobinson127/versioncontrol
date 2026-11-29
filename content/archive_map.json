@@ -775,6 +775,11 @@
     "checked": "2026-11-18",
     "via": "existing"
   },
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/": {
+    "archived_url": "https://web.archive.org/web/20261128000004/https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "checked": "2026-11-29",
+    "via": "existing"
+  },
   "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/": {
     "archived_url": "https://web.archive.org/web/20260821215226/https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/",
     "checked": "2026-10-19",
@@ -1091,6 +1096,11 @@
   "https://deploymentsafety.openai.com/gpt-6-1-terra": {
     "archived_url": "https://web.archive.org/web/20261027111506/https://deploymentsafety.openai.com/gpt-6-1-terra",
     "checked": "2026-10-30",
+    "via": "existing"
+  },
+  "https://deploymentsafety.openai.com/gpt-6-2-astra-sol": {
+    "archived_url": "https://web.archive.org/web/20261121173636/https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+    "checked": "2026-11-29",
     "via": "existing"
   },
   "https://deploymentsafety.openai.com/gpt-6-astra": {
@@ -2631,6 +2641,11 @@
     "checked": "2026-10-30",
     "via": "existing"
   },
+  "https://openai.com/index/introducing-gpt-6-2-astra-sol/": {
+    "archived_url": "https://web.archive.org/web/20261129040906/https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "checked": "2026-11-29",
+    "via": "existing"
+  },
   "https://openai.com/index/introducing-gpt-6-sol-and-luna/": {
     "archived_url": "https://web.archive.org/web/20261010142331/https://openai.com/index/introducing-gpt-6-sol-and-luna/",
     "checked": "2026-10-19",
@@ -2980,6 +2995,11 @@
     "checked": "2026-11-18",
     "via": "existing"
   },
+  "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf": {
+    "archived_url": "https://web.archive.org/web/20261129212610/https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf",
+    "checked": "2026-11-29",
+    "via": "saved"
+  },
   "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Robotics-ER-1-6-Model-Card.pdf": {
     "archived_url": "https://web.archive.org/web/20260607135345/https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Robotics-ER-1-6-Model-Card.pdf",
     "checked": "2026-10-20",
@@ -3027,6 +3047,11 @@
   "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf": {
     "archived_url": "https://web.archive.org/web/20261118193113/https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf",
     "checked": "2026-11-18",
+    "via": "saved"
+  },
+  "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf": {
+    "archived_url": "https://web.archive.org/web/20261129212620/https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf",
+    "checked": "2026-11-29",
     "via": "saved"
   },
   "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf": {
@@ -3161,6 +3186,9 @@
   "https://www.alibabacloud.com/help/en/model-studio/newly-released-models": {
     "archived_url": "https://web.archive.org/web/20261013084113/https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
     "checked": "2026-10-19",
+    "entry_overrides": {
+      "alibaba-qwen--qwen4-max": "https://web.archive.org/web/20261117022330/https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+    },
     "via": "existing"
   },
   "https://www.alibabacloud.com/help/en/model-studio/qwen-omni": {
