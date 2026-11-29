@@ -108,11 +108,12 @@ REGISTRY = {
         "lab_domains": ["deepseek.com"],
         "epoch_names": ["DeepSeek"],
         "hf_handles": ["deepseek-ai"],
-        # /news returned 404 from 2026-11-23. Before that it served the docs
-        # home page, whose sidebar holds no post titles: 0 signals on every
-        # green night. DeepSeek has no news index; a news post renders the
-        # full News sidebar (every post, titled and dated), so the detector
-        # reads the latest post. If DeepSeek removes it, the 404 is loud.
+        # /news returns 404 from 2026-11-23. Before that it served a docs
+        # page whose sidebar held no post titles: 0 signals on every green
+        # night with logs (2026-10-20 to 2026-11-22). No news index page was
+        # found; a news post renders the full News sidebar (every post,
+        # titled and dated), so the detector reads the latest post (fetched
+        # 2026-11-29). If that post goes away, the 404 is loud.
         "news": {"kind": "html_diff",
                  "url": "https://api-docs.deepseek.com/news/news261113/"},
     },

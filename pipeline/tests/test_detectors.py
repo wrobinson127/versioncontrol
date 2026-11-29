@@ -122,7 +122,7 @@ def test_html_diff_deepseek_sidebar_titles_lose_their_dates():
     by_url = {s["url"]: s for s in signals}
     v41 = by_url["https://api-docs.deepseek.com/news/news260910/"]
     assert v41["model_hint"] == "DeepSeek-V4.1-Flash"
-    assert v41["date_hint"] == "2026-09-10"
+    assert v41["date_hint"] is None
     assert v41["title"] == "DeepSeek-V4.1-Flash Release"
     # Without the strip these hinted "Release 2026" and "DeepSeek-V3 2024".
     assert by_url["https://api-docs.deepseek.com/news/news260424/"]["model_hint"] == "DeepSeek-V4"
@@ -141,12 +141,12 @@ def test_html_diff_deepseek_known_models_are_not_candidates():
     assert [c["id"] for c in cands] == []
 
 
-def test_split_trailing_date_only_takes_a_real_trailing_date():
-    split = html_diff._split_trailing_date
-    assert split("GLM-5 Release 2026/1/9") == ("GLM-5 Release", "2026-01-09")
-    assert split("GLM-5 Release") == ("GLM-5 Release", None)
-    assert split("Released 2026/13/40") == ("Released 2026/13/40", None)
-    assert split("2026/04/24 DeepSeek-V4") == ("2026/04/24 DeepSeek-V4", None)
+def test_strip_trailing_date_only_takes_a_real_trailing_date():
+    strip = html_diff._strip_trailing_date
+    assert strip("GLM-5 Release 2026/1/9") == "GLM-5 Release"
+    assert strip("GLM-5 Release") == "GLM-5 Release"
+    assert strip("Released 2026/13/40") == "Released 2026/13/40"
+    assert strip("2026/04/24 DeepSeek-V4") == "2026/04/24 DeepSeek-V4"
 
 
 # ----------------------------------------------------------------- hf_orgs
