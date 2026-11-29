@@ -108,7 +108,13 @@ REGISTRY = {
         "lab_domains": ["deepseek.com"],
         "epoch_names": ["DeepSeek"],
         "hf_handles": ["deepseek-ai"],
-        "news": {"kind": "html_diff", "url": "https://api-docs.deepseek.com/news"},
+        # /news returned 404 from 2026-11-23. Before that it served the docs
+        # home page, whose sidebar holds no post titles: 0 signals on every
+        # green night. DeepSeek has no news index; a news post renders the
+        # full News sidebar (every post, titled and dated), so the detector
+        # reads the latest post. If DeepSeek removes it, the 404 is loud.
+        "news": {"kind": "html_diff",
+                 "url": "https://api-docs.deepseek.com/news/news261113/"},
     },
     "alibaba-qwen": {
         "country": "China",
@@ -237,10 +243,14 @@ EPOCH_CSV_URL = "https://epoch.ai/data/all_ai_models.csv"
 
 # Exact header retrieved 2026-07-16 (Phase 0 gate 1). The detector asserts
 # this pin against the live header and fails loudly on drift.
+# 2026-11-29: Epoch inserted "Active parameters" after "Notability criteria
+# notes" (drift first reported by the 2026-11-25 nightly). Nothing else moved;
+# the pipeline does not read the new column.
 EPOCH_EXPECTED_COLUMNS = [
     "Model", "Domain", "Task", "Organization", "Authors", "Publication date",
     "Reference", "Link", "Citations", "Notability criteria",
-    "Notability criteria notes", "Parameters", "Parameters notes",
+    "Notability criteria notes", "Active parameters", "Parameters",
+    "Parameters notes",
     "Training compute (FLOP)", "Training compute notes",
     "Training dataset size (total)", "Dataset size notes",
     "Training time (hours)", "Training time notes", "Training hardware",
