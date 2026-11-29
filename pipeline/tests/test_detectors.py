@@ -94,6 +94,61 @@ def test_html_diff_rejects_js_shell_loudly():
                               "https://www.moonshot.ai/blog")
 
 
+# SYNTHETIC, not a capture: the titles and hrefs are the News sidebar entries
+# WebFetch read from api-docs.deepseek.com/news/news261113/ on 2026-11-29
+# (a subset), wrapped in minimal markup. Raw HTML was not captured.
+_DEEPSEEK_SIDEBAR = [
+    ("/news/news261113/", "DeepSeek Full-Suite App API Release 2026/11/13"),
+    ("/news/news261017/", "DeepSeek-V4.1-Flash-1017 Release 2026/10/17"),
+    ("/news/news260910/", "DeepSeek-V4.1-Flash Release 2026/09/10"),
+    ("/news/news260424/", "DeepSeek-V4 Preview Release 2026/04/24"),
+    ("/news/news250120/", "DeepSeek-R1 Release 2025/01/20"),
+    ("/news/news250115/", "DeepSeek APP 2025/01/15"),
+    ("/news/news1226/", "Introducing DeepSeek-V3 2024/12/26"),
+    ("/news/news0725/", "New API Features 2024/07/25"),
+    ("/quick_start/pricing", "Models & Pricing"),
+]
+
+
+def _deepseek_page() -> bytes:
+    links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in _DEEPSEEK_SIDEBAR)
+    pad = "<!-- " + "x" * html_diff.MIN_INDEX_BYTES + " -->"
+    return f"<html><body><nav>{links}</nav>{pad}</body></html>".encode()
+
+
+def test_html_diff_deepseek_sidebar_titles_lose_their_dates():
+    base = config.REGISTRY["deepseek"]["news"]["url"]
+    signals = html_diff.parse_index("deepseek", _deepseek_page(), base)
+    by_url = {s["url"]: s for s in signals}
+    v41 = by_url["https://api-docs.deepseek.com/news/news260910/"]
+    assert v41["model_hint"] == "DeepSeek-V4.1-Flash"
+    assert v41["date_hint"] is None
+    assert v41["title"] == "DeepSeek-V4.1-Flash Release"
+    # Without the strip these hinted "Release 2026" and "DeepSeek-V3 2024".
+    assert by_url["https://api-docs.deepseek.com/news/news260424/"]["model_hint"] == "DeepSeek-V4"
+    assert by_url["https://api-docs.deepseek.com/news/news1226/"]["model_hint"] == "DeepSeek-V3"
+    hints = {s["model_hint"] for s in signals}
+    assert not any("2024" in h or "2025" in h or "2026" in h for h in hints)
+    # Non-model posts no longer pass the release test once the date is gone.
+    for url in ("news261113/", "news250115/", "news0725/"):
+        assert "https://api-docs.deepseek.com/news/" + url not in by_url
+
+
+def test_html_diff_deepseek_known_models_are_not_candidates():
+    base = config.REGISTRY["deepseek"]["news"]["url"]
+    signals = html_diff.parse_index("deepseek", _deepseek_page(), base)
+    cands = correlate.correlate(signals, store.read_entries(), set())
+    assert [c["id"] for c in cands] == []
+
+
+def test_strip_trailing_date_only_takes_a_real_trailing_date():
+    strip = html_diff._strip_trailing_date
+    assert strip("GLM-5 Release 2026/1/9") == "GLM-5 Release"
+    assert strip("GLM-5 Release") == "GLM-5 Release"
+    assert strip("Released 2026/13/40") == "Released 2026/13/40"
+    assert strip("2026/04/24 DeepSeek-V4") == "2026/04/24 DeepSeek-V4"
+
+
 # ----------------------------------------------------------------- hf_orgs
 
 def test_hf_parses_real_zai_listing():
@@ -137,6 +192,27 @@ def test_epoch_schema_drift_fails_loudly():
     bad = _epoch_csv([]).replace("Training power draw (W)", "Power draw")
     with pytest.raises(RuntimeError, match="drift"):
         epoch.parse_csv(bad, 14, CAPTURE_DATE)
+
+
+def test_epoch_pin_holds_active_parameters_where_epoch_put_it():
+    # Epoch inserted the column after "Notability criteria notes" (live
+    # header read 2026-11-29); the pin must match it exactly, in order.
+    cols = config.EPOCH_EXPECTED_COLUMNS
+    i = cols.index("Active parameters")
+    assert cols[i - 1] == "Notability criteria notes"
+    assert cols[i + 1] == "Parameters"
+    epoch.check_schema(list(cols))
+
+
+def test_epoch_pre_2026_11_header_is_drift_now():
+    old = [c for c in config.EPOCH_EXPECTED_COLUMNS if c != "Active parameters"]
+    with pytest.raises(RuntimeError, match="dropped=\\['Active parameters'\\]"):
+        epoch.check_schema(old)
+
+
+def test_epoch_another_new_column_still_fails_loudly():
+    with pytest.raises(RuntimeError, match="added=\\['Something new'\\]"):
+        epoch.check_schema(config.EPOCH_EXPECTED_COLUMNS + ["Something new"])
 
 
 def test_epoch_detects_recent_registry_rows_only():
