@@ -3186,6 +3186,9 @@
   "https://www.alibabacloud.com/help/en/model-studio/newly-released-models": {
     "archived_url": "https://web.archive.org/web/20261013084113/https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
     "checked": "2026-10-19",
+    "entry_overrides": {
+      "alibaba-qwen--qwen4-max": "https://web.archive.org/web/20261117022330/https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+    },
     "via": "existing"
   },
   "https://www.alibabacloud.com/help/en/model-studio/qwen-omni": {

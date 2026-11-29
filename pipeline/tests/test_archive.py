@@ -455,3 +455,46 @@ def test_cli_apply_and_report(tmp_path, capsys):
     capsys.readouterr()
     assert archive.main(["--root", root, "--report"]) == 0
     assert "::warning" not in capsys.readouterr().out
+
+
+# ------------------------------------------------------------ per-entry overrides
+
+def test_entry_override_applies_only_to_its_entry():
+    url = "https://lab.example/releases"
+    old = "https://web.archive.org/web/20261013084113/" + url
+    new = "https://web.archive.org/web/20261117022330/" + url
+    amap = {url: {"archived_url": old,
+                  "entry_overrides": {"lab--new-model": new}}}
+    assert archive.lookup(amap, url) == old
+    assert archive.lookup(amap, url, "lab--old-model") == old
+    assert archive.lookup(amap, url, "lab--new-model") == new
+    e_new = {"id": "lab--new-model",
+             "sources": [{"kind": "lab_announcement", "url": url}]}
+    e_old = {"id": "lab--old-model",
+             "sources": [{"kind": "lab_announcement", "url": url}]}
+    archive.apply_to_entry(e_new, amap)
+    archive.apply_to_entry(e_old, amap)
+    assert e_new["sources"][0]["archived_url"] == new
+    assert e_old["sources"][0]["archived_url"] == old
+
+
+def test_malformed_entry_override_falls_back():
+    url = "https://lab.example/releases"
+    old = "https://web.archive.org/web/20261013084113/" + url
+    amap = {url: {"archived_url": old,
+                  "entry_overrides": {"lab--x": "https://example.com/not-a-snapshot"}}}
+    assert archive.lookup(amap, url, "lab--x") == old
+
+
+def test_retry_keeps_entry_overrides():
+    url = "https://lab.example/releases"
+    new = "https://web.archive.org/web/20261117022330/" + url
+    amap = {url: {"archived_url": None, "reason": "x",
+                  "entry_overrides": {"lab--new-model": new}}}
+
+    class Fake:
+        def archive(self, u, d):
+            return {"archived_url": None, "reason": "still down"}
+
+    archive.archive_urls({url: "2026-11-29"}, amap, Fake(), retry_failed=True)
+    assert amap[url]["entry_overrides"] == {"lab--new-model": new}

@@ -422,7 +422,7 @@
         "openai--gpt-6.2-sol",
         "google-deepmind--gemini-4-neon"
       ],
-      "sha256": "df426f72cce8372a4189874bdcd1d637ca796c49467368419282b4e3bc4ef123"
+      "sha256": "b4c3b8969e7e15645f0f0e2896140fc6b155cb9fb01ee8ff0ee483ee7b8ba8b9"
     }
   },
   "schema_version": 1
