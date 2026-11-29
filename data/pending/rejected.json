@@ -827,5 +827,21 @@
     "urls": [
       "https://x.ai/news/grok-bot-1-0"
     ]
+  },
+  {
+    "id": "openai--gpt-6.2",
+    "reason": "Duplicate slug from the same announcement as openai--gpt-6.2-astra and openai--gpt-6.2-sol. The page uses GPT-6.2 only as the family label. Precedent openai--gpt-6.1. Walker, weekly list 2026-11-23, answered 2026-11-29.",
+    "rejected_on": "2026-11-29",
+    "urls": [
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol"
+    ]
+  },
+  {
+    "id": "mistral--pixtral-large-2502",
+    "reason": "Not a November 2026 release: a new OpenRouter catalog listing of a version AWS announced on Bedrock on 2025-04-08. Pixtral Large is on record as mistral--pixtral-large (2024-11-18); no Mistral page was found for 25.02. Precedent xai--github-copilot-grok-4.5. Walker, weekly list 2026-11-23, answered 2026-11-29.",
+    "rejected_on": "2026-11-29",
+    "urls": [
+      "https://openrouter.ai/mistralai/pixtral-large-2502"
+    ]
   }
 ]
