@@ -1,0 +1,45 @@
+{
+  "announcement_url": "https://api-docs.deepseek.com/news/news250325/",
+  "confidence": 1,
+  "date_hint": null,
+  "detected_on": "2026-11-30",
+  "detectors": [
+    "html_diff"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2025-03-25",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-11-30",
+      "source_url": "https://api-docs.deepseek.com/news/news250325/"
+    },
+    "model_name": "DeepSeek-V3-0324",
+    "organization": "DeepSeek, Inc.",
+    "summary": "DeepSeek, Inc. released DeepSeek-V3-0324 on 2025-03-25, according to its changelog entry. DeepSeek reports improvements in reasoning, front-end development, and tool use, and states that API usage is unchanged. The models are released under the MIT License, and open-source weights are linked from Hugging Face. The announcement reports no benchmark figures.",
+    "unpinned_claims": []
+  },
+  "id": "deepseek--deepseek-v3-0324",
+  "model_hints": [
+    "DeepSeek-V3-0324"
+  ],
+  "org": "deepseek",
+  "signals": [
+    {
+      "date_hint": null,
+      "detector": "html_diff",
+      "model_hint": "DeepSeek-V3-0324",
+      "org": "deepseek",
+      "title": "DeepSeek-V3-0324 Release",
+      "url": "https://api-docs.deepseek.com/news/news250325/"
+    }
+  ],
+  "status": "pending-review"
+}
