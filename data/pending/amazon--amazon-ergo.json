@@ -1,0 +1,70 @@
+{
+  "announcement_url": "https://www.aboutamazon.com/amazon-ergo",
+  "confidence": 1,
+  "date_hint": "2026-12-01",
+  "detected_on": "2026-12-03",
+  "detectors": [
+    "epoch"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2026-12-01",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-03",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    "model_name": "Amazon Ergo",
+    "organization": "Amazon (Amazon Frontier Model Research)",
+    "summary": "Amazon Frontier Model Research released Amazon Ergo, an agentic reasoning model, as fully open weights, which Amazon says lets users run it on their own hardware or customize it with their own data. Amazon reports benchmark numbers for DeepSWE, FrontierSWE v2, Terminal-Bench 4.0, FMR-Bench, AutomationBench-AA, and Terminal-Bench Science 0.1. Amazon also reports average time of 14.3 minutes and cost of $1.41 per task on AI SWE, compared with Kimi K3.1 Pro.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "DeepSWE",
+        "value": "74.2%"
+      },
+      {
+        "benchmark_as_stated": "FrontierSWE v2",
+        "value": "31.5%"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench 4.0",
+        "value": "46.2%"
+      },
+      {
+        "benchmark_as_stated": "FMR-Bench",
+        "value": "65.4"
+      },
+      {
+        "benchmark_as_stated": "AutomationBench-AA",
+        "value": "70.0"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench Science 0.1",
+        "value": "21.3"
+      }
+    ]
+  },
+  "id": "amazon--amazon-ergo",
+  "model_hints": [
+    "Amazon Ergo"
+  ],
+  "org": "amazon",
+  "signals": [
+    {
+      "date_hint": "2026-12-01",
+      "detector": "epoch",
+      "model_hint": "Amazon Ergo",
+      "org": "amazon",
+      "title": "Amazon Ergo",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    }
+  ],
+  "status": "pending-review"
+}
