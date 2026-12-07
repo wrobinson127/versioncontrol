@@ -1,0 +1,45 @@
+{
+  "announcement_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano-vllm",
+  "confidence": 1,
+  "date_hint": "2026-12-04",
+  "detected_on": "2026-12-07",
+  "detectors": [
+    "hf_orgs"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": null,
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-07",
+      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano-vllm"
+    },
+    "model_name": "Cohere Transcribe 2 Nano for vLLM",
+    "organization": "Cohere Labs",
+    "summary": "Cohere Labs released Cohere Transcribe 2 Nano for vLLM, a repackaging of the Cohere Transcribe 2 Nano speech recognition model with the same weights in a layout vLLM reads. Cohere Labs states the repository is licensed under Apache 2.0 and hosted on Hugging Face. It states that the full model card, benchmark results, technical report, and transformers usage are in the separate CohereLabs/cohere-transcribe-2.0-nano repository. The page lists 14 languages and gives vLLM Docker serving instructions. No benchmark figures appear in this announcement.",
+    "unpinned_claims": []
+  },
+  "id": "cohere--cohere-transcribe-2.0-nano-vllm",
+  "model_hints": [
+    "cohere-transcribe-2.0-nano-vllm"
+  ],
+  "org": "cohere",
+  "signals": [
+    {
+      "date_hint": "2026-12-04",
+      "detector": "hf_orgs",
+      "model_hint": "cohere-transcribe-2.0-nano-vllm",
+      "org": "cohere",
+      "title": "CohereLabs/cohere-transcribe-2.0-nano-vllm",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano-vllm"
+    }
+  ],
+  "status": "pending-review"
+}

@@ -1,0 +1,45 @@
+{
+  "announcement_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm",
+  "confidence": 1,
+  "date_hint": "2026-12-04",
+  "detected_on": "2026-12-07",
+  "detectors": [
+    "hf_orgs"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": null,
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-07",
+      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm"
+    },
+    "model_name": "Cohere Transcribe 2 for vLLM",
+    "organization": "Cohere Labs",
+    "summary": "Cohere Labs released Cohere Transcribe 2 for vLLM on Hugging Face under the Apache 2.0 license. The repository holds the Cohere Transcribe 2 weights repackaged in the layout vLLM reads. Cohere Labs reports no benchmark figures in this repository and refers readers to the CohereLabs/cohere-transcribe-2.0 repository for the full model card, benchmark results, technical report, and transformers usage. The announcement describes running a vLLM Docker server and sending transcription requests, including word-timestamp output. The repository lists 14 languages.",
+    "unpinned_claims": []
+  },
+  "id": "cohere--cohere-transcribe-2.0-vllm",
+  "model_hints": [
+    "cohere-transcribe-2.0-vllm"
+  ],
+  "org": "cohere",
+  "signals": [
+    {
+      "date_hint": "2026-12-04",
+      "detector": "hf_orgs",
+      "model_hint": "cohere-transcribe-2.0-vllm",
+      "org": "cohere",
+      "title": "CohereLabs/cohere-transcribe-2.0-vllm",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm"
+    }
+  ],
+  "status": "pending-review"
+}
