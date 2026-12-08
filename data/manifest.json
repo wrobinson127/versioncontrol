@@ -4,13 +4,13 @@
       "sha256": "3a8df9ae94e23e14003ca212c5aefe1be45edc5e708e2da2f6b71656e1962525"
     },
     "data/derived/site_meta.json": {
-      "sha256": "c9499a319d60ad748b854e62e2255248f584aab780f71c87c3e7798b02a71f51"
+      "sha256": "9765eb853af972077c83b6668b557ddf62bd20dca418594b8f40aa38749d8cb4"
     },
     "data/derived/views.json.gz": {
-      "sha256": "81402ea5ec6699fe6888cdfba229f2f9e6b9cc97d35fc4ffeef747e145dd9871"
+      "sha256": "e1cb15f80d1743311a916acda34addc690ebc42071f8a2965aef914bb7dd3f26"
     }
   },
-  "entry_count": 382,
+  "entry_count": 387,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -73,7 +73,7 @@
       "sha256": "e199b11ebb3b6095b31a7a885e666d4deba8b2784f78b81af896fac75e1d5900"
     },
     "data/entries/2024.json.gz": {
-      "count": 96,
+      "count": 97,
       "ids": [
         "deepseek--deepseekmoe-16b",
         "zai--glm-4",
@@ -165,6 +165,7 @@
         "amazon--amazon-nova-pro",
         "openai--o1",
         "meta--llama-3.3-70b",
+        "deepseek--deepseek-v2.5-1210",
         "google-deepmind--gemini-2.0-flash",
         "google-deepmind--gemini-2.0-pro",
         "google-deepmind--gemini-2.0-flash-thinking",
@@ -172,7 +173,7 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "407ceeb038468281c0f4f8c33b33c2e2f338603e3c3fe1301a04a5ac452a7201"
+      "sha256": "ab34f0b1df9f1f6de291c5f17d50cfb7ee5185114d85ccec670f200ee334e455"
     },
     "data/entries/2025.json.gz": {
       "count": 129,
@@ -310,7 +311,7 @@
       "sha256": "04d5870ebbe735146e756bdef47a5ce6490f741420b75f85b83981412504bc2c"
     },
     "data/entries/2026.json.gz": {
-      "count": 109,
+      "count": 113,
       "ids": [
         "zai--glm-4.7-flash",
         "alibaba-qwen--qwen3-max-thinking",
@@ -420,9 +421,13 @@
         "alibaba-qwen--qwen4-max",
         "openai--gpt-6.2-astra",
         "openai--gpt-6.2-sol",
-        "google-deepmind--gemini-4-neon"
+        "google-deepmind--gemini-4-neon",
+        "zai--glm-5.4",
+        "mistral--mistral-multimodal-embed",
+        "amazon--amazon-ergo",
+        "google-deepmind--medgemma-2"
       ],
-      "sha256": "b4c3b8969e7e15645f0f0e2896140fc6b155cb9fb01ee8ff0ee483ee7b8ba8b9"
+      "sha256": "9f98be7bd949bb51dbf5d0fd93669955ea55e6057bc84be54eea239a56739688"
     }
   },
   "schema_version": 1

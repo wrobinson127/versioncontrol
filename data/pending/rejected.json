@@ -843,5 +843,61 @@
     "urls": [
       "https://openrouter.ai/mistralai/pixtral-large-2502"
     ]
+  },
+  {
+    "id": "amazon--ergo-1.0",
+    "reason": "OpenRouter id for the model recorded as amazon--amazon-ergo; folded in. Precedent mistral--mistral-large-4-0.",
+    "rejected_on": "2026-12-08",
+    "urls": [
+      "https://openrouter.ai/amazon/ergo-1.0"
+    ]
+  },
+  {
+    "id": "mistral--engineering-glm-5.4",
+    "reason": "Hosting announcement for another lab's model (Z.ai GLM-5.4), tagged Third-party on the page. Precedent xai--github-copilot-grok-4.5.",
+    "rejected_on": "2026-12-08",
+    "urls": [
+      "https://mistral.ai/news/glm-5-4/"
+    ]
+  },
+  {
+    "id": "google-deepmind--medgemma-2-e4b",
+    "reason": "Second size from the same post and the same model card as google-deepmind--medgemma-2; folded in. Precedent cohere--tiny-aya-en-thinker.",
+    "rejected_on": "2026-12-08",
+    "urls": [
+      "https://huggingface.co/google/medgemma-2-E4B-it"
+    ]
+  },
+  {
+    "id": "google-deepmind--cellgemma-e4b",
+    "reason": "A Gemma 4 E4B fine-tune that returns ranked gene symbols; its card calls it a non-conversational model. No language output in the tracked sense. Precedents google-deepmind--diarizationlm-gemma-4-e4b-v1 and mistral--timestral.",
+    "rejected_on": "2026-12-08",
+    "urls": [
+      "https://huggingface.co/google/cellgemma-e4b"
+    ]
+  },
+  {
+    "id": "mistral--1.2b",
+    "reason": "Slug drawn from the parameter count in the Mistral Multimodal Embed post; same event as mistral--mistral-multimodal-embed. Precedent mistral--209m.",
+    "rejected_on": "2026-12-08",
+    "urls": [
+      "https://mistral.ai/news/mistral-multimodal-embed/"
+    ]
+  },
+  {
+    "id": "deepseek--deepseek-r1-0528",
+    "reason": "Already on record as deepseek--deepseek-r1-may-2025 (2025-05-28), which cites the same Hugging Face repo.",
+    "rejected_on": "2026-12-08",
+    "urls": [
+      "https://api-docs.deepseek.com/news/news250528/"
+    ]
+  },
+  {
+    "id": "deepseek--deepseek-v3-0324",
+    "reason": "Already on record as deepseek--deepseek-v3-mar-2025, which cites the same Hugging Face repo.",
+    "rejected_on": "2026-12-08",
+    "urls": [
+      "https://api-docs.deepseek.com/news/news250325/"
+    ]
   }
 ]
