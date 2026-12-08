@@ -25,10 +25,10 @@
       "usd": 0.021051
     },
     "2026-12": {
-      "calls": 12,
-      "input_tokens": 69540,
-      "output_tokens": 32515,
-      "usd": 0.023213
+      "calls": 16,
+      "input_tokens": 88944,
+      "output_tokens": 36635,
+      "usd": 0.027214
     }
   }
 }

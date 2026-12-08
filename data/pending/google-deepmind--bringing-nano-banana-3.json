@@ -1,0 +1,45 @@
+{
+  "announcement_url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/",
+  "confidence": 1,
+  "date_hint": "2026-12-08",
+  "detected_on": "2026-12-08",
+  "detectors": [
+    "rss"
+  ],
+  "draft_entry": {
+    "availability_class": "public_service",
+    "benchmarks": [],
+    "date": "2026-12-08",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-08",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/"
+    },
+    "model_name": "Nano Banana 3",
+    "organization": "Google",
+    "summary": "Google reports releasing Nano Banana 3 in Google Flow on December 8, 2026, alongside a new image editor and eight Flow Tools. Google states that Nano Banana 3 is rolling out on web and mobile where Google Flow is available, while the image editor and Flow Tools are web-only, with additional capabilities for Google AI Pro and Ultra subscribers. Google lists features including up to 14 reference images, transparent PNG output, 1K or 2K generation, upscaling up to 8K, and layer extraction. The announcement includes no benchmark figures.",
+    "unpinned_claims": []
+  },
+  "id": "google-deepmind--bringing-nano-banana-3",
+  "model_hints": [
+    "Bringing Nano Banana 3"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2026-12-08",
+      "detector": "rss",
+      "model_hint": "Bringing Nano Banana 3",
+      "org": "google-deepmind",
+      "title": "Bringing Nano Banana 3 to Google Flow",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/"
+    }
+  ],
+  "status": "pending-review"
+}
