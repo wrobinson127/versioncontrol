@@ -122,6 +122,12 @@
     "checked": "2026-10-20",
     "via": "existing"
   },
+  "https://api-docs.deepseek.com/news/news1210/": {
+    "archived_url": "https://web.archive.org/web/20261117222104/https://api-docs.deepseek.com/news/news1210/",
+    "checked": "2026-12-08",
+    "found_by": "cdx",
+    "via": "existing"
+  },
   "https://api-docs.deepseek.com/news/news250120": {
     "archived_url": "https://web.archive.org/web/20260810200453/https://api-docs.deepseek.com/news/news250120",
     "checked": "2026-10-19",
@@ -795,6 +801,11 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://blog.google/innovation-and-ai/technology/health/medgemma-2/": {
+    "archived_url": "https://web.archive.org/web/20261206061514/https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+    "checked": "2026-12-08",
+    "via": "existing"
+  },
   "https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/": {
     "archived_url": "https://web.archive.org/web/20261013182229/https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/",
     "checked": "2026-10-19",
@@ -1128,6 +1139,11 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card": {
+    "archived_url": "https://web.archive.org/web/20261208015504/https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+    "checked": "2026-12-08",
+    "via": "saved"
+  },
   "https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy": {
     "archived_url": "https://web.archive.org/web/20260510150951/https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy",
     "checked": "2026-10-20",
@@ -1172,6 +1188,11 @@
   "https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini": {
     "archived_url": "https://web.archive.org/web/20261102162544/https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini",
     "checked": "2026-11-12",
+    "via": "existing"
+  },
+  "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html": {
+    "archived_url": "https://web.archive.org/web/20261207000118/https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+    "checked": "2026-12-08",
     "via": "existing"
   },
   "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html": {
@@ -1252,6 +1273,11 @@
   "https://docs.x.ai/developers/models": {
     "archived_url": "https://web.archive.org/web/20260822171706/https://docs.x.ai/developers/models",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://docs.z.ai/guides/llm/glm-5.4": {
+    "archived_url": "https://web.archive.org/web/20261203180537/https://docs.z.ai/guides/llm/glm-5.4",
+    "checked": "2026-12-08",
     "via": "existing"
   },
   "https://example.com/3.6-flash-model-card": {
@@ -1462,6 +1488,16 @@
   "https://huggingface.co/Alibaba-NLP/gte-modernbert-base": {
     "archived_url": "https://web.archive.org/web/20260830053953/https://huggingface.co/Alibaba-NLP/gte-modernbert-base",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://huggingface.co/Amazon-FMR/Ergo": {
+    "archived_url": "https://web.archive.org/web/20261207165656/https://huggingface.co/Amazon-FMR/Ergo",
+    "checked": "2026-12-08",
+    "via": "existing"
+  },
+  "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md": {
+    "archived_url": "https://web.archive.org/web/20261203183841/https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+    "checked": "2026-12-08",
     "via": "existing"
   },
   "https://huggingface.co/CohereForAI/aya-expanse-32b?ref=cohere-ai.ghost.io": {
@@ -1821,6 +1857,11 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://huggingface.co/deepseek-ai/DeepSeek-V2.5-1210": {
+    "archived_url": "https://web.archive.org/web/20261202221849/https://huggingface.co/deepseek-ai/DeepSeek-V2.5-1210",
+    "checked": "2026-12-08",
+    "via": "existing"
+  },
   "https://huggingface.co/deepseek-ai/DeepSeek-V3": {
     "archived_url": "https://web.archive.org/web/20260824142547/https://huggingface.co/deepseek-ai/DeepSeek-V3",
     "checked": "2026-10-19",
@@ -1980,6 +2021,16 @@
     "found_by": "cdx",
     "via": "existing"
   },
+  "https://huggingface.co/google/medgemma-2-26B-A4B-it": {
+    "archived_url": "https://web.archive.org/web/20261207041817/https://huggingface.co/google/medgemma-2-26B-A4B-it",
+    "checked": "2026-12-08",
+    "via": "existing"
+  },
+  "https://huggingface.co/google/medgemma-2-E4B-it": {
+    "archived_url": "https://web.archive.org/web/20261204025752/https://huggingface.co/google/medgemma-2-E4B-it",
+    "checked": "2026-12-08",
+    "via": "existing"
+  },
   "https://huggingface.co/google/medgemma-27b-text-it": {
     "archived_url": "https://web.archive.org/web/20260915215220/https://huggingface.co/google/medgemma-27b-text-it",
     "checked": "2026-10-20",
@@ -2115,6 +2166,16 @@
   "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B": {
     "archived_url": "https://web.archive.org/web/20260714165123/https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://huggingface.co/mistralai/Mistral-Multimodal-Embed": {
+    "archived_url": "https://web.archive.org/web/20261208015332/https://huggingface.co/mistralai/Mistral-Multimodal-Embed",
+    "checked": "2026-12-08",
+    "via": "saved"
+  },
+  "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B": {
+    "archived_url": "https://web.archive.org/web/20261208015332/https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+    "checked": "2026-12-08",
     "via": "existing"
   },
   "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407": {
@@ -2432,6 +2493,11 @@
   "https://mistral.ai/news/mistral-moderation": {
     "archived_url": "https://web.archive.org/web/20260824192940/https://mistral.ai/news/mistral-moderation",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://mistral.ai/news/mistral-multimodal-embed/": {
+    "archived_url": "https://web.archive.org/web/20261207225437/https://mistral.ai/news/mistral-multimodal-embed/",
+    "checked": "2026-12-08",
     "via": "existing"
   },
   "https://mistral.ai/news/mistral-nemo/": {
@@ -3160,6 +3226,11 @@
     "found_by": "cdx",
     "via": "existing"
   },
+  "https://www.aboutamazon.com/amazon-ergo": {
+    "archived_url": "https://web.archive.org/web/20261207000904/https://www.aboutamazon.com/amazon-ergo",
+    "checked": "2026-12-08",
+    "via": "existing"
+  },
   "https://www.alibabacloud.com/blog/alibaba-cloud-launches-tongyi-qianwen-2-0-and-industry-specific-models-to-support-customers-reap-benefits-of-generative-ai_600526": {
     "archived_url": "https://web.archive.org/web/20260308173533/https://www.alibabacloud.com/blog/alibaba-cloud-launches-tongyi-qianwen-2-0-and-industry-specific-models-to-support-customers-reap-benefits-of-generative-ai_600526",
     "checked": "2026-10-19",
@@ -3201,6 +3272,11 @@
     "archived_url": "https://web.archive.org/web/20260102000051/https://www.alibabacloud.com/help/en/model-studio/qwq",
     "checked": "2026-10-19",
     "found_by": "cdx",
+    "via": "existing"
+  },
+  "https://www.alphaxiv.org/abs/2611.clipstral-mistral-multimodal-embed-1b": {
+    "archived_url": "https://web.archive.org/web/20261203101459/https://www.alphaxiv.org/abs/2611.clipstral-mistral-multimodal-embed-1b",
+    "checked": "2026-12-08",
     "via": "existing"
   },
   "https://www.amazon.science/publications/amazon-nova-2-multimodal-reasoning-and-generation-models": {
@@ -3720,6 +3796,11 @@
     "archived_url": "https://web.archive.org/web/20260824201147/https://z.ai/blog/glm-5.3",
     "checked": "2026-10-19",
     "found_by": "cdx",
+    "via": "existing"
+  },
+  "https://z.ai/blog/glm-5.4": {
+    "archived_url": "https://web.archive.org/web/20261205013034/https://z.ai/blog/glm-5.4",
+    "checked": "2026-12-08",
     "via": "existing"
   },
   "https://zhipuai.cn/en/devday": {

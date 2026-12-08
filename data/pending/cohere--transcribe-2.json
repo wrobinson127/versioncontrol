@@ -1,0 +1,110 @@
+{
+  "announcement_url": "https://cohere.com/blog/transcribe-2",
+  "confidence": 1,
+  "date_hint": null,
+  "detected_on": "2026-12-07",
+  "detectors": [
+    "html_diff"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2026-12-07",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-07",
+      "source_url": "https://cohere.com/blog/transcribe-2"
+    },
+    "model_name": "Cohere Transcribe 2",
+    "organization": "Cohere",
+    "summary": "Cohere released Cohere Transcribe 2, a 2B-parameter open-weight speech recognition model, and Transcribe 2 Nano, a 450M-parameter variant, on 2026-12-07. Both are released under Apache 2.0 with weights on Hugging Face and are also accessible through the Cohere API and Model Vault. Cohere reports a 4.39% word error rate on seven English datasets and 2.99% across 14 FLEURS languages. Cohere also reports word-level timestamps, automatic language detection, and verbatim or clean transcription modes.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "Hugging Face Open ASR Leaderboard, English (7-dataset average)",
+        "value": "4.39%"
+      },
+      {
+        "benchmark_as_stated": "Hugging Face Open ASR Leaderboard, six European languages (Av.)",
+        "value": "2.55"
+      },
+      {
+        "benchmark_as_stated": "FLEURS (average WER across 14 languages)",
+        "value": "2.99%"
+      },
+      {
+        "benchmark_as_stated": "Open Universal Arabic ASR Leaderboard",
+        "value": "19.96%"
+      },
+      {
+        "benchmark_as_stated": "CHiME-6",
+        "value": "13.26"
+      },
+      {
+        "benchmark_as_stated": "URGENT 2024",
+        "value": "6.76"
+      },
+      {
+        "benchmark_as_stated": "Voices-in-the-Wild-Bench",
+        "value": "4.86"
+      },
+      {
+        "benchmark_as_stated": "Far-Field ASR Leaderboard",
+        "value": "2.21 percentage point lead"
+      },
+      {
+        "benchmark_as_stated": "Long-form transcription (six long-form English datasets)",
+        "value": "7.77%"
+      },
+      {
+        "benchmark_as_stated": "EdAcc",
+        "value": "11.99"
+      },
+      {
+        "benchmark_as_stated": "Monsoon en-IN",
+        "value": "2.81"
+      },
+      {
+        "benchmark_as_stated": "CS-FLEURS",
+        "value": "21.16"
+      },
+      {
+        "benchmark_as_stated": "SwitchLingua",
+        "value": "7.05"
+      },
+      {
+        "benchmark_as_stated": "Transcribe 2 Nano, Hugging Face Open ASR Leaderboard, English",
+        "value": "5.22%"
+      },
+      {
+        "benchmark_as_stated": "Transcribe 2 Nano, Open Universal Arabic ASR Leaderboard",
+        "value": "22.29%"
+      },
+      {
+        "benchmark_as_stated": "Transcribe 2 Nano, long-form transcription (six long-form English datasets)",
+        "value": "8.20%"
+      }
+    ]
+  },
+  "id": "cohere--transcribe-2",
+  "model_hints": [
+    "Transcribe 2"
+  ],
+  "org": "cohere",
+  "signals": [
+    {
+      "date_hint": null,
+      "detector": "html_diff",
+      "model_hint": "Transcribe 2",
+      "org": "cohere",
+      "title": "Introducing Transcribe 2 — the new frontier for open-weight speech recognition More accurate, nuanced audio transcription that runs wherever you need it. Now available in Nano for greater speed and flexibility. Dec 07, 2026 8 min read",
+      "url": "https://cohere.com/blog/transcribe-2"
+    }
+  ],
+  "status": "pending-review"
+}

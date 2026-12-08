@@ -1,0 +1,118 @@
+{
+  "announcement_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+  "confidence": 1,
+  "date_hint": "2026-12-04",
+  "detected_on": "2026-12-07",
+  "detectors": [
+    "hf_orgs"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": null,
+    "disclosure_links": {
+      "model_card": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-07",
+      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+    },
+    "model_name": "cohere-transcribe-2.0-nano",
+    "organization": "Cohere and Cohere Labs",
+    "summary": "Cohere and Cohere Labs released cohere-transcribe-2.0-nano, an open-weight 450M-parameter speech recognition model for 14 languages under the Apache 2.0 license, with word-level timestamps and forced alignment. The lab reports a lower average error rate across 14 languages than its previous release, cohere-transcribe-03-2026, with a quarter of the parameters. The lab also reports English, multilingual, far-field, and word-timestamp results, and throughput of 8,120 RTFx on one H100 with vLLM for long audio.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "Open ASR Leaderboard, all 9 sets",
+        "value": "5.77"
+      },
+      {
+        "benchmark_as_stated": "Open ASR Leaderboard, 7 public sets",
+        "value": "5.22"
+      },
+      {
+        "benchmark_as_stated": "Far-field ASR Leaderboard",
+        "value": "12.95"
+      },
+      {
+        "benchmark_as_stated": "Long-form, 6 sets",
+        "value": "8.20"
+      },
+      {
+        "benchmark_as_stated": "CHiME-6, far-field conversations",
+        "value": "14.92"
+      },
+      {
+        "benchmark_as_stated": "EdAcc, accented English",
+        "value": "12.84"
+      },
+      {
+        "benchmark_as_stated": "Voices in the Wild (VITW), 8 conditions",
+        "value": "5.57"
+      },
+      {
+        "benchmark_as_stated": "FLEURS, 14 languages (CER for zh, ja, ko)",
+        "value": "4.51"
+      },
+      {
+        "benchmark_as_stated": "Open Universal Arabic ASR Leaderboard",
+        "value": "22.29"
+      },
+      {
+        "benchmark_as_stated": "SwitchLingua code-switching, 8 languages with English",
+        "value": "14.91"
+      },
+      {
+        "benchmark_as_stated": "HushBench, clips with any output (%)",
+        "value": "0.61"
+      },
+      {
+        "benchmark_as_stated": "Nyra Verbatim Speech, English disfluency F1 (%)",
+        "value": "84.42"
+      },
+      {
+        "benchmark_as_stated": "FA-Bench leaderboard, forced alignment (20 ms)",
+        "value": "71.4"
+      },
+      {
+        "benchmark_as_stated": "FA-Bench leaderboard, timing its own transcripts (20 ms)",
+        "value": "68.5"
+      },
+      {
+        "benchmark_as_stated": "Nyra Speech Timing Benchmark, forced alignment (50 ms)",
+        "value": "83.4"
+      },
+      {
+        "benchmark_as_stated": "Nyra Speech Timing Benchmark, timing its own transcripts (50 ms)",
+        "value": "80.1"
+      },
+      {
+        "benchmark_as_stated": "vLLM on one H100, long audio",
+        "value": "8,120"
+      },
+      {
+        "benchmark_as_stated": "vLLM on one H100, long audio with word timestamps",
+        "value": "6,115"
+      }
+    ]
+  },
+  "id": "cohere--cohere-transcribe-2.0-nano",
+  "model_hints": [
+    "cohere-transcribe-2.0-nano"
+  ],
+  "org": "cohere",
+  "signals": [
+    {
+      "date_hint": "2026-12-04",
+      "detector": "hf_orgs",
+      "model_hint": "cohere-transcribe-2.0-nano",
+      "org": "cohere",
+      "title": "CohereLabs/cohere-transcribe-2.0-nano",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+    }
+  ],
+  "status": "pending-review"
+}
