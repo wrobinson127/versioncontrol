@@ -29,7 +29,7 @@ import re
 import zipfile
 from collections import Counter
 
-from . import archive, config, lint_voice, store, validate
+from . import archive, config, lint_voice, settings, store, validate
 
 HUB_URL = "https://epoch.ai/benchmarks"
 HUB_FILES = {
@@ -562,7 +562,40 @@ def _stamp_candidates(stamp, entry_date: str) -> list:
     return dates
 
 
-def attach_hub_numbers(entries: list, hub_rows: list) -> int:
+_EFFORT_RANK = {"low": 0, "medium": 1, "high": 2, "xhigh": 3, "max": 4}
+
+
+def _choose_run(runs: list, pref) -> tuple:
+    """Pick one run from those matched to an entry and benchmark (already in
+    plainest-first order). Returns (row, reason).
+
+    Runs of a pre-release version are dropped when a released-model run
+    exists. Then: the run at the lab's own stated setting; else the run
+    already published; else, for a score new to the site, the highest
+    effort run; else (no run carries an effort level) the plainest run."""
+    released = [r for r in runs if "pre-release" not in r["slug"].lower()]
+    runs = released or runs
+    pref = pref or {}
+    lvl = pref.get("lab_level")
+    if lvl:
+        for r in runs:
+            if settings.ind_setting(r["slug"])[0] == lvl:
+                return r, "lab_setting"
+    pub = pref.get("published")
+    if pub:
+        for r in runs:
+            if r["slug"] == pub:
+                return r, "published"
+    ranked = [(settings.ind_setting(r["slug"])[0], r) for r in runs]
+    ranked = [(_EFFORT_RANK[l], r) for l, r in ranked if l in _EFFORT_RANK]
+    if ranked:
+        top = max(k for k, _ in ranked)
+        return next(r for k, r in ranked if k == top), "highest_effort"
+    return runs[0], "plainest_unranked"
+
+
+def attach_hub_numbers(entries: list, hub_rows: list, prefer: dict = None,
+                       choices: dict = None) -> int:
     """Attach INDEPENDENT numbers to entries, revision-aware.
 
     Matching: the hub slug's core must equal the entry's model slug (probes
@@ -572,6 +605,14 @@ def attach_hub_numbers(entries: list, hub_rows: list) -> int:
     of the entry's date, which routes snapshot evals (gpt-4o-2024-11-20,
     deepseek-v3-0324) to the matching revision entry rather than the
     original release. Undated slugs attach to the earliest matching release.
+
+    Choosing among several runs for one entry and benchmark: `prefer` maps
+    (entry id, benchmark) to {"lab_level": ..., "published": ...}. A run
+    whose effort level matches the setting the lab used for its own claim
+    wins; failing that, the run already published (same run id); failing
+    that, the highest-effort run; failing that, the plainest slug, then the
+    most recent run. Pre-release runs lose to any released-model run. `choices`, if given,
+    receives (entry id, benchmark) -> (reason, number of runs).
 
     Returns the count of entries that received at least one number.
     """
@@ -620,11 +661,14 @@ def attach_hub_numbers(entries: list, hub_rows: list) -> int:
             target = best[1]
 
         key = (target["id"], row["benchmark"])
-        # Prefer the least-decorated slug for an entry+benchmark; the sort
-        # above (shortest slug first) makes the first hit the plainest run.
-        if key in picked:
-            continue
-        picked[key] = True
+        # Every run that lands here is kept in the sort order above, so the
+        # first one is the plainest; _choose_run applies the tie-break.
+        picked.setdefault(key, (target, []))[1].append(row)
+
+    for key, (target, runs) in picked.items():
+        row, reason = _choose_run(runs, (prefer or {}).get(key))
+        if choices is not None:
+            choices[key] = (reason, len(runs))
         num = {
             "benchmark": row["benchmark"],
             "value": row["value"],
