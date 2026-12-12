@@ -49,3 +49,13 @@ Findings from the research pass that affect how to read the cells: OpenAI publis
 - **Predecessor chains are heuristic** (same organization, same coarse model family, nearest earlier entry; 105 of 292 entries are chained). A wrong chain can suppress or misdirect a delta chip but can never fabricate a comparison: delta computation independently requires identical benchmark, version, and provenance class, and refuses everything else.
 - **Meta's announcement surfaces block scripted fetches** (HTTP 400, verified 2026-07-16), so Meta entries lean entirely on Epoch data.
 - Epoch's `Link` field is empty on some recent rows; affected entries carry the Epoch dataset as their only source until the nightly pipeline or the content pass adds the lab's own link.
+
+## Refreshing the scores
+
+Independent scores refresh without rebuilding the record. Download `benchmark_data.zip` from Epoch's own page (https://epoch.ai/benchmarks/use-this-data) into a new empty folder outside the repo, then run, with `DATE` the download date:
+
+```
+python -m pipeline.refresh_scores --hub-zip DIR/benchmark_data.zip --retrieval-date DATE --report DIR/scores_report.json && python -m pipeline.build_story
+```
+
+It replaces each existing entry's `INDEPENDENT` numbers using the backfill's own matching and run-selection rules, keeps lab-reported numbers and every other field, adds no entries, and rebuilds the derived views. The report lists every new, changed and dropped score; read it before committing. A full re-run of `backfill` against a new models CSV is a different job: it replaces nightly and manual entries that share an Epoch id, and needs its own ruling.
