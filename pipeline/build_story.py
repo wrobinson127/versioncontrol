@@ -400,6 +400,7 @@ _cap_dir = _moved(_cap_vals[0], _cap_vals[-1])
 _LEVEL = {"low": 0, "medium": 1, "high": 2, "xhigh": 3, "max": 4}
 _lab_hi = [p for p in PAIRS if p["lab"] > p["ind"]]
 _set_higher = bool(SET_DIFF) and all(_LEVEL[p["lab_lvl"]] > _LEVEL[p["ind_lvl"]] for p in SET_DIFF)
+_GAPS = "so that gap includes" if len(SET_DIFF) == 1 else "so those gaps include"
 _SET_WORDS = "the lab ran a higher reasoning setting than Epoch" if _set_higher else "the lab and Epoch ran different reasoning settings"
 # With no settings difference left, say so, so the step still names settings.
 _SAME_SENT = ("" if SET_DIFF or not SET_SAME else
@@ -408,7 +409,7 @@ _SAME_SENT = ("" if SET_DIFF or not SET_SAME else
               + ". ")
 DIV_NOTE = (f"{near} of the {len(PAIRS)} pairs sit within a single point. "
             + (f"In {nword(len(SET_DIFF))} ({_join_and([esc(p['model']) for p in SET_DIFF])}) {_SET_WORDS}, "
-               f"so those gaps include a settings difference. " if SET_DIFF else _SAME_SENT)
+               f"{_GAPS} a settings difference. " if SET_DIFF else _SAME_SENT)
             + f"With so few pairs this is not a test of whether labs overstate. Both numbers are kept; neither is averaged.")
 PAIRS_LEAD = (f"{n_pair_models} releases were graded twice on the same benchmark: once by the releasing lab, "
               f"once by Epoch. ")
@@ -478,7 +479,7 @@ STEP3 = (f"<p>{SWE_NOTE}</p>"
 H4 = (f"The lab's score is above Epoch's in all {nword(len(PAIRS))} pairs" if len(_lab_hi) == len(PAIRS)
       else f"The lab's score is above Epoch's in {nword(len(_lab_hi))} of {nword(len(PAIRS))} pairs")
 STEP4 = ((f"<p>In {nword(len(SET_DIFF))} ({_join_and([esc(p['model']) for p in SET_DIFF])}) {_SET_WORDS}, "
-          f"so those gaps include a settings difference.</p>" if SET_DIFF
+          f"{_GAPS} a settings difference.</p>" if SET_DIFF
           else (f"<p>{_SAME_SENT.strip()}</p>" if _SAME_SENT else ""))
          + f"<p>{_cap(nword(len(PAIRS)))} pairs from recent releases cannot test whether labs overstate.</p>")
 
