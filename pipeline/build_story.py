@@ -161,6 +161,13 @@ def nword(n):
 N_LABS = len(REG)
 SCOPE_T = f"Every release from {nword(N_LABS)} tracked labs since ChatGPT"
 
+# The hero states a finding: the first and the last complete calendar years
+# on record, read from the cadence view. The record starts on 2022-11-30, so
+# its first year is partial; the year of AS_OF is still running.
+_full_years = sorted(int(y) for y in yearly if min(map(int, yearly)) < int(y) < int(AS_OF[:4]))
+HERO_HEAD = (f"The {nword(N_LABS)} labs we track went from {yearly[str(_full_years[0])]} releases "
+             f"in {_full_years[0]} to {yearly[str(_full_years[-1])]} in {_full_years[-1]}.")
+
 
 def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
@@ -632,8 +639,8 @@ MAIN = f"""<main id="main" class="story" tabindex="-1">
 <div class="steps">
 <header class="hero-step" data-step="0">
 <div class="hero-text" id="hero-text">
-<h1 class="hero-head" id="hed">A public registry of AI model releases.</h1>
-<p class="hero-count">From ChatGPT to {AS_OF}: {_n_total} releases from {nword(N_LABS)} tracked labs, one mark each.</p>
+<h1 class="hero-head" id="hed">{HERO_HEAD}</h1>
+<p class="hero-count">From ChatGPT to now: {_n_total} releases from {nword(N_LABS)} tracked labs, one mark each.</p>
 <p class="hero-act"><a class="btn btn-primary" href="#findings">Skip the charts</a></p>
 </div>
 </header>
