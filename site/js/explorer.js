@@ -31,16 +31,17 @@
     COLS = [
       { k: "model", label: "Model", w: 268, sort: function (e) { return e.model_name.toLowerCase(); }, f: { type: "text", key: "model", ph: "Filter names", aria: "Filter by model name" } },
       { k: "lab", label: "Lab", w: 156, sort: function (e) { return e._orgName.toLowerCase(); }, f: { type: "select", key: "lab", aria: "Filter by lab", o: [["", "All labs"]].concat(CR.ORG_ORDER.map(function (o) { return [o, CR.ORG_NAMES[o]]; })) } },
+      /* the disclosure record as compact marks beside the name, as on the lab cards; the word is in the title and for screen readers */
+      { k: "sc", label: "System card", w: 108, mark: true, disc: "system_card", sort: function (e) { return discSort(e, "system_card"); }, f: { type: "select", key: "sc", aria: "Filter by system card", o: DISC_OPTS } },
+      { k: "mc", label: "Model card", w: 108, mark: true, disc: "model_card", sort: function (e) { return discSort(e, "model_card"); }, f: { type: "select", key: "mc", aria: "Filter by model card", o: DISC_OPTS } },
+      { k: "up", label: "Usage policy", w: 108, mark: true, disc: "usage_policy", sort: function (e) { return discSort(e, "usage_policy"); }, f: { type: "select", key: "up", aria: "Filter by usage policy", o: DISC_OPTS } },
+      { k: "pa", label: "Paper", w: 108, mark: true, disc: "paper", sort: function (e) { return discSort(e, "paper"); }, f: { type: "select", key: "pa", aria: "Filter by paper", o: DISC_OPTS } },
       { k: "date", label: "Date", w: 112, num: true, sort: function (e) { return e.date; }, f: { type: "select", key: "year", aria: "Filter by year", o: [["", "All years"]].concat(years) } },
       { k: "type", label: "Type", w: 104, sort: function (e) { return e.entry_type; }, f: { type: "select", key: "type", aria: "Filter by entry type. A revision is an update to a model already on record.", title: CR.REVISION_GLOSS, o: [["", "All"], ["release", "Release"], ["revision", "Revision (an update to a model already on record)"]] } },
       { k: "avail", label: "Availability", w: 136, sort: function (e) { return e.availability_class; }, f: { type: "select", key: "avail", aria: "Filter by availability", o: [["", "All"], ["open_weights", "Open weights"], ["public_api", "Public API"], ["public_service", "Public service"]] } },
       { k: "country", label: "Country", w: 132, sort: function (e) { return e._country; }, f: { type: "select", key: "country", aria: "Filter by the country of the lab's parent company", o: [["", "All"]].concat(countries.map(function (c) { return [c, c]; })) } },
       { k: "gpqa", label: "GPQA Diamond", w: 216, num: true, sort: function (e) { return scoreSort(e, "gpqa-diamond"); }, f: { type: "select", key: "gpqa", aria: "Filter by GPQA Diamond score", o: SCORE_OPTS } },
       { k: "swe", label: "SWE-Bench Verified", w: 216, num: true, sort: function (e) { return scoreSort(e, "swe-bench-verified"); }, f: { type: "select", key: "swe", aria: "Filter by SWE-Bench Verified score", o: SCORE_OPTS } },
-      { k: "sc", label: "System card", w: 228, disc: "system_card", sort: function (e) { return discSort(e, "system_card"); }, f: { type: "select", key: "sc", aria: "Filter by system card", o: DISC_OPTS } },
-      { k: "mc", label: "Model card", w: 152, disc: "model_card", sort: function (e) { return discSort(e, "model_card"); }, f: { type: "select", key: "mc", aria: "Filter by model card", o: DISC_OPTS } },
-      { k: "up", label: "Usage policy", w: 152, disc: "usage_policy", sort: function (e) { return discSort(e, "usage_policy"); }, f: { type: "select", key: "up", aria: "Filter by usage policy", o: DISC_OPTS } },
-      { k: "pa", label: "Paper", w: 152, disc: "paper", sort: function (e) { return discSort(e, "paper"); }, f: { type: "select", key: "pa", aria: "Filter by paper", o: DISC_OPTS } },
       { k: "params", label: "Parameters", w: 120, num: true, sort: function (e) { return typeof e.parameters === "number" ? e.parameters : -1; }, f: { type: "select", key: "params", aria: "Filter by parameter count", o: [["", "Any"], ["count", "Count on record"], ["none", "No count on record"]] } },
       { k: "origin", label: "Origin", w: 176, sort: function (e) { return e.origin; }, f: { type: "select", key: "origin", aria: "Filter by how the entry reached the record", o: [["", "Any"], ["backfill-epoch", "From Epoch AI data"], ["nightly-pipeline", "Nightly detection"], ["manual", "Recorded by hand"]] } }
     ];
@@ -165,7 +166,7 @@
   }
   function discCell(e, slot) {
     var st = e._disc[slot];
-    return '<span class="dc dc-' + st + '" title="' + esc(CR.DISC_TITLES[st]) + '">' + CR.discGlyph(st, 10) + "<span>" + CR.DISC_WORDS[st] + "</span></span>";
+    return '<span class="dc dc-' + st + '" title="' + esc(CR.DISC_WORDS[st] + ". " + CR.DISC_TITLES[st]) + '">' + CR.discGlyph(st, 10) + '<span class="sr">' + CR.DISC_WORDS[st] + "</span></span>";
   }
   function cell(c, e) {
     switch (c.k) {
@@ -282,7 +283,7 @@
             (e.variants && e.variants.length ? '<span class="rv-n" title="Variants: ' + esc(e.variants.join(", ")) + '">+' + e.variants.length + "</span>" : "") +
             (e._retracted ? ' <span class="tag-retracted">retracted</span>' : "") + "</th>";
         } else {
-          h += '<td class="' + (c.num ? "n" : "") + '">' + cell(c, e) + "</td>";
+          h += '<td class="' + (c.num ? "n" : c.mark ? "mk" : "") + '">' + cell(c, e) + "</td>";
         }
       });
       h += "</tr>";
@@ -565,6 +566,8 @@
         { group: "Actions", rank: 32, title: "Show releases with a system card on record", run: function () { F.type = "release"; F.sc = "disclosed"; update(true); } }];
     });
     buildHead();
+    /* the key to the compact disclosure marks */
+    $("#ex-legend").innerHTML = ["disclosed", "not_disclosed", "not_researched"].map(function (s) { return '<span class="lg-item">' + CR.discGlyph(s, 9) + " " + CR.DISC_WORDS[s] + "</span>"; }).join("");
     buildControls();
     placeControls();
     wireGrid(); wireInspector(); wireToolbar();
