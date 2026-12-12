@@ -55,7 +55,7 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function hash(i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
-  var FONT_H = "600 13px 'Mona Sans', system-ui, sans-serif", FONT_B = "400 12.5px 'Mona Sans', system-ui, sans-serif";
+  var FONT_H = "600 13px 'Mona Sans', system-ui, sans-serif", FONT_B = "400 13px 'Mona Sans', system-ui, sans-serif";
   function measure(t, font) { mctx.font = font; return mctx.measureText(t).width * 1.04; }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function isoWeek(d) {
@@ -249,6 +249,24 @@
     var lw = narrow ? 0 : Math.min(220, (r.x1 - r.x0) * 0.26);
     var px0 = r.x0 + lw + (narrow ? 6 : 24), px1 = r.x1 - (narrow ? 64 : 24);
     var xs = function (v) { return px0 + (v - lo) / (hi - lo) * (px1 - px0); };
+    /* the value and gap labels written right of each pair must end inside
+       the region; on a narrow desktop the plot gives up the room they need */
+    if (!narrow) {
+      for (var pass = 0; pass < 3; pass++) {
+        var over = 0;
+        S.pairs.forEach(function (p) {
+          var a = Math.min(xs(p.ind.value), xs(p.lab.value)), b = Math.max(xs(p.ind.value), xs(p.lab.value));
+          var hiT = p.lab.value < p.ind.value ? "IND " + p.ind.value : "LAB " + p.lab.value;
+          if (b - a < 4) { hiT = "LAB " + p.lab.value + ", IND " + p.ind.value; }
+          var gap = Math.round((p.lab.value - p.ind.value) * 10) / 10;
+          var end = b + 11 + measure(hiT, FONT_B);
+          if (b - a < 40) { end += 8 + measure("gap +" + Math.abs(gap).toFixed(1), FONT_H); }
+          over = Math.max(over, end - r.x1);
+        });
+        if (over <= 0) { break; }
+        px1 -= over + 2;
+      }
+    }
     var top = r.y0 + (narrow ? 44 : 64), foot = narrow ? 8 : 24;
     var rowH = Math.min(narrow ? 62 : 92, (r.y1 - foot - top) / Math.max(1, n)), rad = narrow ? 5 : 6.5;
     var rowsGeo = S.pairs.map(function (p, j) { return { y: top + rowH * (j + (narrow ? 0.56 : 0.42)), p: p }; });
@@ -513,13 +531,21 @@
   function ov4() {
     var r = R[4], g = geo[4], s = "", n = S.pairs.length;
     /* the decode: shape and tag carry provenance, the colour repeats it */
-    var lx = narrow ? r.x0 : g.px0, ly = g.top - (narrow ? 34 : 46);
-    [["lab", narrow ? "LAB: the lab" : "LAB: reported by the lab"], ["ind", narrow ? "IND: Epoch" : "IND: measured by Epoch AI"]].forEach(function (it) {
+    var lx0 = narrow ? r.x0 : g.px0, lx = lx0, ly = g.top - (narrow ? 34 : 46);
+    var gapW = narrow ? "gap: lab minus Epoch" : "Gap: the lab's number minus Epoch's";
+    var items = [["lab", narrow ? "LAB: the lab" : "LAB: reported by the lab"], ["ind", narrow ? "IND: Epoch" : "IND: measured by Epoch AI"]];
+    var tot = measure(gapW, FONT_B);
+    items.forEach(function (it) { tot += 15 + measure(it[1], FONT_B) + (narrow ? 12 : 22); });
+    /* a legend wider than the region wraps, starting one line higher */
+    var wrap = !narrow && lx0 + tot > r.x1;
+    if (wrap) { ly -= 17; }
+    items.forEach(function (it) {
       s += '<g class="lg" transform="translate(' + (lx + 5).toFixed(1) + "," + (ly - 4).toFixed(1) + ')">' +
         (it[0] === "ind" ? '<circle r="5" class="lg-ind"/>' : '<path d="M0 -5.5L5.5 0L0 5.5L-5.5 0Z" class="lg-lab"/>') + "</g>" + T(lx + 15, ly, it[1], "ax-t");
       lx += 15 + measure(it[1], FONT_B) + (narrow ? 12 : 22);
     });
-    s += T(lx, ly, narrow ? "gap: lab minus Epoch" : "Gap: the lab's number minus Epoch's", "ax-t");
+    if (wrap && lx + measure(gapW, FONT_B) > r.x1) { lx = lx0; ly += 17; }
+    s += T(lx, ly, gapW, "ax-t");
     for (var v = g.lo; v <= g.hi; v += 5) {
       var x = g.xs(v);
       s += L(x, g.top - 8, x, g.top + g.rowH * n, "ax-g");
