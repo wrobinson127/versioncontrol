@@ -1,0 +1,26 @@
+{
+  "announcement_url": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-dspark",
+  "confidence": 1,
+  "date_hint": "2026-12-10",
+  "detected_on": "2026-12-12",
+  "detectors": [
+    "hf_orgs"
+  ],
+  "draft_entry": null,
+  "id": "cohere--north-mini-code-1.0-dspark",
+  "model_hints": [
+    "North-Mini-Code-1.0-dspark"
+  ],
+  "org": "cohere",
+  "signals": [
+    {
+      "date_hint": "2026-12-10",
+      "detector": "hf_orgs",
+      "model_hint": "North-Mini-Code-1.0-dspark",
+      "org": "cohere",
+      "title": "CohereLabs/North-Mini-Code-1.0-dspark",
+      "url": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-dspark"
+    }
+  ],
+  "status": "pending-review"
+}

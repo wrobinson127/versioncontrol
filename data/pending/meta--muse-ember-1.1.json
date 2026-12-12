@@ -1,0 +1,99 @@
+{
+  "announcement_url": "https://research.meta.ai/blog/muse-ember-1-1",
+  "confidence": 1,
+  "date_hint": "2026-12-08",
+  "detected_on": "2026-12-12",
+  "detectors": [
+    "epoch"
+  ],
+  "draft_entry": {
+    "availability_class": "public_api",
+    "benchmarks": [],
+    "date": "2026-12-08",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-12",
+      "source_url": "https://research.meta.ai/blog/muse-ember-1-1"
+    },
+    "model_name": "Muse Ember 1.1",
+    "organization": "Meta",
+    "review_note": "the lab page mentions Artificial Analysis: check each benchmark figure's footnote before approving it as LAB_REPORTED.",
+    "summary": "Meta reports the release of Muse Ember 1.1 on December 8, 2026, as a successor to Muse Ember 1.0. It is available through Muse Code and the Meta Model API as muse-ember-1.1, and through several third-party cloud and platform providers. Meta reports free access through December 15, then pricing of $0.07 per million input tokens and $0.35 per million output tokens. Meta reports evaluation results across agent, coding, multimodal, and general benchmarks, with comparisons to Muse Ember 1.0, Claude Haiku 5.5, and GPT-6 Luna.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "AutomationBench-AA",
+        "value": "42.2"
+      },
+      {
+        "benchmark_as_stated": "Agents' Last Exam",
+        "value": "66.4"
+      },
+      {
+        "benchmark_as_stated": "Personal Superintelligence Index",
+        "value": "50.6"
+      },
+      {
+        "benchmark_as_stated": "Agent Arena Index",
+        "value": "1,125"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench 4.1-AA",
+        "value": "54.0"
+      },
+      {
+        "benchmark_as_stated": "Coding Agent Index-AA",
+        "value": "46"
+      },
+      {
+        "benchmark_as_stated": "FrontierCode 2.0.1-AA",
+        "value": "34.9"
+      },
+      {
+        "benchmark_as_stated": "Arena-3D (Elo)",
+        "value": "1,690"
+      },
+      {
+        "benchmark_as_stated": "GDP.pdf-AA",
+        "value": "27.4"
+      },
+      {
+        "benchmark_as_stated": "OSWorld 2.1",
+        "value": "75.7 (partial)"
+      },
+      {
+        "benchmark_as_stated": "OSWorld 2.1",
+        "value": "39.1 (binary)"
+      },
+      {
+        "benchmark_as_stated": "Artificial Analysis Index",
+        "value": "41"
+      },
+      {
+        "benchmark_as_stated": "Vals Index",
+        "value": "61.7"
+      }
+    ]
+  },
+  "id": "meta--muse-ember-1.1",
+  "model_hints": [
+    "Muse Ember 1.1"
+  ],
+  "org": "meta",
+  "signals": [
+    {
+      "date_hint": "2026-12-08",
+      "detector": "epoch",
+      "model_hint": "Muse Ember 1.1",
+      "org": "meta",
+      "title": "Muse Ember 1.1",
+      "url": "https://research.meta.ai/blog/muse-ember-1-1"
+    }
+  ],
+  "status": "pending-review"
+}
