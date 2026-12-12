@@ -5,7 +5,7 @@ is; no entry is added or removed. Each entry's INDEPENDENT numbers are
 replaced by what the export holds for it, matched by backfill's own code
 (attach_hub_numbers). Where Epoch has several runs, the run at the lab's
 own stated setting wins, then the run already published, then the
-plainest run id. LAB_REPORTED numbers are kept in
+highest-effort run; pre-release runs lose to released ones. LAB_REPORTED numbers are kept in
 place. Derived views are rebuilt in the same command.
 
     python -m pipeline.refresh_scores --hub-zip DIR/benchmark_data.zip --retrieval-date DATE
