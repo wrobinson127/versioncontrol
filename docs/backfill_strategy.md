@@ -49,3 +49,13 @@ Findings from the research pass that affect how to read the cells: OpenAI publis
 - **Predecessor chains are heuristic** (same organization, same coarse model family, nearest earlier entry; 105 of 292 entries are chained). A wrong chain can suppress or misdirect a delta chip but can never fabricate a comparison: delta computation independently requires identical benchmark, version, and provenance class, and refuses everything else.
 - **Meta's announcement surfaces block scripted fetches** (HTTP 400, verified 2026-07-16), so Meta entries lean entirely on Epoch data.
 - Epoch's `Link` field is empty on some recent rows; affected entries carry the Epoch dataset as their only source until the nightly pipeline or the content pass adds the lab's own link.
+
+## Refreshing the capture
+
+A refresh re-runs the whole backfill against new Epoch downloads; there is no scores-only step. Download both files from Epoch's own pages into a new empty folder outside the repo: `all_ai_models.csv` from https://epoch.ai/data/ai-models and `benchmark_data.zip` from https://epoch.ai/benchmarks/use-this-data. Then, from the repo root, with `DATE` the download date and `DIR` that folder:
+
+```
+python -m pipeline.backfill --epoch-csv DIR/all_ai_models.csv --hub-zip DIR/benchmark_data.zip --retrieval-date DATE --report DIR/backfill_report.json && python -m pipeline.apply_disclosures --run-date DATE && python -m pipeline.apply_lab_numbers --run-date DATE && python -m pipeline.derive --run-date DATE && python -m pipeline.build_story
+```
+
+Before committing, diff the record against the previous one at entry level, not only scores. An Epoch row with the same id as a `nightly-pipeline` or `manual` entry replaces it, which drops that entry's approved disclosure links and unpinned claims and can change its date, name, type and availability (seen in the 2026-12-12 run: 34 entries replaced). Backfill honours `content/scope_exclusions.json` but not `data/pending/rejected.json`, so a candidate Walker rejected can re-enter from Epoch.

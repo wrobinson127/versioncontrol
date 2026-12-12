@@ -1,16 +1,16 @@
 {
   "derived": {
     "data/derived/deltas.json.gz": {
-      "sha256": "3a8df9ae94e23e14003ca212c5aefe1be45edc5e708e2da2f6b71656e1962525"
+      "sha256": "8bbe54f384eaa06e89e78ba8c057585f0947f154a5bcf88058fc215dbeb3992d"
     },
     "data/derived/site_meta.json": {
-      "sha256": "9765eb853af972077c83b6668b557ddf62bd20dca418594b8f40aa38749d8cb4"
+      "sha256": "045bb1edc21d98c8e17284a67c37f29c2d1db588a5ea71f4066784048751a406"
     },
     "data/derived/views.json.gz": {
-      "sha256": "e1cb15f80d1743311a916acda34addc690ebc42071f8a2965aef914bb7dd3f26"
+      "sha256": "ec2407d3dfa13bf9e52ce349ba5e87a63f8bcf4ebcac2dbd52dd57af913af3f7"
     }
   },
-  "entry_count": 387,
+  "entry_count": 402,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -18,7 +18,7 @@
         "openai--chatgpt",
         "meta--opt-iml-175b"
       ],
-      "sha256": "49f59cea7405285a11e2deae9a4c2508fdf090ece1caaeb29ba85df3371d0a7a"
+      "sha256": "3954fc853f2101a7e711a461fd0c9120871ed7330d40a8ac69bb2ec43088fcb8"
     },
     "data/entries/2023.json.gz": {
       "count": 46,
@@ -70,7 +70,7 @@
         "google-deepmind--funsearch",
         "google-deepmind--gemini-nano-1"
       ],
-      "sha256": "e199b11ebb3b6095b31a7a885e666d4deba8b2784f78b81af896fac75e1d5900"
+      "sha256": "d3981044c1eed85b8c2231d00b4acd1b4978dc69e6756a631a356b614610453d"
     },
     "data/entries/2024.json.gz": {
       "count": 97,
@@ -173,10 +173,10 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "ab34f0b1df9f1f6de291c5f17d50cfb7ee5185114d85ccec670f200ee334e455"
+      "sha256": "cf02e1cc605bba522ff20354d1f00c2955651a0f6a1ee0e113de71ae2275df30"
     },
     "data/entries/2025.json.gz": {
-      "count": 129,
+      "count": 135,
       "ids": [
         "mistral--codestral-25.01",
         "deepseek--deepseek-r1",
@@ -249,14 +249,16 @@
         "openai--chatgpt-agent",
         "alibaba-qwen--qwen3-coder-480b-a35b",
         "google-deepmind--aeneas",
+        "mistral--magistral-medium-1.1",
         "mistral--magistral-small-1.1",
         "alibaba-qwen--qwen3-235b-a22b-jul-2025",
+        "zai--glm-4.5",
+        "alibaba-qwen--qwen3-30b-a3b",
         "mistral--codestral-25.08",
         "cohere--command-a-vision",
         "google-deepmind--gemini-2.5-deep-think",
         "anthropic--claude-opus-4.1",
         "openai--gpt-oss-120b",
-        "zai--glm-4.5",
         "openai--gpt-5",
         "mistral--mistral-medium-3.1",
         "google-deepmind--gemma-3-270m",
@@ -281,10 +283,13 @@
         "anthropic--claude-sonnet-4.5",
         "deepseek--deepseek-v3.2-exp",
         "zai--glm-4.6",
+        "alibaba-qwen--qwen3-vl-30b-a3b",
         "google-deepmind--gemini-2.5-computer-use",
         "openai--gpt-5-pro",
         "google-deepmind--c2s-scale",
+        "alibaba-qwen--qwen3-vl-8b",
         "anthropic--claude-haiku-4.5",
+        "alibaba-qwen--qwen3-vl-32b",
         "deepseek--deepseek-ocr",
         "alibaba-qwen--tongyi-deepresearch",
         "moonshot--kimi-linear",
@@ -305,13 +310,14 @@
         "mistral--devstral-2-123b",
         "mistral--devstral-small-2",
         "openai--gpt-5.2-pro",
+        "openai--gpt-image-1.5",
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "04d5870ebbe735146e756bdef47a5ce6490f741420b75f85b83981412504bc2c"
+      "sha256": "23633c4f81af4c5ecddd46d4d3bcb0ae91a2899adf492bac0443ced9693b3dfc"
     },
     "data/entries/2026.json.gz": {
-      "count": 113,
+      "count": 122,
       "ids": [
         "zai--glm-4.7-flash",
         "alibaba-qwen--qwen3-max-thinking",
@@ -319,6 +325,7 @@
         "moonshot--kimi-k2.5",
         "anthropic--claude-opus-4.6",
         "openai--gpt-5.3-codex",
+        "openai--gpt-5.3-codex-spark",
         "zai--glm-5",
         "alibaba-qwen--qwen3.5-397b-a17b",
         "anthropic--claude-sonnet-4.6",
@@ -336,6 +343,7 @@
         "google-deepmind--gemma-4-31b-it",
         "zai--glm-5.1",
         "meta--muse-spark",
+        "alibaba-qwen--qwen-3.6-35b-a3b",
         "google-deepmind--gemini-robotics-er-1.6",
         "anthropic--claude-opus-4.7",
         "xai--grok-4.3-beta",
@@ -352,6 +360,7 @@
         "xai--grok-build-0.1",
         "alibaba-qwen--qwen3.7-plus",
         "google-deepmind--gemma-4-12b",
+        "google-deepmind--gemma-4-31b-it-qat",
         "anthropic--claude-fable-5",
         "cohere--north-mini-code",
         "google-deepmind--diffusiongemma-26b-a4b",
@@ -359,6 +368,7 @@
         "zai--glm-5.2",
         "anthropic--claude-sonnet-5",
         "mistral--leanstral-1.5",
+        "google-deepmind--gemma-4-e4b",
         "openai--gpt-realtime-2.1-mini",
         "meta--muse-spark-1.1",
         "openai--gpt-5.6-luna",
@@ -378,14 +388,14 @@
         "cohere--north-micro-vision-instruct",
         "meta--muse-glimmer",
         "openai--gpt-5.6-cyber",
-        "deepseek--deepseek-v4-pro-0813",
         "xai--grok-4.6",
+        "deepseek--deepseek-v4-pro-0813",
         "google-deepmind--gemini-3.7-flash",
         "alibaba-qwen--qwen-3.8-27b",
         "zai--glm-5.3",
+        "zai--glm-5.3-flash",
         "deepseek--deepseek-v4-flash-vision-exp",
         "alibaba-qwen--qwen3.8-flash-next",
-        "zai--glm-5.3-flash",
         "alibaba-qwen--qwen3.8-flash",
         "anthropic--claude-fable-5.1",
         "alibaba-qwen--qwen3.8-max-0902",
@@ -398,16 +408,19 @@
         "xai--grok-4.7",
         "anthropic--claude-opus-5.5",
         "openai--gpt-6-luna",
+        "openai--gpt-6-luna-decisions",
         "openai--gpt-6-sol",
         "anthropic--claude-sonnet-5.5",
         "openai--gpt-6.1-sol",
         "cohere--embed-5",
         "google-deepmind--embeddinggemma-2",
+        "google-deepmind--gemini-3.6-flash-image-nano-banana-2.1",
         "mistral--mistral-large-4",
         "anthropic--claude-haiku-5.5",
         "meta--muse-wonder",
         "meta--muse-wonder-full",
         "google-deepmind--gemini-4-argon",
+        "xai--grok-voice-3.0",
         "meta--muse-spark-open",
         "deepseek--deepseek-v4.1-flash-1017",
         "cohere--rerank-5",
@@ -425,9 +438,11 @@
         "zai--glm-5.4",
         "mistral--mistral-multimodal-embed",
         "amazon--amazon-ergo",
-        "google-deepmind--medgemma-2"
+        "google-deepmind--medgemma-2",
+        "meta--muse-ember-1.1",
+        "openai--gpt-6.3-astra"
       ],
-      "sha256": "9f98be7bd949bb51dbf5d0fd93669955ea55e6057bc84be54eea239a56739688"
+      "sha256": "b23d523f09ebb7d4e899a6e534f91bfcdb23da8cb567c7335477935bf0e63d99"
     }
   },
   "schema_version": 1
