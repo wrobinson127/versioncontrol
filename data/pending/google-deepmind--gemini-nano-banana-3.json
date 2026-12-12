@@ -1,0 +1,47 @@
+{
+  "announcement_url": "https://openrouter.ai/google/gemini-nano-banana-3",
+  "confidence": 1,
+  "date_hint": "2026-12-08",
+  "detected_on": "2026-12-08",
+  "detectors": [
+    "openrouter"
+  ],
+  "draft_entry": {
+    "availability_class": "public_api",
+    "benchmarks": [],
+    "date": "2026-12-08",
+    "disclosure_links": {
+      "model_card": "NOT_RESEARCHED",
+      "paper": "NOT_RESEARCHED",
+      "system_card": "NOT_RESEARCHED",
+      "usage_policy": "NOT_RESEARCHED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-08",
+      "source_url": "https://openrouter.ai/google/gemini-nano-banana-3"
+    },
+    "model_name": "Nano Banana 3",
+    "organization": "Google",
+    "review_note": "drafted from openrouter.ai, which is not a google-deepmind domain; 0 benchmark figure(s), all links and the summary dropped. Re-anchor on the lab's own page and write the summary from it.",
+    "summary": null,
+    "third_party_source": true,
+    "unpinned_claims": []
+  },
+  "id": "google-deepmind--gemini-nano-banana-3",
+  "model_hints": [
+    "gemini-nano-banana-3"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2026-12-08",
+      "detector": "openrouter",
+      "model_hint": "gemini-nano-banana-3",
+      "org": "google-deepmind",
+      "title": "Google: Nano Banana 3",
+      "url": "https://openrouter.ai/google/gemini-nano-banana-3"
+    }
+  ],
+  "status": "pending-review"
+}

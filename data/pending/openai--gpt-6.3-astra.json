@@ -1,0 +1,100 @@
+{
+  "announcement_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "confidence": 2,
+  "date_hint": "2026-12-11",
+  "detected_on": "2026-12-12",
+  "detectors": [
+    "epoch",
+    "openrouter"
+  ],
+  "draft_entry": {
+    "availability_class": "public_api",
+    "benchmarks": [],
+    "date": null,
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-12",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    "model_name": "GPT-6.3 Astra",
+    "organization": "OpenAI",
+    "summary": "OpenAI reports GPT-6.3 Astra, available in ChatGPT and Codex for Plus, Pro, Business, Edu, and Enterprise users, and in the API as gpt-6.3-astra. OpenAI reports benchmark scores across coding, professional work, scientific research, legal, and data analysis tasks, with comparisons to Claude Opus 5.5, Claude Fable 5.2, and Gemini 4 Neon. OpenAI reports audio and video understanding through the Responses API and Agents API, and persistent mode in Codex and the Responses API. API pricing is listed at $8 input, $0.40 cached input, and $40 output per million tokens.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "Vals Index v2.3",
+        "value": "71.7%"
+      },
+      {
+        "benchmark_as_stated": "AA Intelligence Index v5.0.2",
+        "value": "64.0"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench 4.1",
+        "value": "67.3%"
+      },
+      {
+        "benchmark_as_stated": "FrontierCode-AA 2.0",
+        "value": "48.4%"
+      },
+      {
+        "benchmark_as_stated": "Vals Code Migration v1.1",
+        "value": "89.6%"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench-Science 0.1",
+        "value": "78.9%"
+      },
+      {
+        "benchmark_as_stated": "Harvey Legal Agent Benchmark-AA v1.1",
+        "value": "17.5%"
+      },
+      {
+        "benchmark_as_stated": "Julius DeepFinance",
+        "value": "64.7%"
+      },
+      {
+        "benchmark_as_stated": "Data Science (internal)",
+        "value": "51.0%"
+      },
+      {
+        "benchmark_as_stated": "set of difficult mathematical research problems that were open when first posed",
+        "value": "78.5%"
+      },
+      {
+        "benchmark_as_stated": "KernelGen 1P benchmark",
+        "value": "76.5%"
+      }
+    ]
+  },
+  "id": "openai--gpt-6.3-astra",
+  "model_hints": [
+    "GPT-6.3 Astra",
+    "gpt-6.3-astra"
+  ],
+  "org": "openai",
+  "signals": [
+    {
+      "date_hint": "2026-12-11",
+      "detector": "openrouter",
+      "model_hint": "gpt-6.3-astra",
+      "org": "openai",
+      "title": "OpenAI: GPT-6.3 Astra",
+      "url": "https://openrouter.ai/openai/gpt-6.3-astra"
+    },
+    {
+      "date_hint": "2026-12-11",
+      "detector": "epoch",
+      "model_hint": "GPT-6.3 Astra",
+      "org": "openai",
+      "title": "GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    }
+  ],
+  "status": "pending-review"
+}
