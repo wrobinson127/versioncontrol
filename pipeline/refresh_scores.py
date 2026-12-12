@@ -2,9 +2,10 @@
 
 Scores only. Entries already on the record keep every other field as it
 is; no entry is added or removed. Each entry's INDEPENDENT numbers are
-replaced by what the export holds for it, chosen by backfill's own
-matching and run-selection code (attach_hub_numbers), so the rule is the
-same one the full backfill applies. LAB_REPORTED numbers are kept in
+replaced by what the export holds for it, matched by backfill's own code
+(attach_hub_numbers). Where Epoch has several runs, the run at the lab's
+own stated setting wins, then the run already published, then the
+plainest run id. LAB_REPORTED numbers are kept in
 place. Derived views are rebuilt in the same command.
 
     python -m pipeline.refresh_scores --hub-zip DIR/benchmark_data.zip --retrieval-date DATE
@@ -13,7 +14,7 @@ import argparse
 import copy
 import json
 
-from . import archive, backfill, derive, store, validate
+from . import archive, backfill, derive, settings, store, validate
 
 INDEPENDENT = "INDEPENDENT"
 
@@ -31,9 +32,25 @@ def refresh(entries: list, hub_rows: list, amap: dict) -> list:
         s = copy.deepcopy(e)
         s["benchmarks"] = []
         shadows.append(s)
-    backfill.attach_hub_numbers(shadows, hub_rows)
+    prefer = {}
+    for e in entries:
+        for n in e.get("benchmarks", []):
+            p = prefer.setdefault((e["id"], n["benchmark"]), {})
+            if _is_ind(n):
+                p["published"] = n.get("configuration")
+            else:
+                lvl = settings.lab_setting(n.get("configuration"))[0]
+                if lvl:
+                    p["lab_level"] = lvl
+    choices = {}
+    backfill.attach_hub_numbers(shadows, hub_rows, prefer=prefer,
+                                choices=choices)
 
     changes = []
+    for (eid, bench), (reason, n_runs) in sorted(choices.items()):
+        if n_runs > 1:
+            changes.append({"id": eid, "benchmark": bench, "kind": "choice",
+                            "reason": reason, "runs": n_runs})
     for e, s in zip(entries, shadows):
         old_ind = {n["benchmark"]: n for n in e.get("benchmarks", []) if _is_ind(n)}
         new_ind = sorted(s["benchmarks"], key=lambda n: n["benchmark"])
@@ -89,7 +106,7 @@ def main():
     derive.build(root=args.root, run_date=args.retrieval_date)
 
     summary = {k: sum(1 for c in changes if c["kind"] == k)
-               for k in ("new", "changed", "dropped")}
+               for k in ("new", "changed", "dropped", "choice")}
     print(json.dumps({"summary": summary, "changes": changes}, indent=2))
     if args.report:
         with open(args.report, "w", encoding="utf-8") as f:

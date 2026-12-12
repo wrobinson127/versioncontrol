@@ -385,3 +385,39 @@ def test_predecessor_override_applies_and_never_invents():
     lone = [{"id": "mistral--codestral-25.08", "predecessor": "mistral--codestral"}]
     assert backfill.apply_predecessor_overrides(lone) == []
     assert lone[0]["predecessor"] == "mistral--codestral"
+
+
+# ------------------------------------------------- run choice (tie-break)
+
+def _runs(*slugs):
+    return [_hub_row(s, 50.0 + i) for i, s in enumerate(slugs)]
+
+
+def test_run_at_the_labs_setting_wins():
+    entries, choices = _mini_entries(), {}
+    backfill.attach_hub_numbers(
+        entries, _runs("gpt-4o_low", "gpt-4o_high", "gpt-4o_max"),
+        prefer={("openai--gpt-4o", "gpqa-diamond"):
+                {"lab_level": "high", "published": "gpt-4o_low"}},
+        choices=choices)
+    assert entries[0]["benchmarks"][0]["configuration"] == "gpt-4o_high"
+    assert choices[("openai--gpt-4o", "gpqa-diamond")] == ("lab_setting", 3)
+
+
+def test_no_matching_setting_keeps_the_published_run():
+    entries, choices = _mini_entries(), {}
+    backfill.attach_hub_numbers(
+        entries, _runs("gpt-4o_low", "gpt-4o_max"),
+        prefer={("openai--gpt-4o", "gpqa-diamond"):
+                {"lab_level": "xhigh", "published": "gpt-4o_max"}},
+        choices=choices)
+    assert entries[0]["benchmarks"][0]["configuration"] == "gpt-4o_max"
+    assert choices[("openai--gpt-4o", "gpqa-diamond")] == ("published", 2)
+
+
+def test_new_score_with_no_match_falls_back_to_the_plainest_run():
+    entries, choices = _mini_entries(), {}
+    backfill.attach_hub_numbers(
+        entries, _runs("gpt-4o_max", "gpt-4o_low"), choices=choices)
+    assert entries[0]["benchmarks"][0]["configuration"] == "gpt-4o_low"
+    assert choices[("openai--gpt-4o", "gpqa-diamond")] == ("plainest", 2)
