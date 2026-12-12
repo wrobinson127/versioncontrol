@@ -28,6 +28,7 @@
   }
 
   CR.load().then(function (D) {
+    CR.addRecordToPalette(D);                          // home search finds labs and models, as on every other page
     var rel = D.releases;
     console.assert(rel.length === D.views.tiles.releases_recorded, "release count matches the derived tile");
     $("#hm-n").textContent = rel.length.toLocaleString("en-GB");
