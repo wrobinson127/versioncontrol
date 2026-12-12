@@ -1,13 +1,13 @@
 {
   "derived": {
     "data/derived/deltas.json.gz": {
-      "sha256": "3a8df9ae94e23e14003ca212c5aefe1be45edc5e708e2da2f6b71656e1962525"
+      "sha256": "736c933b3067f7d42fc5520fdedd2bb493b6cf465bec36872c757dfad0a5bb28"
     },
     "data/derived/site_meta.json": {
-      "sha256": "9765eb853af972077c83b6668b557ddf62bd20dca418594b8f40aa38749d8cb4"
+      "sha256": "8aad09659c10876b34c2eae26749412fe626495d5e2df4d6d11a66747ebdb849"
     },
     "data/derived/views.json.gz": {
-      "sha256": "e1cb15f80d1743311a916acda34addc690ebc42071f8a2965aef914bb7dd3f26"
+      "sha256": "d68bcf94cebfe96a3681afa1a2663892797a866baccc4bb2d9dffd4200c4b0fa"
     }
   },
   "entry_count": 387,
@@ -70,7 +70,7 @@
         "google-deepmind--funsearch",
         "google-deepmind--gemini-nano-1"
       ],
-      "sha256": "e199b11ebb3b6095b31a7a885e666d4deba8b2784f78b81af896fac75e1d5900"
+      "sha256": "5c85c8458a2af1ffc32ce2b97f2cbe591594f9948fbbd413cb641a19d758af11"
     },
     "data/entries/2024.json.gz": {
       "count": 97,
@@ -173,7 +173,7 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "ab34f0b1df9f1f6de291c5f17d50cfb7ee5185114d85ccec670f200ee334e455"
+      "sha256": "a762a3d87c2a910f738790f12d4c22b03cb7f6bcf1c67603a1c49191c864155e"
     },
     "data/entries/2025.json.gz": {
       "count": 129,
@@ -308,7 +308,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "04d5870ebbe735146e756bdef47a5ce6490f741420b75f85b83981412504bc2c"
+      "sha256": "0394ddbe688ffc1ef9db3e797744593703be9c990028812e44382c67c3775cfa"
     },
     "data/entries/2026.json.gz": {
       "count": 113,
@@ -427,7 +427,7 @@
         "amazon--amazon-ergo",
         "google-deepmind--medgemma-2"
       ],
-      "sha256": "9f98be7bd949bb51dbf5d0fd93669955ea55e6057bc84be54eea239a56739688"
+      "sha256": "35f4d6e5ac552e6cb7e66affffea8dac062c5e73f1d7da0bf5d578586145eaf6"
     }
   },
   "schema_version": 1
