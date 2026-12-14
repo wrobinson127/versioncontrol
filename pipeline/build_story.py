@@ -93,30 +93,9 @@ for yr in sorted(json.loads((ROOT / "data/manifest.json").read_text(encoding="ut
                     "indcfg": d["INDEPENDENT"].get("configuration", "")}
 PAIRS = sorted(_pairs.values(), key=lambda p: p["date"])
 
-# The reasoning setting each side ran at, read from the configuration strings
-# on record. Epoch's run ids end in the effort level ("_low", "_max"); the
-# lab's configuration is prose, so only an explicit effort or thinking level
-# is read from it. Anything else is shown as not stated, never guessed.
-# site/js/app.js applies the same two rules in the browser.
-_LVL = r"(xhigh|x-high|high|medium|low|max)"
-
-
-def _lab_setting(cfg):
-    c = (cfg or "").lower()
-    m = (re.search(r"think " + _LVL, c) or re.search(_LVL + r" thinking", c)
-         or re.search(r"effort (?:set to |of )?" + _LVL, c))
-    if not m:
-        return None, "not stated"
-    lvl = m.group(1).replace("-", "")
-    return lvl, f"{lvl} {'thinking' if 'think' in m.group(0) else 'effort'}"
-
-
-def _ind_setting(cfg):
-    m = re.search(r"_" + _LVL + r"$", (cfg or "").lower())
-    if not m:
-        return None, "not stated"
-    lvl = m.group(1).replace("-", "")
-    return lvl, f"{lvl} effort"
+# The reasoning setting each side ran at: see pipeline/settings.py.
+from pipeline.settings import lab_setting as _lab_setting  # noqa: E402
+from pipeline.settings import ind_setting as _ind_setting  # noqa: E402
 
 
 def _join_and(names):
@@ -133,6 +112,8 @@ for p in PAIRS:
     p["lab_lvl"], p["lab_set"] = _lab_setting(p["labcfg"])
     p["ind_lvl"], p["ind_set"] = _ind_setting(p["indcfg"])
 SET_DIFF = [p for p in PAIRS if p["lab_lvl"] and p["ind_lvl"] and p["lab_lvl"] != p["ind_lvl"]]
+SET_SAME = [p for p in PAIRS if p["lab_lvl"] and p["lab_lvl"] == p["ind_lvl"]]
+SET_UNSTATED = sorted({p["model"] for p in PAIRS if not p["lab_lvl"]})
 
 # The source line names the date each Epoch dataset was retrieved. It comes
 # from the entries' own retrieval dates, never from AS_OF: the derive date
@@ -426,10 +407,16 @@ _cap_dir = _moved(_cap_vals[0], _cap_vals[-1])
 _LEVEL = {"low": 0, "medium": 1, "high": 2, "xhigh": 3, "max": 4}
 _lab_hi = [p for p in PAIRS if p["lab"] > p["ind"]]
 _set_higher = bool(SET_DIFF) and all(_LEVEL[p["lab_lvl"]] > _LEVEL[p["ind_lvl"]] for p in SET_DIFF)
+_GAPS = "so that gap includes" if len(SET_DIFF) == 1 else "so those gaps include"
 _SET_WORDS = "the lab ran a higher reasoning setting than Epoch" if _set_higher else "the lab and Epoch ran different reasoning settings"
+# With no settings difference left, say so, so the step still names settings.
+_SAME_SENT = ("" if SET_DIFF or not SET_SAME else
+              f"The lab and Epoch ran the same reasoning settings in {nword(len(SET_SAME))} of the {nword(len(PAIRS))} pairs"
+              + (f"; the lab did not state its setting for {_join_and([esc(m) for m in SET_UNSTATED])}" if SET_UNSTATED else "")
+              + ". ")
 DIV_NOTE = (f"{near} of the {len(PAIRS)} pairs sit within a single point. "
             + (f"In {nword(len(SET_DIFF))} ({_join_and([esc(p['model']) for p in SET_DIFF])}) {_SET_WORDS}, "
-               f"so those gaps include a settings difference. " if SET_DIFF else "")
+               f"{_GAPS} a settings difference. " if SET_DIFF else _SAME_SENT)
             + f"With so few pairs this is not a test of whether labs overstate. Both numbers are kept; neither is averaged.")
 PAIRS_LEAD = (f"{n_pair_models} releases were graded twice on the same benchmark: once by the releasing lab, "
               f"once by Epoch. ")
@@ -499,7 +486,8 @@ STEP3 = (f"<p>{SWE_NOTE}</p>"
 H4 = (f"The lab's score is above Epoch's in all {nword(len(PAIRS))} pairs" if len(_lab_hi) == len(PAIRS)
       else f"The lab's score is above Epoch's in {nword(len(_lab_hi))} of {nword(len(PAIRS))} pairs")
 STEP4 = ((f"<p>In {nword(len(SET_DIFF))} ({_join_and([esc(p['model']) for p in SET_DIFF])}) {_SET_WORDS}, "
-          f"so those gaps include a settings difference.</p>" if SET_DIFF else "")
+          f"{_GAPS} a settings difference.</p>" if SET_DIFF
+          else (f"<p>{_SAME_SENT.strip()}</p>" if _SAME_SENT else ""))
          + f"<p>{_cap(nword(len(PAIRS)))} pairs from recent releases cannot test whether labs overstate.</p>")
 
 _wait_all = {o: (lambda v: (_med(v[:max(1, len(v) // 3)]), _med(v[-max(1, len(v) // 3):]))
