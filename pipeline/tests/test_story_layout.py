@@ -63,8 +63,14 @@ def _record_pairs():
 def test_hero_title_is_one_sentence_with_the_count_beneath():
     m = re.search(r'<h1 class="hero-head"[^>]*>(.*?)</h1>\s*<p class="hero-count">(.*?)</p>', STORY)
     assert m, "hero title and count line"
-    assert m.group(1) == "A public registry of AI model releases."
-    assert m.group(2).startswith("From ")
+    # the title states a finding counted from the cadence view: the first and
+    # the last complete calendar years on record
+    views = json.loads(gzip.decompress((ROOT / "data/derived/views.json.gz").read_bytes()))
+    yearly = {int(y["year"]): y["releases"] for y in views["cadence"]["yearly"]}
+    full = sorted(y for y in yearly if min(yearly) < y < int(views["tiles"]["as_of"][:4]))
+    assert m.group(1) == (f"The twelve labs we track went from {yearly[full[0]]} releases in "
+                          f"{full[0]} to {yearly[full[-1]]} in {full[-1]}.")
+    assert m.group(2).startswith("From ChatGPT to now: ")
     assert "hero-scroll" not in STORY and "@keyframes bob" not in STORY
 
 

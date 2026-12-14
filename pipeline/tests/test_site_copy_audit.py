@@ -137,7 +137,9 @@ def test_overview_keeps_only_the_finding_no_panel_draws():
     for cut in ("The highest independent GPQA Diamond score ", "checked releases come with a paper",
                 "The lab's score is above Epoch's in ", '"Select " + y'):
         assert cut not in ov, cut
-    assert '<h2 id="h-findings">Finding</h2>' in PAGES["overview.html"]
+    # the panel's title is the finding's own sentence, set from the record by overview.js
+    assert '<h2 id="h-findings">The wait between releases shortened at OpenAI and Anthropic</h2>' in PAGES["overview.html"]
+    assert '$("#h-findings").textContent = FINDINGS[0].t;' in ov
 
 
 def test_refusals_appear_only_in_the_explorer_inspector():
@@ -214,9 +216,11 @@ def test_helper_captions_stay_cut():
     assert "LAB and IND, one release" in JS["overview.js"]
 
 
-def test_overview_opens_on_the_measures_and_the_grid():
+def test_overview_opens_on_the_measures_the_grid_the_finding_and_the_scores():
     ov = PAGES["overview.html"]
-    assert 'aria-expanded="true" aria-controls="cad-body"' in ov
-    for body in ("feed-list", "labs-grid", "findings-list", "scores-body", "pairs-body", "disc-body", "access-body"):
+    for body in ("cad-body", "findings-list", "scores-body"):
+        assert f'aria-expanded="true" aria-controls="{body}"' in ov, body
+        assert not re.search(rf'id="{body}"[^>]* hidden', ov), body
+    for body in ("feed-list", "labs-grid", "pairs-body", "disc-body", "access-body"):
         assert f'aria-expanded="false" aria-controls="{body}"' in ov, body
         assert re.search(rf'id="{body}"[^>]* hidden', ov), body

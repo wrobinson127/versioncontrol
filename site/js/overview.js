@@ -362,7 +362,6 @@
     for (var yy = +D.meta.first_date.slice(0, 4) + 1; yy <= +D.asOf.slice(0, 4); yy++) { years.push(yy); }
     years.forEach(function (yy) {
       var x = xOfDay(CR.dayNum(yy + "-01-01"));
-      s += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="0" y2="' + (H.height - AX + 4) + '" class="h-year"/>';
       s += '<text x="' + (x + 3).toFixed(1) + '" y="' + (H.height - 6) + '" class="h-axis">' + yy + "</text>";
     });
     /* all labs: releases per bin */
@@ -385,6 +384,11 @@
         s += '<rect x="' + (i * bw).toFixed(2) + '" y="' + (y + 2) + '" width="' + cw.toFixed(2) + '" height="' + (RH - 4) + '" class="' + cls + '"/>';
       }
       s += "</g>";
+    });
+    /* year lines over the cells, so every row can be dated */
+    years.forEach(function (yy) {
+      var x = xOfDay(CR.dayNum(yy + "-01-01"));
+      s += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="0" y2="' + (H.height - AX + 4) + '" class="h-year"/>';
     });
     /* selection, shade and cursor layers */
     s += '<g class="h-shade"><rect class="sh-l" x="0" y="0" width="0" height="' + (H.height - AX) + '"/><rect class="sh-r" x="0" y="0" width="0" height="' + (H.height - AX) + '"/></g>';
@@ -766,7 +770,7 @@
     var gcs = getComputedStyle(grid);
     var W = grid.clientWidth - parseFloat(gcs.paddingLeft) - parseFloat(gcs.paddingRight);
     if (W <= 0) { return; }
-    var cols = W > 860 ? 4 : W > 560 ? 2 : 1;
+    var cols = W > 1100 ? 4 : W > 640 ? 3 : W > 400 ? 2 : 1;
     /* a card's content width: its share of the row, less 12px padding and 1px border a side */
     var cardW = Math.floor((W - (cols - 1) * 12) / cols) - 26;
     var Q = quarters();
@@ -835,7 +839,6 @@
         if (e.org !== o) { return; }
         var sc = e._score[bench];
         if (sc && sc.INDEPENDENT) { pts.push({ e: e, v: sc.INDEPENDENT.value, c: "INDEPENDENT" }); }
-        if (sc && sc.LAB_REPORTED) { pts.push({ e: e, v: sc.LAB_REPORTED.value, c: "LAB_REPORTED" }); }
       });
       pts.sort(function (a, b) { return a.e._day - b.e._day; });
       var ind = pts.filter(function (p) { return p.c === "INDEPENDENT"; });
@@ -907,8 +910,10 @@
   var FINDINGS = [];
   function renderFindings() {
     FINDINGS = findings();
+    /* the panel's title is the finding's own sentence */
+    $("#h-findings").textContent = FINDINGS[0].t;
     $("#findings-list").innerHTML = FINDINGS.map(function (f, i) {
-      return '<li class="fd"><h3>' + esc(f.t) + "</h3><p>" + f.p + '</p><button type="button" class="link-btn" data-f="' + i + '">' + esc(f.a) + "</button></li>";
+      return '<li class="fd"><p>' + f.p + '</p><button type="button" class="link-btn" data-f="' + i + '">' + esc(f.a) + "</button></li>";
     }).join("");
   }
   function scrollTo(sel) {
@@ -950,6 +955,8 @@
       s += '<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + sy(v).toFixed(1) + '" y2="' + sy(v).toFixed(1) + '" class="' + (v === 0 ? "ax-base" : "ax-grid") + '"/>';
       s += '<text x="' + (m.l - 8) + '" y="' + (sy(v) + 4).toFixed(1) + '" text-anchor="end" class="ax-t">' + v + "</text>";
     });
+    /* the unit, in the empty top left (early scores sit low) */
+    s += '<text x="' + (m.l + 6) + '" y="' + (m.t + 14) + '" class="ax-t">Score, 0 to 100</text>';
     for (var yy = +D.meta.first_date.slice(0, 4) + 1; yy <= +D.asOf.slice(0, 4); yy++) {
       var xx = sx(CR.dayNum(yy + "-01-01"));
       s += '<line x1="' + xx.toFixed(1) + '" x2="' + xx.toFixed(1) + '" y1="' + (m.t + ph) + '" y2="' + (m.t + ph + 4) + '" class="ax-base"/><text x="' + (xx + 4).toFixed(1) + '" y="' + (Hh - 8) + '" class="ax-t">' + yy + "</text>";
@@ -992,6 +999,9 @@
     s += '<circle class="sc-ring" r="8" cx="-20" cy="-20"/></svg>';
     host.innerHTML = '<div class="sc-plot" tabindex="0" role="application" aria-roledescription="scatter chart" aria-label="' + esc(label) + ' Arrow keys step through the scores in date order; Enter opens the release.">' + s + "</div>";
     SC = { pts: pts, sx: sx, sy: sy, host: host, k: -1 };
+    var rdInd = indPts.reduce(function (a, p) { return p.rd && p.rd > a ? p.rd : a; }, "");
+    $("#scores-src").textContent = (rdInd ? "IND scores retrieved from Epoch AI (Capabilities & benchmarking) on " + rdInd + "; " : "") +
+      "LAB scores from each lab's own announcement, linked on the entry in the explorer.";
     $("#scores-legend").innerHTML = '<span class="lg-item">' + CR.provGlyph("INDEPENDENT", 10) + ' <b>IND</b> measured by Epoch AI</span><span class="lg-item">' + CR.provGlyph("LAB_REPORTED", 10) +
       ' <b>LAB</b> reported by the lab</span><span class="lg-item"><svg width="6" height="14" aria-hidden="true"><line x1="3" x2="3" y1="1" y2="13" class="sc-pair"/></svg> LAB and IND, one release</span><span class="lg-item"><svg width="16" height="10" aria-hidden="true"><line x1="0" x2="16" y1="5" y2="5" class="sc-best"/></svg> highest independent score so far</span>' +
       '<span class="lg-item lg-n">' + CR.plural(nIn.length, "score") + " in view</span>";

@@ -53,6 +53,14 @@ _newest = max(e["date"] for e in _rel)
 EXPECT_COUNT = len(_rel)
 EXPECT_NEWEST_DATE = datetime.date.fromisoformat(_newest).strftime("%-d %b %Y" if os.name != "nt" else "%#d %b %Y")
 EXPECT_NEWEST_NAMES = {e["model_name"] for e in _rel if e["date"] == _newest}
+# the home title's pace: days of the as-of year on record over that year's releases
+import gzip, json  # noqa: E402,E401
+_as_of = json.loads(gzip.decompress(open(os.path.join(repo, "data/derived/views.json.gz"), "rb").read()))["tiles"]["as_of"]
+_n_yr = sum(1 for e in _rel if e["date"][:4] == _as_of[:4])
+_days_yr = (datetime.date.fromisoformat(_as_of) - datetime.date(int(_as_of[:4]), 1, 1)).days + 1
+_every = int(_days_yr / _n_yr + 0.5)
+_WORD = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+EXPECT_EVERY = "every day" if _every <= 1 else "every " + (_WORD[_every] if _every < len(_WORD) else str(_every)) + " days"
 srv, url = site_dist.serve(dist)
 
 PAGES = sorted(f for f in os.listdir(dist) if f.endswith(".html"))
@@ -175,6 +183,8 @@ with sync_playwright() as p:
                       got[0].replace(",", "") == str(EXPECT_COUNT) and EXPECT_NEWEST_DATE in last
                       and any(n in last for n in EXPECT_NEWEST_NAMES),
                       [got[0], last, EXPECT_COUNT, EXPECT_NEWEST_DATE])
+                every = pg.evaluate("document.getElementById('hm-every').textContent")
+                check(f"home title's pace matches the record @{w}", every == EXPECT_EVERY, [every, EXPECT_EVERY])
                 pg.focus("#hm-plot")
                 pg.keyboard.press("ArrowLeft")
                 pg.wait_for_timeout(100)

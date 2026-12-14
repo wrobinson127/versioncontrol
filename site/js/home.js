@@ -33,6 +33,17 @@
     console.assert(rel.length === D.views.tiles.releases_recorded, "release count matches the derived tile");
     $("#hm-n").textContent = rel.length.toLocaleString("en-GB");
 
+    /* the title's pace: days of this year on record divided by this year's
+       releases, rounded to whole days (tools/check_pages.py recomputes it) */
+    var yr = D.asOf.slice(0, 4);
+    var nYr = rel.filter(function (e) { return e.date.slice(0, 4) === yr; }).length;
+    var daysYr = (Date.UTC(+yr, +D.asOf.slice(5, 7) - 1, +D.asOf.slice(8, 10)) - Date.UTC(+yr, 0, 1)) / 864e5 + 1;
+    if (nYr) {
+      var every = Math.round(daysYr / nYr);
+      var WORD = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+      $("#hm-every").textContent = every <= 1 ? "every day" : "every " + (WORD[every] || every) + " days";
+    }
+
     /* ---------- months ---------- */
     var count = {};
     rel.forEach(function (e) { var k = e.date.slice(0, 7); count[k] = (count[k] || 0) + 1; });
@@ -51,6 +62,13 @@
       var cls = "hm-m" + (partial && m.k === nowK ? " part" : "") + (m.k === newestK ? " now" : "");
       return '<div class="' + cls + '" data-i="' + i + '" style="--i:' + i + ";--h:" + (m.n / max).toFixed(4) + '"><span class="hm-b"></span></div>';
     }).join("");
+    /* the scale: the tallest month carries its count (the first, if months tie) */
+    var maxI = months.findIndex(function (m) { return m.n === max; });
+    if (maxI >= 0) { bars.children[maxI].insertAdjacentHTML("beforeend", '<span class="hm-max" aria-hidden="true">' + max + "</span>"); }
+    $("#hm-src").innerHTML = "Source: the Version Control record, updated " + esc(D.asOf) + ". Each entry links its own sources.";
+    /* the whole stagger stays under 300ms, however many months the record spans */
+    var STAGGER = 280;
+    bars.style.setProperty("--stg", (STAGGER / Math.max(1, months.length - 1)).toFixed(2) + "ms");
     if (!CR.reducedMotion()) { bars.classList.add("draw"); }
 
     var years = "";
@@ -123,7 +141,7 @@
     }
     drawLeads();
     if (!CR.reducedMotion()) {
-      leads.style.animationDelay = (months.length * 16 + 600) + "ms";
+      leads.style.animationDelay = (STAGGER + 600) + "ms";
       leads.classList.add("draw");
     }
     window.addEventListener("resize", drawLeads);
