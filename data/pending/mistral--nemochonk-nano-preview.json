@@ -1,0 +1,123 @@
+{
+  "announcement_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "confidence": 1,
+  "date_hint": "2026-12-16",
+  "detected_on": "2026-12-18",
+  "detectors": [
+    "hf_orgs"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2026-12-17",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-18",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    "model_name": "Mistral 5 Nano - NemoChonk 95B (Preview)",
+    "organization": "Mistral",
+    "review_note": "the lab page mentions Artificial Analysis: check each benchmark figure's footnote before approving it as LAB_REPORTED.",
+    "summary": "Mistral reports the release of Mistral 5 Nano Preview (NemoChonk 95B) on December 17, 2026, a mixture-of-experts model with 95.2B total and 6.7B active parameters. Mistral states it is available as open weights under the Mistral 5 Ecosystem Open-Weight License, with text and image input and a 1M-token context window. Mistral reports results on Artificial Analysis intelligence, coding agent, and cyber indices, comparing them with GLM-5.3-Flash, Inkling 2 Small, Qwen4 35B A3B, and Qwen3.8-Flash-Next.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "Intelligence Index total",
+        "value": "35.7"
+      },
+      {
+        "benchmark_as_stated": "AA-Briefcase v1.1",
+        "value": "54.6"
+      },
+      {
+        "benchmark_as_stated": "AutomationBench-AA",
+        "value": "70.2"
+      },
+      {
+        "benchmark_as_stated": "GDP.pdf",
+        "value": "23.6"
+      },
+      {
+        "benchmark_as_stated": "FrontierCode 2.0-AA",
+        "value": "28.2"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench 4.1",
+        "value": "32.8"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench-Science 0.1",
+        "value": "18.1"
+      },
+      {
+        "benchmark_as_stated": "CritPt v2 Hard",
+        "value": "40.0"
+      },
+      {
+        "benchmark_as_stated": "AA-Omniscience v1.1 Accuracy",
+        "value": "19.7"
+      },
+      {
+        "benchmark_as_stated": "AA-Omniscience v1.1 Non-hallucination",
+        "value": "82.4"
+      },
+      {
+        "benchmark_as_stated": "HLE-Diamond",
+        "value": "24.6"
+      },
+      {
+        "benchmark_as_stated": "Coding Agent Index total",
+        "value": "31.1"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench 4.1",
+        "value": "25.8"
+      },
+      {
+        "benchmark_as_stated": "SWE-Atlas-QnA-AA",
+        "value": "48.4"
+      },
+      {
+        "benchmark_as_stated": "FrontierCode 2.0",
+        "value": "19.2"
+      },
+      {
+        "benchmark_as_stated": "Cyber Index total",
+        "value": "64.4"
+      },
+      {
+        "benchmark_as_stated": "CWE-Bench-AA",
+        "value": "68.3"
+      },
+      {
+        "benchmark_as_stated": "DeepsecBench-AA (F2)",
+        "value": "41.6"
+      },
+      {
+        "benchmark_as_stated": "CyberGym-E2E-AA",
+        "value": "83.2"
+      }
+    ]
+  },
+  "id": "mistral--nemochonk-nano-preview",
+  "model_hints": [
+    "NemoChonk-Nano-95B-A7B-Preview"
+  ],
+  "org": "mistral",
+  "signals": [
+    {
+      "date_hint": "2026-12-16",
+      "detector": "hf_orgs",
+      "model_hint": "NemoChonk-Nano-95B-A7B-Preview",
+      "org": "mistral",
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    }
+  ],
+  "status": "pending-review"
+}
