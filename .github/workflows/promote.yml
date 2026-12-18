@@ -86,3 +86,8 @@ jobs:
           if [ "$RESULT" = "success" ]; then state=success; else state=failure; fi
           desc="tests, validation and browser checks: $RESULT"
           gh api -X POST "repos/$REPO/statuses/$sha" -f state="$state" -f context="ci (nightly-pending)" -f target_url="$RUN_URL" -f description="$desc"
+          # Also post the individual check names that branch protection requires.
+          # Both reflect the same workflow_call aggregate: success only if every
+          # job in ci.yml passes, failure if any job fails.
+          gh api -X POST "repos/$REPO/statuses/$sha" -f state="$state" -f context="test" -f target_url="$RUN_URL" -f description="pipeline tests (nightly-pending): $RESULT"
+          gh api -X POST "repos/$REPO/statuses/$sha" -f state="$state" -f context="browser" -f target_url="$RUN_URL" -f description="page checks (nightly-pending): $RESULT"
