@@ -174,10 +174,10 @@ with sync_playwright() as p:
                     check(f"story view {k} reads a mark's record from the keyboard @{w}", "Open in explorer" in tip, tip[:60])
                     pg.keyboard.press("Escape")
             if page == "index.html":
-                got = pg.evaluate("""() => [document.getElementById('hm-n').textContent, document.querySelectorAll('#hm-bars .hm-m').length,
+                got = pg.evaluate("""() => [document.getElementById('hm-n').textContent, document.querySelectorAll('.hm-l').length,
                     [...document.querySelectorAll('.hm-t:not(.gone) .hm-tn')].map(t => t.textContent), document.querySelectorAll('.hm-t').length]""")
-                check(f"home counts, months and findings load from the record @{w}",
-                      got[0].replace(",", "").isdigit() and got[1] > 12 and got[3] >= 2 and len(got[2]) == got[3] and all(any(c.isdigit() for c in t) for t in got[2]), got)
+                check(f"home count, one line per release and findings load from the record @{w}",
+                      got[0].replace(",", "").isdigit() and str(got[1]) == got[0].replace(",", "") and got[3] >= 2 and len(got[2]) == got[3] and all(any(c.isdigit() for c in t) for t in got[2]), got)
                 last = pg.evaluate("document.getElementById('hm-last').textContent")
                 check(f"home count and newest release match the record @{w}",
                       got[0].replace(",", "") == str(EXPECT_COUNT) and EXPECT_NEWEST_DATE in last
@@ -189,9 +189,30 @@ with sync_playwright() as p:
                 pg.keyboard.press("ArrowLeft")
                 pg.wait_for_timeout(100)
                 read = pg.evaluate("document.getElementById('hm-read').textContent")
-                check(f"home reads a month's count from the keyboard @{w}", "release" in read, read)
+                check(f"home reads a release and the count from the keyboard @{w}", "release" in read, read)
             check(f"{page} no errors or failed requests @{w}", not errs, errs[:2])
             pg.close()
+
+    # one dropped request must not leave the home page without its record
+    for part in ("js/app.js", "js/home.js", "views.json.gz", "entries/2025"):
+        pg = b.new_page(viewport={"width": 1440, "height": 900})
+        dropped = []
+
+        def drop(route):
+            if part in route.request.url and not dropped:
+                dropped.append(route.request.url)
+                route.abort("connectionrefused")
+            else:
+                route.continue_()
+        pg.route("**/*", drop)
+        pg.goto(url + "index.html")
+        try:
+            pg.wait_for_selector(".hm-lab", state="attached", timeout=10000)
+        except Exception:
+            pass
+        check(f"home draws the record after one dropped request for {part}",
+              bool(dropped) and pg.locator(".hm-l").count() == EXPECT_COUNT, dropped)
+        pg.close()
 
     # touch: the first tap shows the record, a tap elsewhere closes it, a second tap opens it
     ctx = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)

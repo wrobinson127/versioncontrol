@@ -1,6 +1,6 @@
 """The home page counts its figures from the record when it loads.
 
-The release count, the monthly pulse and the three findings are filled by
+The release count, the labs' counts and the three findings are filled by
 site/js/home.js from the published files, so the page itself carries no
 typed-in count that could drift from the data.
 """
@@ -23,7 +23,7 @@ def test_home_loads_its_script():
 
 
 def test_no_count_is_typed_into_the_page():
-    for id_ in ("hm-n", "hm-bars", "hm-first", "hm-last"):
+    for id_ in ("hm-n", "hm-labs", "hm-first", "hm-last"):
         assert not re.search(r"\d", re.sub(r"<[^>]+>", "", _el(id_))), id_
     for id_ in ("t-card", "t-pair"):
         num = re.search(r'<span class="hm-tn num">(.*?)</span></span>', _el(id_), re.S).group(1)
