@@ -168,18 +168,22 @@
     return fetch(b + p, fresh ? { cache: "no-store" } : undefined).then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status + " for " + p); } return r; });
   }
   /* A request that is dropped, or has not answered in 6 seconds, is asked for
-     once more and the first answer wins, so one bad connection cannot leave the
-     page empty. An HTTP error fails at once. */
+     once more beside the first. The first good answer wins, and it fails only
+     when no request is left to wait for, so one bad connection cannot leave the
+     page empty. An HTTP error is not asked for again. */
   function insist(ask) {
     return new Promise(function (done, fail) {
-      var again = false;
-      function retry() { again = true; clearTimeout(t); ask(true).then(done, fail); }
-      var t = setTimeout(retry, 6000);
-      ask(false).then(function (v) { clearTimeout(t); done(v); }, function (e) {
-        if (again) { return; }
-        clearTimeout(t);
-        if (e instanceof TypeError) { t = setTimeout(retry, 600); } else { fail(e); }
-      });
+      var out = 0, again = false, t = setTimeout(retry, 6000);
+      function send(fresh) {
+        out++;
+        ask(fresh).then(function (v) { clearTimeout(t); done(v); }, function (e) {
+          out--;
+          if (!again) { clearTimeout(t); if (e instanceof TypeError) { t = setTimeout(retry, 600); return; } }
+          if (!out) { fail(e); }
+        });
+      }
+      function retry() { again = true; send(true); }
+      send(false);
     });
   }
   function resolveBase() {

@@ -1,6 +1,6 @@
 """The home page counts its figures from the record when it loads.
 
-The release count, the labs' counts and the three findings are filled by
+The release count, the labs' counts and the findings are filled by
 site/js/home.js from the published files, so the page itself carries no
 typed-in count that could drift from the data.
 """

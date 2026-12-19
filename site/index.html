@@ -51,6 +51,7 @@
   </div>
 </header>
 <main id="main" class="canvas home" tabindex="-1">
+<div class="hm-stage" id="hm-stage">
 <section class="hm-hero" aria-labelledby="hm-h">
   <div class="hm-intro">
     <h1 id="hm-h">The twelve labs we track now release a new AI model about <span id="hm-every">every three days</span>.</h1>
@@ -60,20 +61,23 @@
       <a class="hm-also" href="overview.html">Explore the record</a>
     </nav>
     <noscript><p class="noscript">The counts on this page are read from the dataset with JavaScript. Without it, every number is in the <a href="data.html">dataset files</a>.</p></noscript>
+    <p class="load-error" id="hm-fail" role="alert" hidden>The record could not be loaded in this session. Reloading the page retries.</p>
   </div>
   <figure class="hm-pulse" id="hm-pulse">
-    <div class="hm-plot" id="hm-plot" tabindex="0" role="group" aria-describedby="hm-read" aria-label="Every release on record. Arrow keys move from release to release, Enter opens one.">
+    <div class="hm-plot" id="hm-plot" tabindex="0" role="slider" aria-label="Releases over time. Enter opens the release.">
       <svg class="hm-pic" id="hm-pic" aria-hidden="true"></svg>
-      <p class="hm-read" id="hm-read" aria-live="polite"></p>
+      <p class="hm-read" id="hm-read"></p>
     </div>
     <div class="hm-labs" id="hm-labs" role="group" aria-label="Labs"></div>
-    <p class="hm-total"><span class="hm-n num" id="hm-n"><span class="sk"></span></span><span class="hm-nl" id="hm-nl">releases on record</span><span class="hm-end" id="hm-last"></span></p>
+    <p class="hm-total"><span class="hm-n num" id="hm-n"><span class="sk"></span></span><span class="hm-nl" id="hm-nl">releases on record</span><span class="hm-end" id="hm-last"></span>
+      <span class="hm-slot"><span class="hm-cue" aria-hidden="true"><span class="hm-cue-m">Move across the chart to go back in time</span><span class="hm-cue-t">Drag to go back in time</span></span><a class="hm-open" id="hm-open" hidden></a></span></p>
     <p class="hm-end hm-end-l" id="hm-first"></p>
     <div class="hm-years" id="hm-years" aria-hidden="true"></div>
     <p class="hm-src" id="hm-src"></p>
     <figcaption class="sr" id="hm-cap">Releases per month on the record.</figcaption>
   </figure>
 </section>
+</div>
 <section class="hm-takes" aria-label="Findings from the record">
   <ul class="hm-tl">
     <li class="hm-t" id="t-card"><span class="hm-tn num"><span class="sk"></span></span><span class="hm-tw">of checked releases came with a system card, the lab's safety report</span></li>
@@ -107,5 +111,6 @@
 <script>window.CR||document.write('<script src="js/app.js?again"><\/script>')</script>
 <script src="js/home.js"></script>
 <script>window.hmRan||document.write('<script src="js/home.js?again"><\/script>')</script>
+<script>if(!window.hmRan){document.getElementById("hm-fail").hidden=false;document.getElementById("hm-stage").className+=" failed";}</script>
 </body>
 </html>
