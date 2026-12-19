@@ -1,0 +1,45 @@
+{
+  "announcement_url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+  "confidence": 1,
+  "date_hint": "2026-12-08",
+  "detected_on": "2026-12-08",
+  "detectors": [
+    "rss"
+  ],
+  "draft_entry": {
+    "availability_class": "public_service",
+    "benchmarks": [],
+    "date": "2026-12-08",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-08",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+    },
+    "model_name": "Nano Banana 3",
+    "organization": "Google",
+    "summary": "Google released Nano Banana 3, an image generation and editing model, within the Gemini app on 2026-12-08. Google states that all Gemini users aged 18 and older have access, with limits varying by subscription. Google reports added features including template and style galleries, custom styles, object-level editing, transparent backgrounds, and SynthID watermarks with C2PA credentials. The announcement reports no benchmark figures and links no system card, model card, usage policy, or paper.",
+    "unpinned_claims": []
+  },
+  "id": "google-deepmind--nano-banana-3",
+  "model_hints": [
+    "Nano Banana 3"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2026-12-08",
+      "detector": "rss",
+      "model_hint": "Nano Banana 3",
+      "org": "google-deepmind",
+      "title": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+    }
+  ],
+  "status": "pending-review"
+}

@@ -1,0 +1,67 @@
+{
+  "announcement_url": "https://mistral.ai/news/mistral-5/",
+  "confidence": 1,
+  "date_hint": "2026-12-17",
+  "detected_on": "2026-12-18",
+  "detectors": [
+    "epoch"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2026-12-17",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-18",
+      "source_url": "https://mistral.ai/news/mistral-5/"
+    },
+    "model_name": "Mistral 5 Nano and Flash",
+    "organization": "Mistral AI",
+    "review_note": "the lab page mentions Artificial Analysis: check each benchmark figure's footnote before approving it as LAB_REPORTED.",
+    "summary": "Mistral AI reports the preview release of Mistral 5 Nano and Mistral 5 Flash, dated December 17, 2026, developed with NVIDIA. Mistral reports a score of 40.4 on the AA Intelligence Index for Flash and 77% on an internal monorepo coding evaluation. Model weights are downloadable from Hugging Face under the Mistral Ecosystem Open-Weight 5 license. Mistral also states that both models are available through OpenRouter, the Mistral platform, and Mistral Vibe.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "AA Intelligence Index",
+        "value": "40.4"
+      },
+      {
+        "benchmark_as_stated": "Surge AI Blind Win Rate",
+        "value": "68%"
+      },
+      {
+        "benchmark_as_stated": "Surge AI Blind Win Rate",
+        "value": "64%"
+      },
+      {
+        "benchmark_as_stated": "Mistral Monorepo PRs (Pass@1)",
+        "value": "77%"
+      },
+      {
+        "benchmark_as_stated": "Internal multi-turn agentic benchmark",
+        "value": "45 percentage points higher"
+      }
+    ]
+  },
+  "id": "mistral--mistral-5-flash-preview",
+  "model_hints": [
+    "Mistral 5 Flash Preview"
+  ],
+  "org": "mistral",
+  "signals": [
+    {
+      "date_hint": "2026-12-17",
+      "detector": "epoch",
+      "model_hint": "Mistral 5 Flash Preview",
+      "org": "mistral",
+      "title": "Mistral 5 Flash Preview",
+      "url": "https://mistral.ai/news/mistral-5/"
+    }
+  ],
+  "status": "pending-review"
+}

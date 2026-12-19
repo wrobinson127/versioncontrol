@@ -1,0 +1,55 @@
+{
+  "announcement_url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+  "confidence": 2,
+  "date_hint": "2026-12-15",
+  "detected_on": "2026-12-16",
+  "detectors": [
+    "openrouter",
+    "rss"
+  ],
+  "draft_entry": {
+    "availability_class": "public_api",
+    "benchmarks": [],
+    "date": "2026-12-15",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-16",
+      "source_url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+    },
+    "model_name": "Lyria 4",
+    "organization": "Google DeepMind",
+    "summary": "Google DeepMind reports the release of Lyria 4, a music generation model, dated 2026-12-15. The lab states that it is rolling out in Google Flow Music, the Gemini API, Google AI Studio, and the Gemini app for eligible Google AI Ultra subscribers, with private preview in Gemini for business via the API. The lab describes section editing, stem editing, audio references, and tracks up to five minutes. The announcement reports no benchmark figures. The lab states that generated and edited tracks carry an imperceptible SynthID audio watermark.",
+    "unpinned_claims": []
+  },
+  "id": "google-deepmind--lyria-4",
+  "model_hints": [
+    "Lyria 4",
+    "lyria-4"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2026-12-15",
+      "detector": "rss",
+      "model_hint": "Lyria 4",
+      "org": "google-deepmind",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+    },
+    {
+      "date_hint": "2026-12-15",
+      "detector": "openrouter",
+      "model_hint": "lyria-4",
+      "org": "google-deepmind",
+      "title": "Google: Lyria 4",
+      "url": "https://openrouter.ai/google/lyria-4"
+    }
+  ],
+  "status": "pending-review"
+}
