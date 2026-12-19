@@ -8,8 +8,10 @@ console error, failed request or 4xx/5xx response; and, at 768, no text
 crushed sideways (a visible text block narrower than 120px holding more
 than three words).
 
-On the home page, at every width: the release count, the months and the
-three findings load from the record, and a month reads from the keyboard.
+On the home page, at every width: the release count, one line per release
+and the findings load from the record, and a release reads from the
+keyboard. One dropped request for a script or data file does not leave
+the page without its record.
 
 On the story:
   - at 390 and 768, no chart label renders below 11px;
@@ -174,6 +176,8 @@ with sync_playwright() as p:
                     check(f"story view {k} reads a mark's record from the keyboard @{w}", "Open in explorer" in tip, tip[:60])
                     pg.keyboard.press("Escape")
             if page == "index.html":
+                # the record draws itself on arrival; read it once that has finished
+                pg.wait_for_function("document.querySelector('.hm-l') && !document.querySelector('.opening')", timeout=15000)
                 got = pg.evaluate("""() => [document.getElementById('hm-n').textContent, document.querySelectorAll('.hm-l').length,
                     [...document.querySelectorAll('.hm-t:not(.gone) .hm-tn')].map(t => t.textContent), document.querySelectorAll('.hm-t').length]""")
                 check(f"home count, one line per release and findings load from the record @{w}",
