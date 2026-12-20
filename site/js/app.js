@@ -164,8 +164,27 @@
   /* deployed: data/ beside the pages; repository layout: site/ next to data/ */
   var BASES = ["./data/", "../data/", "/data/"];
   var base = null, baseP = null, manifestP = null;
-  function fetchAt(b, p) {
-    return fetch(b + p).then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status + " for " + p); } return r; });
+  function fetchAt(b, p, fresh) {
+    return fetch(b + p, fresh ? { cache: "no-store" } : undefined).then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status + " for " + p); } return r; });
+  }
+  /* A request that is dropped, or has not answered in 6 seconds, is asked for
+     once more beside the first. The first good answer wins, and it fails only
+     when no request is left to wait for, so one bad connection cannot leave the
+     page empty. An HTTP error is not asked for again. */
+  function insist(ask) {
+    return new Promise(function (done, fail) {
+      var out = 0, again = false, t = setTimeout(retry, 6000);
+      function send(fresh) {
+        out++;
+        ask(fresh).then(function (v) { clearTimeout(t); done(v); }, function (e) {
+          out--;
+          if (!again) { clearTimeout(t); if (e instanceof TypeError) { t = setTimeout(retry, 600); return; } }
+          if (!out) { fail(e); }
+        });
+      }
+      function retry() { again = true; send(true); }
+      send(false);
+    });
   }
   function resolveBase() {
     if (baseP) { return baseP; }
@@ -173,14 +192,15 @@
     function next() {
       if (i >= BASES.length) { return Promise.reject(new Error("the data folder was not found")); }
       var b = BASES[i++];
-      return fetchAt(b, "manifest.json").then(function (r) { base = b; manifestP = r.json(); return b; }, next);
+      return insist(function (fresh) { return fetchAt(b, "manifest.json", fresh).then(function (r) { return r.json(); }); })
+        .then(function (m) { base = b; manifestP = Promise.resolve(m); return b; }, next);
     }
     baseP = next();
     return baseP;
   }
-  function loadJson(p) { return resolveBase().then(function (b) { return fetchAt(b, p); }).then(function (r) { return r.json(); }); }
+  function loadJson(p) { return resolveBase().then(function (b) { return insist(function (fresh) { return fetchAt(b, p, fresh).then(function (r) { return r.json(); }); }); }); }
   function loadGz(p) {
-    return resolveBase().then(function (b) { return fetchAt(b, p); }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+    return resolveBase().then(function (b) { return insist(function (fresh) { return fetchAt(b, p, fresh).then(function (r) { return r.arrayBuffer(); }); }); }).then(function (buf) {
       var head = new Uint8Array(buf.slice(0, 2));
       if (head.length === 2 && head[0] === 0x1f && head[1] === 0x8b && typeof DecompressionStream !== "undefined") {
         return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).json();

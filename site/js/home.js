@@ -1,10 +1,11 @@
-/* The home page: the count of releases, one bar per month since the first
-   entry, and three findings. Every figure is counted from the published
+/* The home page: every release on record drawn as one line, a time line that
+   sweeps the count back to any day, and the findings. Every figure is counted from the published
    record when the page loads; nothing is typed in. */
 
 (function () {
   "use strict";
   var CR = window.CR, $ = CR.$, esc = CR.esc;
+  window.hmRan = true;   // index.html asks for this file once more if it never ran
   CR.initShell();
 
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -31,18 +32,15 @@
     CR.addRecordToPalette(D);                          // home search finds labs and models, as on every other page
     var rel = D.releases;
     console.assert(rel.length === D.views.tiles.releases_recorded, "release count matches the derived tile");
-    $("#hm-n").textContent = rel.length.toLocaleString("en-GB");
 
-    /* the title's pace: days of this year on record divided by this year's
-       releases, rounded to whole days (tools/check_pages.py recomputes it) */
-    var yr = D.asOf.slice(0, 4);
-    var nYr = rel.filter(function (e) { return e.date.slice(0, 4) === yr; }).length;
-    var daysYr = (Date.UTC(+yr, +D.asOf.slice(5, 7) - 1, +D.asOf.slice(8, 10)) - Date.UTC(+yr, 0, 1)) / 864e5 + 1;
-    if (nYr) {
-      var every = Math.round(daysYr / nYr);
-      var WORD = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-      $("#hm-every").textContent = every <= 1 ? "every day" : "every " + (WORD[every] || every) + " days";
-    }
+    /* the title's pace: the last 365 days on record divided by their releases,
+       rounded to whole days (tools/check_pages.py recomputes it). A full year,
+       so it reads the same way in January as in December. */
+    var from = new Date(Date.parse(D.asOf) - 365 * 864e5).toISOString().slice(0, 10);
+    var nYr = rel.filter(function (e) { return e.date > from; }).length;
+    var every = Math.round(365 / Math.max(1, nYr));
+    var WORD = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+    $("#hm-every").textContent = every <= 1 ? "every day" : "every " + (WORD[every] || every) + " days";
 
     /* ---------- months ---------- */
     var count = {};
@@ -50,102 +48,288 @@
     var nowK = D.asOf.slice(0, 7), months = [];
     for (var k = D.meta.first_date.slice(0, 7); k <= nowK; k = nextMonth(k)) { months.push({ k: k, n: count[k] || 0 }); }
     var partial = +D.asOf.slice(8, 10) < lastDayOf(nowK);
-    var max = Math.max.apply(null, months.map(function (m) { return m.n; })) || 1;
 
-    var oldest = rel[rel.length - 1], newest = rel[0];
+    var oldest = rel[rel.length - 1];
     $("#hm-first").innerHTML = "<b>" + esc(oldest.model_name) + "</b>, <i>" + dayName(oldest.date) + "</i>";
-    $("#hm-last").innerHTML = "<b>" + esc(newest.model_name) + "</b>, <i>" + dayName(newest.date) + "</i>";
-    var newestK = newest.date.slice(0, 7);
+    $("#hm-src").textContent = "One line per release. Each band is a lab; its height is that lab's releases so far." +
+      " Source: the Version Control record, updated " + D.asOf + ".";
 
-    var bars = $("#hm-bars");
-    bars.innerHTML = months.map(function (m, i) {
-      var cls = "hm-m" + (partial && m.k === nowK ? " part" : "") + (m.k === newestK ? " now" : "");
-      return '<div class="' + cls + '" data-i="' + i + '" style="--i:' + i + ";--h:" + (m.n / max).toFixed(4) + '"><span class="hm-b"></span></div>';
+    /* ---------- the picture: the running total split into one band per lab ---------- */
+    var DAY = 864e5, t0 = Date.parse(months[0].k + "-01"), tNow = Date.parse(D.asOf) + DAY;
+    /* oldest first; every release is one line */
+    var marks = rel.slice().reverse().map(function (e) { return { e: e, t: Date.parse(e.date) + DAY / 2 }; });
+    var labs = CR.ORG_ORDER.filter(function (o) { return marks.some(function (m) { return m.e.org === o; }); });
+    var fig = $("#hm-pulse"), plot = $("#hm-plot"), pic = $("#hm-pic"), read = $("#hm-read"), names = $("#hm-labs");
+    var nEl = $("#hm-n"), nl = $("#hm-nl"), last = $("#hm-last"), intro = document.querySelector(".hm-intro"), total = document.querySelector(".hm-total"), open = $("#hm-open");
+
+    /* a button per lab, beside its band or in a row under the chart: pointing at
+       one lifts it, a press holds it and a second press lets it go. While a lab
+       is held, a link under the count opens its releases in the explorer. */
+    names.innerHTML = labs.map(function (o) {
+      return '<button type="button" class="hm-lab" data-o="' + o + '" aria-pressed="false">' + esc(CR.ORG_NAMES[o]) + ' <span class="hm-ln"></span></button>';
     }).join("");
-    /* the scale: the tallest month carries its count (the first, if months tie) */
-    var maxI = months.findIndex(function (m) { return m.n === max; });
-    if (maxI >= 0) { bars.children[maxI].insertAdjacentHTML("beforeend", '<span class="hm-max" aria-hidden="true">' + max + "</span>"); }
-    $("#hm-src").innerHTML = "Source: the Version Control record, updated " + esc(D.asOf) + ". Each entry links its own sources.";
-    /* the whole stagger stays under 300ms, however many months the record spans */
-    var STAGGER = 280;
-    bars.style.setProperty("--stg", (STAGGER / Math.max(1, months.length - 1)).toFixed(2) + "ms");
-    if (!CR.reducedMotion()) { bars.classList.add("draw"); }
+    var btn = {};
+    Array.prototype.forEach.call(names.children, function (b) { btn[b.dataset.o] = b; });
 
-    var years = "";
-    months.forEach(function (m, i) {
-      if (m.k.slice(5) === "01") { years += '<span style="left:' + (100 * (i + 0.5) / months.length).toFixed(3) + '%;transform:translateX(-50%)">' + m.k.slice(0, 4) + "</span>"; }
+    var W, H, edge, unit, wide, words = [];
+    /* boxes measured from the chart's own corner */
+    function box(r) { var p = plot.getBoundingClientRect(); return { l: r.left - p.left, t: r.top - p.top, r: r.right - p.left, b: r.bottom - p.top }; }
+    function X(t) { return edge * (t - t0) / (tNow - t0); }
+    function rect(x, y, w, h, cls) {
+      return '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + w.toFixed(2) + '" height="' + Math.max(0, h).toFixed(2) + '" class="' + cls + '"/>';
+    }
+    function draw() {
+      W = plot.clientWidth; H = plot.clientHeight;
+      if (!W || !H) { return false; }
+      /* the stylesheet alone decides the layout: names beside the chart, or under it */
+      wide = getComputedStyle(fig).getPropertyValue("--wide").trim() === "1";
+      var lw = wide ? 1.5 : 0.8, n = {}, over = "", out = "";
+      var steps = labs.map(function () { return []; }), lines = labs.map(function () { return ""; });
+      edge = wide ? box(names.getBoundingClientRect()).l : W - 10; unit = H / marks.length;
+      pic.setAttribute("viewBox", "0 0 " + W + " " + H);
+      labs.forEach(function (o) { n[o] = 0; });
+      marks.forEach(function (m) {
+        n[m.e.org]++;
+        var base = 0, x = X(m.t);
+        for (var k = labs.length - 1; k >= 0; k--) {
+          base += n[labs[k]];
+          if (labs[k] === m.e.org) { m.x = x; m.y = H - base * unit; m.h = n[labs[k]] * unit; lines[k] += rect(x - lw / 2, m.y, lw, m.h, "hm-l"); }
+          steps[k].push([x, H - base * unit, n[labs[k]]]);
+        }
+      });
+      labs.forEach(function (o, k) {
+        var p = "", back = "", s0 = steps[k].filter(function (s) { return s[2]; });
+        s0.forEach(function (s) { p += p ? "H" + s[0].toFixed(1) + "V" + s[1].toFixed(1) : "M" + s[0].toFixed(1) + " " + s[1].toFixed(1); });
+        /* the band: along its own top edge, back along its base */
+        for (var q = s0.length - 1; q >= 0; q--) { back += "V" + (s0[q][1] + s0[q][2] * unit).toFixed(1) + "H" + s0[q][0].toFixed(1); }
+        out += '<g class="hm-b' + (k % 2 ? " alt" : "") + '" data-o="' + o + '"><path class="hm-f" d="' + p + "H" + edge + back + 'Z"/>' + lines[k] + "</g>";
+        over += '<path class="hm-c" data-o="' + o + '" d="' + p + "H" + edge + '"/>';
+      });
+      /* names stay 20px apart: settled from the baseline up, where the bands are thin */
+      var low = H + 10, at = {};
+      for (var k = labs.length - 1; k >= 0 && wide; k--) {
+        var end = steps[k][steps[k].length - 1], mid = end[1] + end[2] * unit / 2, y = Math.min(low - 20, mid);
+        low = y; btn[labs[k]].style.top = y.toFixed(1) + "px";
+        over += '<path class="hm-tie" data-o="' + labs[k] + '" d="M' + (edge + 3) + " " + mid.toFixed(1) + "L" + (edge + 14) + " " + y.toFixed(1) + '"/>';
+      }
+      pic.innerHTML = '<defs><linearGradient id="hm-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hm-g0"/><stop offset="1" class="hm-g1"/></linearGradient></defs>' +
+        out + over + '<rect class="hm-veil" id="hm-veil" y="-12" height="' + (H + 12) + '"/><g id="hm-on"></g>' +
+        '<line class="hm-time" id="hm-time"/><circle class="hm-dot" id="hm-dot" r="6"/>';
+      $("#hm-years").innerHTML = months.filter(function (m) { return m.k.slice(5) === "01" && X(Date.parse(m.k + "-01")) < W - 44; }).map(function (m) {
+        return '<span style="left:' + X(Date.parse(m.k + "-01")).toFixed(1) + 'px">' + m.k.slice(0, 4) + "</span>";
+      }).join("");
+      /* the lines of the title block, for the name tag to keep clear of */
+      var range = document.createRange();
+      range.selectNodeContents(intro);
+      words = Array.prototype.filter.call(range.getClientRects(), function (r) { return r.width && r.width < intro.clientWidth; }).map(box);
+      return true;
+    }
+
+    /* ---------- reading it: a moment (at), a lab (over or held), a release (cur) ---------- */
+    var at = tNow, cur = null, over = null, held = null, raf = 0, resting = false, lifted = null;
+    /* on record by the end of that day, so a count and its date always agree */
+    function until(t) { var end = (Math.floor(t / DAY) + 1) * DAY; return function (m) { return m.t < end; }; }
+    function inLab(o) { return function (m) { return !o || m.e.org === o; }; }
+    function day(t) { return new Date(Math.min(t, tNow - 1)).toISOString().slice(0, 10); }
+    /* everything on screen for one moment. Each number is a count of releases
+       on record by that day; at rest the moment is today. */
+    function show() {
+      var sofar = marks.filter(until(at)), today = at >= tNow, by = {};
+      /* the lab the count speaks for: one held, or pointed at by name */
+      var lab = held || (cur ? null : over), mine = sofar.filter(inLab(lab)), up = over || held;
+      labs.forEach(function (o) { by[o] = 0; });
+      sofar.forEach(function (m) { by[m.e.org]++; });
+      nEl.textContent = mine.length.toLocaleString("en-GB");
+      nl.textContent = (lab ? CR.ORG_NAMES[lab] + " " : "") + (mine.length === 1 ? "release" : "releases") + (today ? " on record" : " by " + dayName(day(at)));
+      var nw = mine[mine.length - 1];
+      last.innerHTML = nw ? "Newest: <b>" + esc(nw.e.model_name) + "</b>, <i>" + dayName(nw.e.date) + "</i>" : "&nbsp;";
+      labs.forEach(function (o) {
+        btn[o].lastElementChild.textContent = by[o];
+        btn[o].classList.toggle("up", o === up);
+        btn[o].setAttribute("aria-pressed", o === held);
+      });
+      /* the cue has done its work once someone has moved, or held a lab */
+      if (cur || held) { fig.classList.add("used"); }
+      open.hidden = !held;
+      if (held) { open.href = "explorer.html?lab=" + held + "&type=release"; open.textContent = "Open in the explorer"; open.setAttribute("aria-label", "Open " + CR.ORG_NAMES[held] + " in the explorer"); }
+      /* in the row under the chart, the lifted lab comes into view */
+      if (up !== lifted) { lifted = up; if (up && !wide) { names.scrollLeft = btn[up].offsetLeft - (names.clientWidth - btn[up].offsetWidth) / 2; } }
+      fig.classList.toggle("lifting", !!up);
+      fig.classList.toggle("holding", !!lab);
+      Array.prototype.forEach.call(pic.querySelectorAll("[data-o]"), function (g) { g.classList.toggle("up", g.getAttribute("data-o") === up); });
+      if (!W) { return; }
+      var x = X(at), top = H - sofar.length * unit, veil = $("#hm-veil"), tl = $("#hm-time"), dot = $("#hm-dot");
+      veil.setAttribute("x", x.toFixed(1)); veil.setAttribute("width", Math.max(0, edge - x + 1).toFixed(1));
+      tl.setAttribute("x1", x); tl.setAttribute("x2", x); tl.setAttribute("y1", top); tl.setAttribute("y2", H + 8);
+      dot.setAttribute("cx", x); dot.setAttribute("cy", top);
+      $("#hm-on").innerHTML = cur ? rect(cur.x - 1.5, cur.y, 3, cur.h, "hm-hot") : "";
+      fig.classList.toggle("reading", !!cur);
+      var l = marks.filter(inLab(held)), said = nEl.textContent + " " + nl.textContent;
+      plot.setAttribute("aria-valuemin", 1); plot.setAttribute("aria-valuemax", l.length);
+      plot.setAttribute("aria-valuenow", cur ? l.indexOf(cur) + 1 : l.length);
+      read.style.left = read.style.top = "0px";
+      if (!cur) { read.textContent = ""; plot.setAttribute("aria-valuetext", said); return; }
+      /* releases by one lab on one day share a line: the one that opens is
+         named first, the others after it */
+      var same = marks.filter(function (k) { return k.e.org === cur.e.org && k.e.date === cur.e.date; }), who = cur.e._orgName + ", " + dayName(cur.e.date);
+      var also = same.filter(function (k) { return k !== cur; }).map(function (k) { return k.e.model_name; }).join(", ");
+      read.innerHTML = "<b>" + esc(cur.e.model_name) + "</b> <span>" + esc(who) + "</span>" + (also ? ' <span class="hm-also-day">Same day: ' + esc(also) + "</span>" : "");
+      plot.setAttribute("aria-valuetext", cur.e.model_name + ", " + who + (also ? ", " + (same.indexOf(cur) + 1) + " of " + same.length + " that day" : "") + ". " + said);
+      place(x, top);
+    }
+    /* the name tag stands inside the chart, clear of the title, the count and the
+       dot: of the open spots, the one nearest the line's top, left side first */
+    function place(x, top) {
+      var w = read.offsetWidth, h = read.offsetHeight, best = null, cost = 1e9;
+      var off = words.concat([{ l: x - 8, t: top - 8, r: x + 8, b: top + 8 }], wide ? [] : [box(total.getBoundingClientRect())]);
+      [[x - w - 14, 0], [x + 14, 30], [x - w / 2, 60]].forEach(function (c) {
+        var l = Math.max(12, Math.min(W - w - 12, c[0]));
+        for (var y = 4; y <= H - h - 4; y += 6) {
+          var d = Math.abs(y - (top - h - 8)) + c[1] + Math.abs(l - c[0]);
+          if (d < cost && !off.some(function (o) { return l < o.r + 6 && l + w > o.l - 6 && y < o.b + 6 && y + h > o.t - 6; })) { cost = d; best = [l, y]; }
+        }
+      });
+      read.style.visibility = best ? "" : "hidden";
+      if (best) { read.style.left = best[0] + "px"; read.style.top = best[1] + "px"; }
+    }
+    /* a band lifts once the pointer has stayed on it a moment, so crossing the
+       record quickly does not flash lab after lab */
+    var want = null, wait = 0;
+    function settle(o) {
+      if (o && o === over) { return o; }
+      if (o !== want) {
+        unsettle();
+        want = o;
+        if (o) { wait = setTimeout(function () { if (cur) { over = want; show(); } }, 140); }
+      }
+      return null;
+    }
+    function unsettle() { clearTimeout(wait); want = null; }
+    function set(t, m, o) { cancelAnimationFrame(raf); resting = false; fig.classList.remove("opening"); at = t; cur = m; over = o; show(); }
+    /* the moment glides to t and the counts with it */
+    function glide(t, ms, done) {
+      cancelAnimationFrame(raf);
+      if (CR.reducedMotion() || document.hidden) { at = t; show(); if (done) { done(); } return; }
+      var from = at, start = performance.now();
+      raf = requestAnimationFrame(function step(now) {
+        var k = Math.max(0, Math.min(1, (now - start) / ms));
+        at = k === 1 ? t : from + (t - from) * (1 - Math.pow(1 - k, 3));
+        show();
+        if (k < 1) { raf = requestAnimationFrame(step); } else if (done) { done(); }
+      });
+    }
+    function rest() {
+      if (resting) { return; }
+      unsettle();
+      fig.classList.remove("opening"); cur = null; over = null; resting = true;
+      glide(tNow, 350, function () { resting = false; });
+    }
+    /* back to today where a moment or a lab is being read */
+    function reading() { return cur || over || at < tNow; }
+
+    /* the moment under the pointer, the lab whose band is there, and the nearest release */
+    function look(ev, reach) {
+      var r = plot.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, best = null, bd = 1e9, o = held, i;
+      if (x > edge + 10) { return null; }
+      var t = Math.max(marks[0].t, Math.min(tNow, t0 + (tNow - t0) * x / edge)), base = H;
+      for (i = labs.length - 1; i >= 0 && !held; i--) {
+        var n = marks.filter(until(t)).filter(inLab(labs[i])).length * unit;
+        if (y <= base && y > base - n) { o = labs[i]; }
+        base -= n;
+      }
+      /* over a band, only that lab's releases are named, so the name and the
+         lifted band always agree */
+      marks.filter(inLab(o)).forEach(function (m) {
+        var dx = Math.abs(m.x - x), d = dx * 3 + (o ? 0 : y < m.y ? m.y - y : 0);
+        if (dx <= reach && (o || m.y - y <= 30) && d < bd) { bd = d; best = m; }
+      });
+      /* a release under the pointer can be opened; elsewhere the last one before the line is named */
+      var hit = best && Math.abs(best.x - x) <= Math.max(7, reach - 7) ? best : null;
+      if (!best) { marks.filter(inLab(o)).forEach(function (m) { if (m.t <= t) { best = m; } }); }
+      return { t: best ? Math.max(t, best.t) : t, m: best, o: o || (hit ? hit.e.org : null), hit: hit, band: o };
+    }
+    function go(m) { location.href = "explorer.html?id=" + encodeURIComponent(m.e.id); }
+    /* the words and links over the picture keep the pointer to themselves */
+    function overIntro(ev) {
+      var p = plot.getBoundingClientRect(), x = ev.clientX - p.left, y = ev.clientY - p.top;
+      return words.some(function (r) { return x < r.r + 16 && y > r.t - 16 && y < r.b + 16; });
+    }
+
+    /* pointer: moving sweeps, a click opens the release under it */
+    plot.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType !== "mouse") { return; }
+      var v = overIntro(ev) ? null : look(ev, 14);
+      if (!v) { if (reading()) { rest(); } plot.classList.remove("hit"); return; }
+      plot.classList.toggle("hit", !!v.hit);
+      set(v.t, v.m, settle(v.o));
     });
-    $("#hm-years").innerHTML = years;
+    plot.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse" && reading()) { rest(); } });
+
+    /* touch: a sideways drag sweeps and an up or down one still scrolls; a tap
+       reads a release, and a second tap on it opens it */
+    var down = null;
+    plot.addEventListener("pointerdown", function (ev) { down = ev.pointerType === "mouse" ? null : { x: ev.clientX, moved: false }; });
+    plot.addEventListener("pointermove", function (ev) {
+      if (!down || ev.pointerType === "mouse") { return; }
+      if (Math.abs(ev.clientX - down.x) > 6) { down.moved = true; }
+      if (down.moved) { var v = look(ev, 24); if (v) { set(v.t, v.m, settle(v.o)); } }
+    });
+    plot.addEventListener("pointercancel", function () { if (down && !down.moved && reading()) { rest(); } down = null; });
+    plot.addEventListener("click", function (ev) {
+      var touch = down, v = look(ev, touch ? 24 : 14);
+      down = null;
+      if (!v || (touch && touch.moved)) { return; }
+      if (touch) { if (v.hit && v.hit === cur) { go(v.hit); } else { set(v.t, v.m, v.o); } return; }
+      if (v.hit) { go(v.hit); } else { hold(v.band === held ? null : v.band); }
+    });
+    document.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse" && !plot.contains(ev.target) && reading()) { rest(); } });
+
+    /* labs */
+    function hold(o) { held = o; show(); }
+    names.addEventListener("pointerover", function (ev) { var b = ev.target.closest(".hm-lab"); if (b && ev.pointerType === "mouse") { unsettle(); cur = null; over = b.dataset.o; resting = false; glide(tNow, 250); } });
+    names.addEventListener("pointerleave", function () { if (reading()) { rest(); } });
+    names.addEventListener("focusin", function (ev) { if (ev.target.matches(":focus-visible")) { set(tNow, null, ev.target.dataset.o); } });
+    names.addEventListener("focusout", function () { over = null; show(); });
+    names.addEventListener("click", function (ev) {
+      var b = ev.target.closest(".hm-lab");
+      if (!b) { return; }
+      hold(b.dataset.o === held ? null : b.dataset.o);
+    });
+
+    /* keyboard: arrows step release by release, through the held lab where there is one */
+    plot.addEventListener("keydown", function (ev) {
+      var l = marks.filter(inLab(held)), i = l.indexOf(cur), n = l.length - 1, k = ev.key;
+      if (k === "Enter" && cur) { go(cur); return; }
+      if (k === "ArrowLeft" || k === "ArrowDown") { i = i < 0 ? n : Math.max(0, i - 1); }
+      else if (k === "ArrowRight" || k === "ArrowUp") { i = i < 0 ? n : Math.min(n, i + 1); }
+      else if (k === "Home") { i = 0; }
+      else if (k === "End") { i = n; }
+      else { return; }
+      ev.preventDefault();
+      unsettle();
+      set(l[i].t, l[i], l[i].e.org);
+    });
+    fig.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { held = null; rest(); } });
+    plot.addEventListener("blur", function () { if (reading()) { rest(); } });
+
+    function redraw() { if (draw()) { show(); } }
+    redraw();
+    /* drawn again at every size, so a page that opens with no size still fills in */
+    if (window.ResizeObserver) { new ResizeObserver(redraw).observe(plot); } else { window.addEventListener("resize", redraw); }
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(redraw); }
+    /* once, on arrival: the record draws itself from its first release to today */
+    if (!CR.reducedMotion() && !document.hidden) {
+      fig.classList.add("opening");
+      at = marks[0].t;
+      glide(tNow, 1500, function () { fig.classList.remove("opening"); });
+      document.addEventListener("visibilitychange", function () { if (document.hidden && fig.classList.contains("opening")) { set(tNow, null, null); } });
+    }
 
     /* a table for screen readers: every month and its count */
     $("#hm-cap").innerHTML = "Releases per month, " + monthName(months[0].k) + " to " + monthName(nowK) + "." +
       '<table><thead><tr><th scope="col">Month</th><th scope="col">Releases</th></tr></thead><tbody>' +
       months.map(function (m) { return "<tr><td>" + monthLabel(m.k, partial && m.k === nowK ? D.asOf : null) + "</td><td>" + m.n + "</td></tr>"; }).join("") +
       "</tbody></table>";
-
-    /* ---------- reading a month: hover, tap or arrow keys ---------- */
-    var fig = $("#hm-pulse"), plot = $("#hm-plot"), read = $("#hm-read"), cols = bars.children, cur = -1;
-    function show(i) {
-      if (cur >= 0 && cols[cur]) { cols[cur].classList.remove("on"); }
-      cur = i;
-      if (i < 0) { fig.classList.remove("reading"); read.textContent = ""; return; }
-      var m = months[i];
-      cols[i].classList.add("on");
-      read.innerHTML = esc(monthLabel(m.k, partial && m.k === nowK ? D.asOf : null)) + ":" +
-        "<b>" + m.n + "</b> " + (m.n === 1 ? "release" : "releases");
-      fig.classList.add("reading");
-      var w = plot.clientWidth, rw = read.offsetWidth, x = w * (i + 0.5) / months.length;
-      read.style.left = Math.max(0, Math.min(w - rw, x - rw / 2)) + "px";
-    }
-    function colAt(ev) {
-      var r = plot.getBoundingClientRect();
-      var i = Math.floor((ev.clientX - r.left) / r.width * months.length);
-      return Math.max(0, Math.min(months.length - 1, i));
-    }
-    plot.addEventListener("pointermove", function (ev) { if (ev.pointerType === "mouse") { show(colAt(ev)); } });
-    plot.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") { show(-1); } });
-    plot.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse") { show(colAt(ev)); } });
-    document.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse" && !plot.contains(ev.target)) { show(-1); } });
-    plot.addEventListener("keydown", function (ev) {
-      var n = months.length, i = cur;
-      if (ev.key === "ArrowRight") { i = cur < 0 ? n - 1 : Math.min(n - 1, cur + 1); }
-      else if (ev.key === "ArrowLeft") { i = cur < 0 ? n - 1 : Math.max(0, cur - 1); }
-      else if (ev.key === "Home") { i = 0; }
-      else if (ev.key === "End") { i = n - 1; }
-      else if (ev.key === "Escape") { i = -1; }
-      else { return; }
-      ev.preventDefault();
-      show(i);
-    });
-    plot.addEventListener("blur", function () { show(-1); });
-
-    /* ---------- leader lines: each end label points at its month's bar ---------- */
-    var leads = $("#hm-leads"), H0 = plot.clientHeight;
-    var firstI = months.findIndex(function (m) { return m.k === oldest.date.slice(0, 7); });
-    var lastI = months.findIndex(function (m) { return m.k === newestK; });
-    function lead(label, i, right) {
-      if (i < 0 || !cols[i]) { return ""; }
-      var f = fig.getBoundingClientRect(), lr = label.getBoundingClientRect(), c = cols[i].getBoundingClientRect();
-      var H = plot.clientHeight || H0;
-      var x1 = (right ? lr.right - 4 : lr.left + 4) - f.left, y1 = lr.bottom + 4 - f.top;
-      var top = c.bottom - Math.max(2, months[i].n / max * H) - f.top;
-      /* the newest month carries a ring above its bar: stop above the ring */
-      var x2 = c.left + c.width / 2 - f.left, y2 = top - (i === lastI ? 19 : 4);
-      if (y2 - y1 < 6) { return ""; }
-      return '<path d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + "L" + x2.toFixed(1) + " " + y2.toFixed(1) + '"/>';
-    }
-    function drawLeads() {
-      var f = fig.getBoundingClientRect();
-      leads.setAttribute("viewBox", "0 0 " + f.width.toFixed(1) + " " + f.height.toFixed(1));
-      leads.innerHTML = lead($("#hm-first"), firstI, false) + lead($("#hm-last"), lastI, true);
-    }
-    drawLeads();
-    if (!CR.reducedMotion()) {
-      leads.style.animationDelay = (STAGGER + 600) + "ms";
-      leads.classList.add("draw");
-    }
-    window.addEventListener("resize", drawLeads);
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawLeads); }
 
     /* ---------- findings ---------- */
     /* shares divide by checked releases only */
@@ -172,9 +356,8 @@
         P.map(function (p) { return p.e.model_name + ", " + CR.BENCH[p.bench] + ": lab " + p.lab.value + ", independent " + p.ind.value; }).join(". ") + ".");
     } else { setTake("t-pair", null); }
   }).catch(function (err) {
-    $("#hm-n").textContent = "";
-    $("#hm-plot").innerHTML = '<div class="load-error"><p>The record could not be loaded in this session (' + esc(err && err.message ? err.message : "unknown error") + "). Reloading the page retries.</p></div>";
-    $("#hm-plot").removeAttribute("tabindex");
-    document.querySelector(".hm-takes").hidden = true;
+    $("#hm-fail").textContent = "The record could not be loaded in this session (" + (err && err.message ? err.message : "unknown error") + "). Reloading the page retries.";
+    $("#hm-fail").hidden = false;
+    $("#hm-stage").classList.add("failed");
   });
 })();

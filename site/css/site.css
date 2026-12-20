@@ -565,11 +565,13 @@ svg .cmp-over { fill: var(--accent-text); }
   .kpi:nth-child(n+3) { border-top: 1px solid var(--border); }
   .topnav a { padding: 6px 8px; }
 }
+/* the bar fits beside a visible scrollbar at every width */
+@media (max-width: 960px) { .btn-cmp kbd, .btn-help { display: none; } }
 @media (max-width: 900px) {
   .brand-name { display: none; }
   .topbar { gap: 12px; }
-  .btn-cmp kbd, .btn-help { display: none; }
 }
+@media (max-width: 760px) { .topnav a { padding: 6px; } }
 @media (max-width: 720px) {
   body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   .topbar { padding: 0 16px; gap: 12px; height: 48px; }
@@ -1143,80 +1145,96 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .spec .dt th, .spec .dt td { font-size: 13px; }
 
 /* ================= home ================= */
-/* The front door: one sentence, the count of releases, the months drawn as a
-   pulse (amber, the release colour), two ways in, three findings. */
-.home { max-width: 1280px; padding-top: 0; padding-bottom: 72px; }
-.hm-hero {
-  min-height: calc(100dvh - 52px); display: flex; flex-direction: column; justify-content: center;
-  gap: 36px; padding: 40px 0 48px;
-}
-.hm-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px 56px; }
-.hm-intro { max-width: 48rem; }
-.home h1 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.1; font-weight: 650; font-stretch: 112%; letter-spacing: -0.02em; }
-.hm-what { margin-top: 16px; font-size: 18px; line-height: 28px; color: var(--muted); max-width: 40ch; text-wrap: balance; }
-.hm-total { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-.hm-n { display: block; font-size: clamp(84px, 12.5vw, 196px); line-height: 0.82; font-weight: 420; letter-spacing: -0.015em; color: var(--text); min-height: 0.82em; }
-.hm-n .sk { width: 2.2em; height: 0.7em; vertical-align: bottom; }
-.hm-nl { margin-top: 14px; font-size: 15px; color: var(--muted); }
+/* The front door: every release on record drawn once, edge to edge, with the
+   title set into the empty corner the record leaves. Amber is the release
+   colour; no lab has a colour of its own. */
+.pg-home .topbar { background: var(--ground); }
+.pg-home .search-btn, .pg-home .topact .btn { background: transparent; }
+.home { max-width: none; padding: 0 0 72px; --edge: 24px; }
+/* Every block has a cell of its own, so none can print over another: the title,
+   then the count and chart, then the years, the labs and the source. The width
+   of .hm-stage, scrollbar left out, picks the layout; home.js reads --wide. */
+.hm-stage { container: hero / inline-size; }
+.hm-hero { display: flex; flex-direction: column; min-height: calc(100dvh - 52px); }
+.hm-intro { padding: 18px var(--edge) 22px; }
+.home h1 { font-size: clamp(34px, 6.6cqi, 60px); line-height: 1.05; font-weight: 650; font-stretch: 112%; letter-spacing: -0.03em; text-wrap: balance; }
+.hm-what { margin-top: 12px; font-size: 16px; line-height: 23px; color: var(--muted); max-width: 30ch; }
+.hm-paths { display: flex; align-items: center; gap: 22px; margin-top: 16px; }
+.hm-go { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: var(--r-ctl); background: var(--text); color: var(--ground); font-size: 16px; font-weight: 600; text-decoration: none; transition: background 0.15s; }
+.hm-go:hover { background: var(--accent-text); }
+.hm-also { font-size: 16px; font-weight: 500; padding: 12px 0; text-underline-offset: 6px; }
 
-.hm-pulse { position: relative; }
-.hm-ends { display: flex; justify-content: space-between; gap: 16px; min-height: 22px; margin-bottom: 10px; font-size: 13px; line-height: 18px; color: var(--muted); transition: opacity 0.15s; }
-.hm-end { max-width: 48%; }
-.hm-end b { color: var(--text); font-weight: 600; }
-.hm-end-r { text-align: right; }
-.hm-plot { position: relative; height: 168px; outline: none; border-radius: 3px; }
-.hm-plot:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
-.hm-bars { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; border-bottom: 1px solid var(--control); }
-.hm-m { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: default; }
-.hm-b {
-  width: 42%; min-width: 2px; max-width: 9px; height: calc(var(--h) * 100%); min-height: 2px;
-  background: var(--accent); border-radius: 2px 2px 0 0; transform-origin: 50% 100%;
-}
-.hm-m.part .hm-b { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
-.hm-m.now::before {
-  content: ""; position: absolute; left: 50%; bottom: calc(var(--h) * 100% + 6px); width: 9px; height: 9px; margin-left: -4.5px;
-  border: 1.5px solid var(--text); border-radius: 50%;
-}
-.hm-max { position: absolute; left: 50%; bottom: calc(var(--h) * 100% + 4px); transform: translateX(-50%); font-family: var(--mono); font-stretch: 87.5%; font-size: 13px; line-height: 16px; color: var(--muted); white-space: nowrap; pointer-events: none; transition: opacity 0.15s; }
-.hm-pulse.reading .hm-max { opacity: 0; }
-.hm-src, .chart-src { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
-.hm-pulse.reading .hm-b { opacity: 0.38; }
-.hm-pulse.reading .hm-m.on .hm-b { opacity: 1; }
-.hm-pulse.reading .hm-ends { opacity: 0; }
-.hm-read {
-  position: absolute; top: -34px; left: 0; white-space: nowrap; pointer-events: none;
-  font-size: 13px; line-height: 18px; padding: 3px 8px; border-radius: 4px; background: var(--pop); color: var(--text);
-  box-shadow: 0 0 0 1px var(--border); opacity: 0;
-}
-.hm-read b { font-family: var(--mono); font-stretch: 87.5%; font-weight: 500; margin-left: 6px; }
+.hm-intro .load-error { padding: 20px 0 0; max-width: 60ch; }
+.hm-stage.failed .hm-hero { min-height: 0; }
+.hm-stage.failed .hm-pulse, .hm-stage.failed + .hm-takes { display: none; }
+
+.hm-pulse { --wide: 0; flex: 1; display: grid; grid-template: minmax(270px, 1fr) 30px auto auto / minmax(0, 1fr); }
+.hm-plot { grid-area: 1 / 1; position: relative; outline: none; touch-action: pan-y; cursor: ew-resize; }
+.hm-plot.hit { cursor: pointer; }
+.hm-plot:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.hm-pic { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hm-l { fill: url(#hm-g); }
+.hm-g0 { stop-color: var(--accent); stop-opacity: 1; }
+.hm-g1 { stop-color: var(--accent); stop-opacity: 0.3; }
+.hm-c { fill: none; stroke: var(--accent-text); stroke-width: 1.25; stroke-linejoin: round; }
+.hm-f { fill: var(--accent); fill-opacity: 0.2; transition: fill-opacity 0.25s; }
+.hm-b.alt .hm-f { fill-opacity: 0.11; }
+/* one lab lifted: its band fills, the others step back (further when it is held or named) */
+.hm-b, .hm-c, .hm-tie { transition: opacity 0.25s; }
+.lifting .hm-b.up .hm-f { fill-opacity: 0.5; }
+.lifting .hm-b:not(.up), .lifting .hm-c:not(.up) { opacity: 0.55; }
+.holding .hm-b:not(.up), .holding .hm-c:not(.up), .holding .hm-tie:not(.up) { opacity: 0.22; }
+.hm-tie { fill: none; stroke: var(--control-strong); stroke-width: 1; }
+/* what had not been released yet at the moment being read */
+.hm-veil { fill: var(--ground); opacity: 0.78; }
+.opening .hm-veil { opacity: 1; }
+.hm-time { stroke: var(--text); stroke-width: 1; }
+.hm-dot { fill: var(--text); stroke: var(--ground); stroke-width: 2; }
+.hm-hot { fill: var(--text); }
+/* under the chart: one row that slides sideways */
+.hm-labs { grid-area: 3 / 1; position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain; padding: 0 calc(var(--edge) - 10px); scrollbar-width: none; }
+.hm-lab { flex: none; height: 44px; padding: 0 10px; border: 0; background: none; white-space: nowrap; cursor: pointer;
+  font: inherit; font-size: 13px; line-height: 20px; color: var(--text); border-radius: var(--r-ctl); transition: color 0.15s; }
+.hm-ln { font-family: var(--mono); font-stretch: 87.5%; color: var(--muted); margin-left: 3px; }
+.lifting .hm-lab:not(.up) { color: var(--muted); }
+.hm-lab.up { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.hm-lab.up .hm-ln { color: var(--text); }
+.hm-lab[aria-pressed="true"] { background: var(--text); color: var(--ground); text-decoration: none; }
+.hm-lab[aria-pressed="true"] .hm-ln { color: var(--ground); }
+.hm-lab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.hm-read { position: absolute; z-index: 4; left: 0; top: 0; width: max-content; max-width: min(340px, calc(100% - 24px)); pointer-events: none; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--text); color: var(--ground); font-size: 13px; line-height: 18px; opacity: 0; }
+.hm-also-day { display: block; }
+.hm-read b { display: block; font-size: 16px; line-height: 21px; font-weight: 650; }
 .hm-pulse.reading .hm-read { opacity: 1; }
-.hm-years { position: relative; height: 18px; margin-top: 8px; transition: opacity 0.15s; }
-.hm-leads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transition: opacity 0.15s; }
-.hm-leads path { fill: none; stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hm-pulse.reading .hm-leads { opacity: 0; }
-.hm-years span { position: absolute; top: 0; font-family: var(--mono); font-stretch: 87.5%; font-size: 13px; line-height: 16px; color: var(--muted); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hm-bars.draw .hm-b { animation: hm-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--i) * var(--stg, 5ms)); }
-  .hm-bars.draw .hm-m.now::before { animation: hm-fade 0.4s ease-out backwards; animation-delay: calc(var(--i) * var(--stg, 5ms) + 0.5s); }
-  .hm-leads.draw { animation: hm-fade 0.5s ease-out backwards; }
-}
-@keyframes hm-rise { from { transform: scaleY(0); } }
-@keyframes hm-fade { from { opacity: 0; } }
+/* the count stands in the corner the record leaves empty */
+.hm-total { grid-area: 1 / 1; z-index: 2; align-self: start; justify-self: start; max-width: calc(54cqi + var(--edge)); padding-left: var(--edge); display: grid; justify-items: start; pointer-events: none; }
+.hm-n { font-size: 64px; line-height: 0.8; font-weight: 420; letter-spacing: -0.03em; min-height: 0.8em; }
+.hm-n .sk { width: 2em; height: 0.7em; vertical-align: bottom; }
+.hm-nl { margin-top: 8px; font-size: 14px; }
+.hm-end { font-size: 13px; line-height: 18px; color: var(--muted); }
+.hm-end b { color: var(--text); font-weight: 600; }
+.hm-end i { font-style: normal; white-space: nowrap; }
+/* room for a long name on two lines, so nothing moves while the chart is read */
+.hm-total .hm-end { min-height: 36px; }
+/* one line for the cue, then for the held lab's link */
+.hm-slot { display: grid; min-height: 24px; }
+.hm-slot > * { grid-area: 1 / 1; font-size: 14px; line-height: 20px; font-weight: 600; }
+.hm-cue { color: var(--accent-text); transition: opacity 0.6s; }
+.hm-cue::before { content: "\2194\00a0"; }
+.hm-cue-m { display: none; }
+@media (hover: hover) and (pointer: fine) { .hm-cue-m { display: inline; } .hm-cue-t { display: none; } .hm-labs { scrollbar-width: thin; } }
+.used .hm-cue { opacity: 0; }
+.hm-open { position: relative; pointer-events: auto; color: var(--text); text-underline-offset: 4px; }
+.hm-open::after { content: ""; position: absolute; inset: -12px 0; }
+.hm-end-l { display: none; }
+.hm-years { grid-area: 2 / 1; position: relative; height: 16px; margin-top: 8px; }
+.hm-years span { position: absolute; font-family: var(--mono); font-stretch: 87.5%; font-size: 13px; line-height: 16px; color: var(--muted); padding-left: 6px; }
+.hm-years span::before { content: ""; position: absolute; left: 0; top: -8px; height: 22px; border-left: 1px solid var(--control-strong); }
+.hm-src, .chart-src { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.hm-pulse .hm-src { grid-area: 4 / 1; margin: 0; padding: 6px var(--edge) 10px; }
 
-.hm-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.hm-path {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 0 22px;
-  background: var(--text); color: var(--ground); border-radius: var(--r-panel); text-decoration: none;
-  font-size: 19px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.005em; transition: background 0.15s;
-}
-.hm-path:hover { background: var(--muted); }
-.hm-path:focus-visible { outline-offset: 3px; }
-.hm-arr { flex: none; transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.hm-arr path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hm-path:hover .hm-arr { transform: translateX(4px); }
-
-.hm-takes { padding-top: 56px; border-top: 1px solid var(--border); }
+.hm-takes { margin: 0 auto; max-width: 1280px; padding: 64px 24px 0; }
 .hm-tl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
 .hm-t { display: flex; flex-direction: column; gap: 12px; }
 .hm-tn { font-size: clamp(44px, 4.4vw, 64px); line-height: 1; font-weight: 420; color: var(--text); letter-spacing: -0.01em; }
@@ -1226,28 +1244,42 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .hm-end i { font-style: normal; white-space: nowrap; }
 .hm-t.gone { display: none; }
 
-@media (max-width: 900px) {
-  .hm-top { grid-template-columns: minmax(0, 1fr); }
-  .hm-total { align-items: flex-start; text-align: left; }
-  .hm-tl { gap: 28px 16px; }
+/* a short window: the title gives way so the chart shows */
+@media (max-height: 560px) { .home h1 { font-size: clamp(28px, 4.6cqi, 40px); } .hm-what { display: none; } }
+/* names beside the chart, the count on the record's highest point. The title
+   may share the chart's cell: it stands where the record is still low. */
+@container hero (min-width: 960px) {
+  .hm-hero { display: grid; grid-template: auto minmax(350px, 1fr) auto / minmax(0, 1fr) minmax(300px, 26cqi) 172px; }
+  .hm-intro { grid-area: 1 / 1 / 3 / 2; align-self: start; z-index: 3; padding: clamp(20px, 5vh, 52px) 0 0 var(--edge); pointer-events: none; }
+  .hm-intro a { pointer-events: auto; }
+  .home h1 { font-size: clamp(40px, 4.6cqi, 76px); line-height: 1.02; }
+  .hm-what { margin-top: 18px; font-size: 18px; line-height: 26px; }
+  .hm-paths { gap: 26px; margin-top: 24px; }
+  .hm-pulse { --wide: 1; display: contents; }
+  .hm-plot { grid-area: 2 / 1 / 3 / 4; }
+  .hm-labs { grid-area: 2 / 3 / 3 / 4; display: block; overflow: visible; padding: 0; }
+  .hm-lab { position: absolute; left: 12px; transform: translateY(-50%); height: 20px; padding: 0 8px; }
+  .hm-lab.up { font-weight: 650; text-decoration: none; }
+  .hm-total { grid-area: 1 / 2 / 2 / 3; align-self: end; justify-self: end; max-width: none; padding: 24px 0 12px; justify-items: end; text-align: right; }
+  .hm-n { font-size: clamp(64px, 7.6cqi, 124px); }
+  .hm-nl { margin-top: 12px; font-size: 15px; white-space: nowrap; }
+  .hm-total .hm-end { min-height: 18px; }
+  .hm-end-l { display: block; grid-area: 2 / 1 / 3 / 2; align-self: end; justify-self: start; margin-bottom: 32px; padding-left: var(--edge); pointer-events: none; }
+  .hm-years { grid-area: 3 / 1 / 4 / 4; }
+  .hm-pulse .hm-src { grid-area: 3 / 1 / 4 / 4; padding: 34px var(--edge) 10px; }
 }
 @media (max-width: 720px) {
-  .hm-hero { min-height: calc(100dvh - 48px - 58px - env(safe-area-inset-bottom)); gap: 26px; padding: 20px 0 28px; }
-  .home h1 { font-size: 28px; }
-  .hm-what { font-size: 16px; line-height: 24px; margin-top: 12px; }
-  .hm-n { font-size: 92px; }
-  .hm-nl { margin-top: 10px; font-size: 14px; }
-  .hm-plot { height: 112px; }
-  .hm-ends { font-size: 13px; line-height: 16px; }
-  .hm-paths { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .hm-path { min-height: 56px; font-size: 17px; padding: 0 18px; }
-  .hm-takes { padding-top: 36px; }
+  .home { --edge: 16px; }
+  .hm-hero { min-height: calc(100dvh - 48px - 58px - env(safe-area-inset-bottom)); }
+  .hm-takes { padding: 40px 16px 0; }
   .hm-tl { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .hm-tn { font-size: 44px; }
 }
+@media (max-width: 340px) { .topbar { padding: 0 8px; gap: 6px; } .hm-pulse { grid-template-rows: minmax(330px, 1fr) 30px auto auto; } }
+@media (max-width: 720px) and (max-height: 780px) { .hm-n { font-size: 52px; } .hm-what { display: none; } }
 @media (forced-colors: active) {
-  .hm-b { background: CanvasText; }
-  .hm-path { border: 1px solid CanvasText; }
+  .hm-l { fill: CanvasText; }
+  .hm-go { border: 1px solid CanvasText; }
 }
 
 /* data page, Fields: the name column wraps, so the meanings get the width (as in the Files table) */
