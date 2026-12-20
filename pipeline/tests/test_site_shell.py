@@ -27,6 +27,7 @@ def test_every_page_carries_the_shared_shell():
         assert site_shell.footer(b) in html, f"{name}: footer drifted from site_shell"
         assert site_shell.tabbar(name, b) in html, f"{name}: tab bar drifted from site_shell"
         assert site_shell.BOOT in html, name
+        assert site_shell.stylesheet(b) in html, f"{name}: the stylesheet has no second try"
         assert f'<script src="{b}js/app.js"></script>' in html, f"{name}: the core is not loaded"
 
 

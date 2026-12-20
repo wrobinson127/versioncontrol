@@ -136,6 +136,29 @@ def home_layout(p, b):
         check(f"home: every release has its name tag, clear of everything @{w}x{h}", got[0] == EXPECT_COUNT and not got[1] and not got[2], got)
         pg.close()
 
+    # a stylesheet that fails once is asked for again, and the page ends as usual;
+    # while it is missing, the home page's chart stays out of sight
+    shape = "[...document.querySelectorAll('main svg, main canvas')].map(e => Math.round(e.getBoundingClientRect().width)).filter(Boolean).join()"
+    for name in ("index", "overview", "story", "explorer", "methodology", "data", "about", "changes"):
+        ends = []
+        for fails in (0, 1):
+            pg, asked = b.new_page(viewport={"width": 1280, "height": 800}, reduced_motion="reduce"), []
+            pg.route("**/css/site.css*", lambda r: (asked.append(r.request.url), r.fulfill(status=503) if len(asked) <= fails else r.continue_()))
+            pg.goto(url + name + ".html")
+            pg.wait_for_function("getComputedStyle(document.querySelector('.topbar')).position !== 'static'", timeout=15000)
+            pg.wait_for_timeout(1800)
+            ends.append((pg.evaluate(shape), pg.evaluate("document.documentElement.scrollHeight"), pg.evaluate(HOME_FAULTS) if name == "index" else []))
+            pg.close()
+        check(f"{name}: a stylesheet that fails once is asked for again and the page ends the same",
+              ends[0][0] == ends[1][0] and abs(ends[0][1] - ends[1][1]) < 3 and not ends[1][2], [(a[:80], h, f) for a, h, f in ends])
+    pg, asked = b.new_page(), []
+    pg.route("**/css/site.css*", lambda r: (asked.append(1), r.fulfill(status=503)))
+    pg.goto(url + "index.html")
+    pg.wait_for_timeout(2500)
+    check("home: without its styles the chart stays hidden and the words stand, after two tries",
+          len(asked) == 2 and not pg.is_visible("#hm-pulse") and pg.is_visible("#hm-h"), asked)
+    pg.close()
+
     # a lab let go gives the count back at once, with the pointer still on it
     pg = b.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
     pg.goto(url + "index.html")
