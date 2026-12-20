@@ -81,7 +81,7 @@ const tx=e=>{const o=[],w=document.createTreeWalker(e,4);let n;while(n=w.nextNod
 const B={h1:'.hm-intro h1',what:'.hm-what',paths:'.hm-paths',err:'#hm-fail',total:'.hm-total',first:'#hm-first',years:'#hm-years',labs:'#hm-labs',src:'#hm-src',tip:'.reading .hm-read'},R={};
 for(const k in B){const e=document.querySelector(B[k]);if(vis(e)&&getComputedStyle(e).visibility!=='hidden')R[k]=k==='tip'?[e.getBoundingClientRect()]:k==='paths'?[...e.children].map(c=>c.getBoundingClientRect()):tx(e)}
 const bad=[],K=Object.keys(R),hit=(a,b)=>a.left<b.right-.5&&b.left<a.right-.5&&a.top<b.bottom-.5&&b.top<a.bottom-.5;
-for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){if((K[i]=='first'||K[i]=='labs')&&K[j]=='tip')continue;if(R[K[i]].some(a=>R[K[j]].some(b=>hit(a,b))))bad.push(K[i]+'x'+K[j])}
+for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){if(R[K[i]].some(a=>R[K[j]].some(b=>hit(a,b))))bad.push(K[i]+'x'+K[j])}
 const D=document.documentElement;if(D.scrollWidth>D.clientWidth)bad.push('sideways '+D.scrollWidth+'>'+D.clientWidth);
 for(const k of K)if(k!='labs')for(const r of R[k])if(r.left<8||r.right>D.clientWidth-(k=='years'?0:6))bad.push(k+' edge '+Math.round(r.left)+'-'+Math.round(r.right));
 const p=document.querySelector('#hm-plot').getBoundingClientRect();if(R.tip&&(R.tip[0].top<p.top-1||R.tip[0].bottom>p.bottom+1))bad.push('tip outside chart');
@@ -120,6 +120,33 @@ def home_layout(p, b):
             check(f"home: every lab's name and count are there @{w}x{h}, {bar}", names == len({e["org"] for e in _rel}), names)
         pg.close()
     real.close()
+
+    # every release, one by one from the keyboard: its name tag shows, on open ground
+    for w, h in ((1440, 900), (1280, 640), (960, 600), (853, 480), (390, 844), (375, 667), (360, 740), (320, 600)):
+        pg = b.new_page(viewport={"width": w, "height": h}, reduced_motion="reduce")
+        pg.goto(url + "index.html")
+        pg.wait_for_selector(".hm-l", state="attached")
+        pg.evaluate("document.fonts.ready.then(() => 1)")
+        pg.wait_for_timeout(300)
+        got = pg.evaluate("""() => { const p = document.querySelector('#hm-plot'), t = document.querySelector('#hm-read'), faults = %s;
+          const key = k => p.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })), bad = new Set();
+          p.focus(); key('Home'); const n = +p.getAttribute('aria-valuemax'); let hidden = 0;
+          for (let i = 0; i < n; i++) { if (i) key('ArrowRight'); if (getComputedStyle(t).visibility === 'hidden') hidden++; faults().forEach(f => bad.add(f)); }
+          return [n, hidden, [...bad]]; }""" % HOME_FAULTS)
+        check(f"home: every release has its name tag, clear of everything @{w}x{h}", got[0] == EXPECT_COUNT and not got[1] and not got[2], got)
+        pg.close()
+
+    # a lab let go gives the count back at once, with the pointer still on it
+    pg = b.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    pg.goto(url + "index.html")
+    pg.wait_for_selector(".hm-l", state="attached")
+    lab = pg.locator(".hm-lab").first
+    lab.click()
+    one = pg.inner_text("#hm-n")
+    lab.click()
+    check("home: letting go of a lab gives the full count back at once",
+          one != pg.inner_text("#hm-n") and pg.inner_text("#hm-n").replace(",", "") == str(EXPECT_COUNT), [one, pg.inner_text("#hm-n")])
+    pg.close()
 
     # when the data fails the message stands in the title block, clear of the words
     for w, h in ((1440, 900), (1280, 800), (853, 480), (390, 844), (320, 800)):
