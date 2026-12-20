@@ -61,6 +61,14 @@ GLYPHS = {
 }
 
 
+def stylesheet(base: str = "") -> str:
+    """The site's styles, asked for once more if the first request fails.
+    app.js holds the data back until they apply, so nothing is measured without them."""
+    again = ("var l=this;l.onerror=null;"
+             "setTimeout(function(){l.href+='?again'},600)")
+    return f'<link rel="stylesheet" href="{base}css/site.css" onerror="{again}">'
+
+
 def head(title: str, description: str, path: str, base: str = "", extra: str = "",
          og_type: str = "article", preload_data: bool = True, robots: str = "") -> str:
     """Everything in <head> after the charset: one shape for every page."""
@@ -89,7 +97,7 @@ def head(title: str, description: str, path: str, base: str = "", extra: str = "
             '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             f'<link rel="stylesheet" href="{FONTS.replace("&", "&amp;")}">\n'
-            f'<link rel="stylesheet" href="{base}css/site.css">\n'
+            + stylesheet(base) + "\n"
             + pre +
             # Search engines want a square raster at a multiple of 48px
             # beside the SVG; favicon.ico at the root is the fallback.

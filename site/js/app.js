@@ -209,10 +209,20 @@
     });
   }
 
+  /* the stylesheet is asked for again when its first request fails (see the link
+     in each page's head); a page drawn meanwhile would measure unstyled boxes */
+  function styled() {
+    var link = document.querySelector('link[href*="css/site.css"]');
+    if (!link || getComputedStyle(document.documentElement).getPropertyValue("--ground")) { return null; }
+    return new Promise(function (done) {
+      link.addEventListener("load", done);
+      setTimeout(done, 5000);
+    });
+  }
   var loaded = null;
   function load() {
     if (loaded) { return loaded; }
-    loaded = Promise.all([resolveBase().then(function () { return manifestP; }), loadGz("derived/views.json.gz"), loadGz("derived/deltas.json.gz"), loadJson("derived/site_meta.json")])
+    loaded = Promise.all([resolveBase().then(function () { return manifestP; }), loadGz("derived/views.json.gz"), loadGz("derived/deltas.json.gz"), loadJson("derived/site_meta.json"), styled()])
       .then(function (r) {
         var manifest = r[0];
         var files = Object.keys(manifest.files || {}).sort();

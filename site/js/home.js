@@ -60,7 +60,7 @@
     var marks = rel.slice().reverse().map(function (e) { return { e: e, t: Date.parse(e.date) + DAY / 2 }; });
     var labs = CR.ORG_ORDER.filter(function (o) { return marks.some(function (m) { return m.e.org === o; }); });
     var fig = $("#hm-pulse"), plot = $("#hm-plot"), pic = $("#hm-pic"), read = $("#hm-read"), names = $("#hm-labs");
-    var nEl = $("#hm-n"), nl = $("#hm-nl"), last = $("#hm-last"), intro = document.querySelector(".hm-intro"), total = document.querySelector(".hm-total"), open = $("#hm-open");
+    var nEl = $("#hm-n"), nl = $("#hm-nl"), last = $("#hm-last"), intro = document.querySelector(".hm-intro"), open = $("#hm-open");
 
     /* a button per lab, beside its band or in a row under the chart: pointing at
        one lifts it, a press holds it and a second press lets it go. While a lab
@@ -71,9 +71,18 @@
     var btn = {};
     Array.prototype.forEach.call(names.children, function (b) { btn[b.dataset.o] = b; });
 
-    var W, H, edge, unit, wide, words = [];
+    var W, H, edge, unit, wide, words = [], firstAt = [];
     /* boxes measured from the chart's own corner */
     function box(r) { var p = plot.getBoundingClientRect(); return { l: r.left - p.left, t: r.top - p.top, r: r.right - p.left, b: r.bottom - p.top }; }
+    /* the lines of text inside some elements, as boxes */
+    function textBoxes(els) {
+      var range = document.createRange(), out = [];
+      els.forEach(function (e) {
+        range.selectNodeContents(e);
+        Array.prototype.forEach.call(range.getClientRects(), function (r) { if (r.width) { out.push(box(r)); } });
+      });
+      return out;
+    }
     function X(t) { return edge * (t - t0) / (tNow - t0); }
     function rect(x, y, w, h, cls) {
       return '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + w.toFixed(2) + '" height="' + Math.max(0, h).toFixed(2) + '" class="' + cls + '"/>';
@@ -119,9 +128,9 @@
         return '<span style="left:' + X(Date.parse(m.k + "-01")).toFixed(1) + 'px">' + m.k.slice(0, 4) + "</span>";
       }).join("");
       /* the lines of the title block, for the name tag to keep clear of */
-      var range = document.createRange();
-      range.selectNodeContents(intro);
-      words = Array.prototype.filter.call(range.getClientRects(), function (r) { return r.width && r.width < intro.clientWidth; }).map(box);
+      words = textBoxes([intro]).filter(function (r) { return r.r - r.l < intro.clientWidth; });
+      /* and those of the first release's name, at the foot of the wide chart */
+      firstAt = textBoxes([$("#hm-first")]);
       return true;
     }
 
@@ -177,20 +186,30 @@
       plot.setAttribute("aria-valuetext", cur.e.model_name + ", " + who + (also ? ", " + (same.indexOf(cur) + 1) + " of " + same.length + " that day" : "") + ". " + said);
       place(x, top);
     }
-    /* the name tag stands inside the chart, clear of the title, the count and the
-       dot: of the open spots, the one nearest the line's top, left side first */
+    /* the name tag stands inside the chart, clear of the title, the count, the
+       first release's name, the lab names and the dot: of the open spots, the one
+       nearest the line's top, left side first. Where none of those beside the
+       line is open it looks across the whole chart, then tries a narrower tag. */
     function place(x, top) {
-      var w = read.offsetWidth, h = read.offsetHeight, best = null, cost = 1e9;
-      var off = words.concat([{ l: x - 8, t: top - 8, r: x + 8, b: top + 8 }], wide ? [] : [box(total.getBoundingClientRect())]);
-      [[x - w - 14, 0], [x + 14, 30], [x - w / 2, 60]].forEach(function (c) {
-        var l = Math.max(12, Math.min(W - w - 12, c[0]));
+      read.style.maxWidth = "";
+      var best = spot(x, top, false) || spot(x, top, true);
+      for (var mw = 220; !best && mw >= 130; mw -= 30) { read.style.maxWidth = mw + "px"; best = spot(x, top, true); }
+      read.style.visibility = best ? "" : "hidden";
+      if (best) { read.style.left = best[0] + "px"; read.style.top = best[1] + "px"; }
+    }
+    function spot(x, top, across) {
+      var w = read.offsetWidth, h = read.offsetHeight, best = null, cost = 1e9, max = (wide ? edge : W) - w - 12;
+      var tries = [[x - w - 14, 0], [x + 14, 30], [x - w / 2, 60]];
+      for (var s = 12; across && s <= max; s += 8) { tries.push([s, 90 + Math.abs(s + w / 2 - x)]); }
+      var off = words.concat(firstAt, [{ l: x - 8, t: top - 8, r: x + 8, b: top + 8 }], wide ? [] : textBoxes([nEl, nl, last].concat(held ? [open] : [])));
+      tries.forEach(function (c) {
+        var l = Math.max(12, Math.min(max, c[0]));
         for (var y = 4; y <= H - h - 4; y += 6) {
           var d = Math.abs(y - (top - h - 8)) + c[1] + Math.abs(l - c[0]);
           if (d < cost && !off.some(function (o) { return l < o.r + 6 && l + w > o.l - 6 && y < o.b + 6 && y + h > o.t - 6; })) { cost = d; best = [l, y]; }
         }
       });
-      read.style.visibility = best ? "" : "hidden";
-      if (best) { read.style.left = best[0] + "px"; read.style.top = best[1] + "px"; }
+      return best;
     }
     /* a band lifts once the pointer has stayed on it a moment, so crossing the
        record quickly does not flash lab after lab */
@@ -285,7 +304,8 @@
     document.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse" && !plot.contains(ev.target) && reading()) { rest(); } });
 
     /* labs */
-    function hold(o) { held = o; show(); }
+    /* letting go of a lab lets go of its count too, though the pointer is still there */
+    function hold(o) { held = o; if (!o) { unsettle(); over = null; } show(); }
     names.addEventListener("pointerover", function (ev) { var b = ev.target.closest(".hm-lab"); if (b && ev.pointerType === "mouse") { unsettle(); cur = null; over = b.dataset.o; resting = false; glide(tNow, 250); } });
     names.addEventListener("pointerleave", function () { if (reading()) { rest(); } });
     names.addEventListener("focusin", function (ev) { if (ev.target.matches(":focus-visible")) { set(tNow, null, ev.target.dataset.o); } });
