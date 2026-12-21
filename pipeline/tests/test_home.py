@@ -42,3 +42,17 @@ def test_the_score_line_names_the_setting_difference():
     to claim; the line names how many gaps ran at a higher lab setting."""
     assert "CR.labSetting(" in JS and "CR.indSetting(" in JS
     assert "the lab used a higher setting" in JS
+
+
+def test_the_score_line_says_the_sample_is_too_small():
+    """The story says six pairs cannot test whether labs overstate; the home
+    line carries the same warning, with the count read from the record."""
+    assert "too few to say whether labs overstate" in JS
+    assert "P.length < 10" in JS
+
+
+def test_the_home_line_claims_no_more_than_the_scope():
+    """Image, video, speech and preview models are out of scope, and entries
+    wait for review, so the page cannot say "every new AI model"."""
+    assert "Every new AI model" not in HTML
+    assert "Language and multimodal models from twelve major labs" in HTML

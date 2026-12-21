@@ -372,7 +372,10 @@
     if (P.length) {
       setTake("t-pair", aboveP.length + '<span class="hm-of"> of </span>' + P.length,
         "times a lab's own score beat the independent score" +
-          (higher ? "; in " + higher + " the lab used a higher setting" : ""),
+          (higher ? "; in " + higher + " the lab used a higher setting" : "") + "." +
+          /* the story says the same: this few pairs cannot test the claim */
+          (P.length < 10 ? " " + ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][P.length] +
+            (P.length === 1 ? " pair is" : " pairs are") + " too few to say whether labs overstate." : ""),
         P.map(function (p) { return p.e.model_name + ", " + CR.BENCH[p.bench] + ": lab " + p.lab.value + ", independent " + p.ind.value; }).join(". ") + ".");
     } else { setTake("t-pair", null); }
   }).catch(function (err) {
