@@ -105,6 +105,22 @@ def test_step_headings_state_their_point():
     assert "Releases nearly tripled from 2023 to 2025" in STORY or re.search(r"<h2 id=\"s1h\">Releases [a-z ]+ from \d{4} to \d{4}</h2>", STORY)
 
 
+def test_wait_examples_are_labs_whose_wait_shortened():
+    """Under a heading that says waits shortened, every example must be
+    shorter, and the text version must give that lab the same figures."""
+    body = next(b for n, _, _, b in _steps() if n == "5")
+    listed = re.search(r"at first and lately: (.+?)\. \"At first\"", body).group(1)
+    pairs = [re.fullmatch(r"(.+) ([\d.]+) to ([\d.]+)", p).groups() for p in listed.split(", ")]
+    assert pairs
+    words = dict(re.findall(r"<h3>([^<]+): the wait between releases</h3><p>([^<]+)</p>", STORY))
+    for lab, first, lately in pairs:
+        assert float(lately) < float(first), f"{lab} went from {first} to {lately}"
+        assert words[lab] == f"About {first} days between releases at first, about {lately} lately."
+    for lab, text in words.items():
+        first, lately = re.findall(r"about ([\d.]+)", text.lower())
+        assert (lab in [p[0] for p in pairs]) == (float(lately) < float(first)), lab
+
+
 def test_step_text_does_not_restate_the_chart_or_teach_it():
     """The copy rule: no sentence that explains how to read
     the chart, no dropdown holding the real detail, no small figure under the
