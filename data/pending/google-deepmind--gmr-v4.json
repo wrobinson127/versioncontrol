@@ -1,0 +1,58 @@
+{
+  "announcement_url": "https://huggingface.co/google/gmr-v4",
+  "confidence": 1,
+  "date_hint": "2026-12-16",
+  "detected_on": "2026-12-17",
+  "detectors": [
+    "hf_orgs"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": null,
+    "disclosure_links": {
+      "model_card": "https://huggingface.co/google/gmr-v4",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-17",
+      "source_url": "https://huggingface.co/google/gmr-v4"
+    },
+    "model_name": "GMR (GNM Mesh Regressor) - v4.0",
+    "organization": "Google",
+    "summary": "Google releases GMR (GNM Mesh Regressor) v4.0, a 3D facial parameter regressor for the GNM v4.0 head model that predicts head parameters from a single cropped face image. Google states that the project and model weights are licensed under Apache License 2.0 and are available on Hugging Face, Kaggle, and GitHub. Google reports evaluation results as mean per-point error in pixels across gender, age, ethnicity, and skin tone slices, and mean per-vertex error in millimeters.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "Mean Per-Point Error (MPPE 2D)",
+        "value": "6.72 vs. 6.81 px (mean, female vs. male); median 6.43 vs. 6.62 px"
+      },
+      {
+        "benchmark_as_stated": "Mean Per-Vertex Error (MPVE)",
+        "value": "6.00 mm"
+      },
+      {
+        "benchmark_as_stated": "neutral-pose MPVE",
+        "value": "3.06 mm"
+      }
+    ]
+  },
+  "id": "google-deepmind--gmr-v4",
+  "model_hints": [
+    "gmr-v4"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2026-12-16",
+      "detector": "hf_orgs",
+      "model_hint": "gmr-v4",
+      "org": "google-deepmind",
+      "title": "google/gmr-v4",
+      "url": "https://huggingface.co/google/gmr-v4"
+    }
+  ],
+  "status": "pending-review"
+}
