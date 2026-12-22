@@ -431,7 +431,7 @@
         "anthropic--claude-opus-5.6",
         "anthropic--claude-sonnet-5.6"
       ],
-      "sha256": "af15db579c22ed9e580e111560648f908ad9cfa37bc2c6aaaf3ab7bddd8fed45"
+      "sha256": "ee2f62849bc941903fc6b5c62e1dde6a2dec0ff82e47ea03fb9a9641ce579155"
     }
   },
   "schema_version": 1

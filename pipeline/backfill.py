@@ -704,6 +704,14 @@ def _availability_phrase(availability: str, access_raw: str) -> str:
     return "as a public service without an API"
 
 
+# The first is true only while every score on the entry is Epoch's;
+# apply_lab_numbers swaps in the second when it adds a lab-reported score.
+EPOCH_ONLY_SENTENCE = ("Its benchmark scores are independent measurements "
+                       "by Epoch AI.")
+EPOCH_AND_LAB_SENTENCE = ("Its independent benchmark scores are measurements "
+                          "by Epoch AI.")
+
+
 def build_summary(org_display: str, model_name: str, entry_type: str,
                   availability: str, access_raw: str, has_ind: bool,
                   has_lab_links: bool = False) -> str:
@@ -719,8 +727,7 @@ def build_summary(org_display: str, model_name: str, entry_type: str,
         text = (f"{org_display} released {model_name}, available {phrase}. "
                 f"The entry is built from Epoch AI's models dataset.")
     if has_ind:
-        text += (" Its benchmark scores are independent measurements "
-                 "by Epoch AI.")
+        text += " " + EPOCH_ONLY_SENTENCE
     return text
 
 

@@ -22,7 +22,7 @@ import json
 import os
 import sys
 
-from . import archive, config, store, validate
+from . import archive, backfill, config, store, validate
 
 TABLES_DIR = os.path.join("content", "lab_numbers")
 
@@ -87,10 +87,14 @@ def apply(root: str = ".", run_date: str = None) -> dict:
         if archived:
             number["provenance"]["archived_url"] = archived
         before = list(entry.get("benchmarks", []))
+        summary = entry["summary"]
         entry.setdefault("benchmarks", []).append(number)
+        entry["summary"] = summary.replace(backfill.EPOCH_ONLY_SENTENCE,
+                                           backfill.EPOCH_AND_LAB_SENTENCE)
         errors = validate.validate_entry(entry)
         if errors:
             entry["benchmarks"] = before
+            entry["summary"] = summary
             problems.append(f"{entry_id}: {'; '.join(errors)}")
             continue
         applied.append(f"{entry_id}: {row['benchmark']}")

@@ -310,8 +310,8 @@ def validate_entry(entry) -> list:
 _NO_SCORE_RE = re.compile(
     r"\bNo (?P<ind>independent )?(?:benchmark )?score\b[^.]*\bon record\b", re.I)
 _EPOCH_SCORES_RE = re.compile(
-    r"\bbenchmark scores? (?:are|is an?) independent measurements? by Epoch AI",
-    re.I)
+    r"\b(?P<ind>independent )?benchmark scores? (?:are|is an?) "
+    r"(?:independent )?measurements? by Epoch AI", re.I)
 
 
 def check_summary_scores(entry: dict) -> list:
@@ -326,9 +326,13 @@ def check_summary_scores(entry: dict) -> list:
         if "INDEPENDENT" in classes or (classes and not m.group("ind")):
             errors.append(f"summary says {m.group(0)!r} but the entry shows "
                           "one; delete that sentence")
-    if _EPOCH_SCORES_RE.search(summary) and "INDEPENDENT" not in classes:
+    m = _EPOCH_SCORES_RE.search(summary)
+    if m and "INDEPENDENT" not in classes:
         errors.append("summary cites independent scores by Epoch AI but the "
                       "entry has none")
+    if m and not m.group("ind") and "LAB_REPORTED" in classes:
+        errors.append("summary credits every score to Epoch AI but the entry "
+                      "also shows a lab-reported one")
     return errors
 
 
