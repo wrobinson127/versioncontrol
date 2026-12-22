@@ -1,0 +1,35 @@
+{
+  "announcement_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+  "date_hint": "2026-12-18",
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2026-12-18",
+    "disclosure_links": {
+      "model_card": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "paper": "NOT_RESEARCHED",
+      "system_card": "NOT_RESEARCHED",
+      "usage_policy": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/USAGE_POLICY.md"
+    },
+    "extra_sources": [
+      "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology"
+    ],
+    "extraction": {
+      "model": "none (drafted from the lab page)",
+      "retrieval_date": "2026-12-22",
+      "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+    },
+    "model_name": "Muse Glimmer 1.5",
+    "organization": "meta",
+    "parameters": "29.6B",
+    "predecessor": "meta--muse-glimmer",
+    "summary": "Meta released Muse Glimmer 1.5, a multimodal language model with open weights under the Apache 2.0 licence, available on Hugging Face and dev.meta.ai. Meta's model card states about 29.6 billion total parameters, including the vision encoder, and text, image and video input with text output. The quantized checkpoints and speculative-decoding drafters published with it are not recorded separately. Meta published a model card, a usage policy and an evaluation methodology report. Meta reports scores on benchmarks outside the pinned pair; none is recorded as a measurement.",
+    "unpinned_claims": []
+  },
+  "entry_type": "release",
+  "id": "meta--muse-glimmer-1.5",
+  "org": "meta",
+  "origin": "nightly-pipeline",
+  "status": "pending-review"
+}

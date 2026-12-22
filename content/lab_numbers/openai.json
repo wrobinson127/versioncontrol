@@ -34,6 +34,21 @@
    "quote": "GPQA Diamond 92.8% 94.4% 92.6% 92.4% 93.2% (table columns: GPT-5.4, GPT-5.4 Pro, GPT-5.3-Codex, GPT-5.2, GPT-5.2 Pro)",
    "status": "APPROVED",
    "notes": ""
+  },
+  {
+   "entry_id": "openai--gpt-6.3-astra",
+   "model_name": "GPT-6.3 Astra",
+   "benchmark": "gpqa-diamond",
+   "value": 96.6,
+   "value_as_stated": "96.6%",
+   "benchmark_name_as_stated": "GPQA Diamond (no tools)",
+   "configuration": "No tools; OpenAI's best observed result across the production reasoning effort settings tested and 24-hour Persistent mode, evaluated without production safeguards",
+   "source_url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+   "source_kind": "system_card",
+   "retrieval_date": "2026-12-22",
+   "quote": "GPT-6.3 Astra answered 96.59 percent of questions correctly, compared with 97.0 percent for GPT-6.2 Astra and 96.0 percent for GPT-6 Astra. ... For each metric, we report GPT-6.3 Astra's best observed result across the production reasoning effort settings tested and 24-hour Persistent mode. We evaluated the model without production safeguards, so results may differ from typical product use.",
+   "status": "DRAFT_FLAGGED",
+   "notes": "Table 2 gives 96.6%; the text gives 96.59 percent. Awaiting Walker's approval. The same table states GPQA Diamond for GPT-6 Astra, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.2 Astra; no rows were drafted for those."
   }
  ],
  "unpinned_claims": [
