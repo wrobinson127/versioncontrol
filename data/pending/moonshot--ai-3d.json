@@ -1,0 +1,45 @@
+{
+  "announcement_url": "https://www.kimi.com/capabilities/3d-game-creator",
+  "confidence": 1,
+  "date_hint": null,
+  "detected_on": "2026-12-16",
+  "detectors": [
+    "html_diff"
+  ],
+  "draft_entry": {
+    "availability_class": null,
+    "benchmarks": [],
+    "date": null,
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-16",
+      "source_url": "https://www.kimi.com/capabilities/3d-game-creator"
+    },
+    "model_name": "None",
+    "organization": "Moonshot AI",
+    "summary": "The text is a Kimi web page, footed by Moonshot AI, describing an AI 3D game creation feature within Kimi 构建应用 (Kimi app builder). It describes creating, previewing, and sharing browser-based 3D games from natural language prompts. It does not name a released model, state a release date, report benchmark figures, or link to a system card, model card, usage policy, or paper. Model names appear only in site navigation.",
+    "unpinned_claims": []
+  },
+  "id": "moonshot--ai-3d",
+  "model_hints": [
+    "AI 3D"
+  ],
+  "org": "moonshot",
+  "signals": [
+    {
+      "date_hint": null,
+      "detector": "html_diff",
+      "model_hint": "AI 3D",
+      "org": "moonshot",
+      "title": "AI 3D 游戏创作工具",
+      "url": "https://www.kimi.com/capabilities/3d-game-creator"
+    }
+  ],
+  "status": "pending-review"
+}
