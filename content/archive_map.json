@@ -1565,6 +1565,11 @@
     "found_by": "cdx",
     "via": "existing"
   },
+  "https://help.aliyun.com/zh/model-studio/qwen-mt-turbo": {
+    "archived_url": "https://web.archive.org/web/20261223080711/https://help.aliyun.com/zh/model-studio/qwen-mt-turbo",
+    "checked": "2026-12-23",
+    "via": "saved"
+  },
   "https://help.aliyun.com/zh/model-studio/qwen-mt-uni": {
     "archived_url": "https://web.archive.org/web/20261211021402/https://help.aliyun.com/zh/model-studio/qwen-mt-uni",
     "checked": "2026-12-23",
@@ -3522,6 +3527,11 @@
       "alibaba-qwen--qwen4-max": "https://web.archive.org/web/20261117022330/https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
     },
     "via": "existing"
+  },
+  "https://www.alibabacloud.com/help/en/model-studio/qwen-mt-flash": {
+    "archived_url": "https://web.archive.org/web/20261223080743/https://www.alibabacloud.com/help/en/model-studio/qwen-mt-flash",
+    "checked": "2026-12-23",
+    "via": "saved"
   },
   "https://www.alibabacloud.com/help/en/model-studio/qwen-mt-lite": {
     "archived_url": "https://web.archive.org/web/20261215180849/https://www.alibabacloud.com/help/en/model-studio/qwen-mt-lite",

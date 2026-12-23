@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "ca04af5824b053526e2a9d083d6956e24a4885b1bd28d8c6436f9decfd5bdec3"
+      "sha256": "82daea280f439aaeb4ea83301a9678f71143c6945e9f17749b59e9cc05c4d9a9"
     },
     "data/derived/views.json.gz": {
-      "sha256": "eb72f06cfaa09c49b2f11785fbd241b4459e6aacec7ae5f6d5f2b69b0602400a"
+      "sha256": "182bf4506ba2392a39216d43c265e4dd6532d52ebddf8bd1c2c9a530e387409e"
     }
   },
-  "entry_count": 402,
+  "entry_count": 403,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -174,7 +174,7 @@
       "sha256": "6ad6236cf5809b25e473d7fbdebb8651c98cf134e376f957444e23dafb555ddf"
     },
     "data/entries/2025.json.gz": {
-      "count": 130,
+      "count": 131,
       "ids": [
         "mistral--codestral-25.01",
         "deepseek--deepseek-r1",
@@ -286,6 +286,7 @@
         "deepseek--deepseek-ocr",
         "alibaba-qwen--tongyi-deepresearch",
         "moonshot--kimi-linear",
+        "alibaba-qwen--qwen-mt-flash",
         "moonshot--kimi-k2-thinking",
         "openai--gpt-5.1-codex",
         "openai--gpt-5.1-codex-mini",
@@ -307,7 +308,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "c270a8f81337b23a14c17ad3055e399c8648ddd4c7b6503fd7000062fecdd5c3"
+      "sha256": "f71719a4f264213f79c2f28ffe8fea57ed38c82b3f55024faf9a88dc7e613eb0"
     },
     "data/entries/2026.json.gz": {
       "count": 129,
