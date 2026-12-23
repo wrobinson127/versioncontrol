@@ -547,7 +547,7 @@
    "remove_variants": [
     "FragLlama: Next-fragment prediction for molecular design"
    ],
-   "correction_note": "This entry used to list FragLlama too. We took it off on 2026-12-23. YDS Pharmatech made it, and Epoch AI's data also lists it under Meta by mistake."
+   "correction_note": "This entry used to list FragLlama too. We took it off on 2026-12-23 because it is a separate model. Epoch AI's data lists it under YDS Pharmatech and, by mistake, under Meta as well."
   },
   {
    "id": "xai--grok-1.5v",

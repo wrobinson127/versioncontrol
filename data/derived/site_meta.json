@@ -20,7 +20,7 @@
       "id": "google-deepmind--funsearch",
       "model_name": "FunSearch",
       "org": "google-deepmind",
-      "reason": "Google DeepMind published the code for FunSearch but not a language model to run it with, so there was no model for anyone to use. We listed it because Epoch AI records it as open weights.",
+      "reason": "Google DeepMind published the code for FunSearch but not a language model to run it with. People had to bring their own, so we don't count it as a model release. We listed it because Epoch AI records it as open weights.",
       "removed_on": "2026-12-23",
       "source_url": "https://github.com/google-deepmind/funsearch"
     },
@@ -52,7 +52,7 @@
       "id": "openai--codex-1",
       "model_name": "codex-1",
       "org": "openai",
-      "reason": "codex-1 ran Codex, OpenAI's coding agent, while Codex was a research preview for paying ChatGPT users. By the time Codex became generally available, on 2025-10-06, it used a different model, GPT-5-Codex. Any developer could use the smaller codex-mini through the API, so that one now has its own entry.",
+      "reason": "When OpenAI launched Codex, its coding agent, it was a research preview for paying ChatGPT users and it ran on codex-1. By the time Codex became generally available, on 2025-10-06, it ran on a different model, GPT-5-Codex. A smaller model, codex-mini, was open to any developer through the API, so that one now has its own entry.",
       "removed_on": "2026-12-23",
       "source_url": "https://openai.com/index/introducing-codex/"
     },

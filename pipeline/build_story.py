@@ -502,7 +502,7 @@ H5 = (f"Most of the {nword(N_LABS)} labs now release models more often than they
 _w5 = [f"{NMSHORT[o]} went from {_wait[o][0]} days between releases to {_wait[o][1]}" if i == 0
        else f"{NMSHORT[o]} from {_wait[o][0]} to {_wait[o][1]}" for i, o in enumerate(_wait)]
 STEP5 = ((f"<p>{_join_and(_w5)}. " if _w5 else "<p>")
-         + "These are medians: we compare the first third of each lab's waits with the last third.</p>"
+         + "These are medians: we compare the first third of the gaps between a lab's releases with the last third.</p>"
          "<p>ByteDance, Tencent and Baidu are not tracked, so the record cannot support a comparison between countries.</p>")
 
 STEPS = [(H1, STEP1), (H2, STEP2), (H3, STEP3), (H4, STEP4), (H5, STEP5)]

@@ -4,7 +4,7 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "e9f98565de9ea31d9a30ee81f61d504e009c94f03245a5582950b6e3864d840e"
+      "sha256": "30ef4a28e1110dc2517bcf734c270d472e7fc24b66aa33d7490ff2d5ed18396e"
     },
     "data/derived/views.json.gz": {
       "sha256": "fadf966fe6d59caa5452901bb12c7c3add86fbd0f7bf275c70fb56af35327507"
@@ -171,7 +171,7 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "090c08a47fcc7d52c74b5cab1f4317208c5281f735433210ee4de76ef1e66680"
+      "sha256": "1134ecde962b70804961c57d82612092817e0656179d87b2eb9e2b66492a6b42"
     },
     "data/entries/2025.json.gz": {
       "count": 127,
