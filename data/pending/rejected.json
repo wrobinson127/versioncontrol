@@ -899,5 +899,218 @@
     "urls": [
       "https://api-docs.deepseek.com/news/news250325/"
     ]
+  },
+  {
+    "id": "cohere--transcribe-2",
+    "reason": "Speech-to-text. Out of scope by the 2026-10-19 scope ruling. Precedent xai--grok-voice-transcribe-2.0.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://cohere.com/blog/transcribe-2"
+    ]
+  },
+  {
+    "id": "cohere--cohere-transcribe-2.0",
+    "reason": "Weights repo for cohere--transcribe-2. Same ruling and precedent.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+    ]
+  },
+  {
+    "id": "cohere--cohere-transcribe-2.0-nano",
+    "reason": "Smaller speech-to-text model from the same post. Same ruling and precedent.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+    ]
+  },
+  {
+    "id": "cohere--cohere-transcribe-2.0-vllm",
+    "reason": "cohere--cohere-transcribe-2.0 repackaged for vLLM. Speech-to-text, and a repackaging is not a separate release.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm"
+    ]
+  },
+  {
+    "id": "cohere--cohere-transcribe-2.0-nano-vllm",
+    "reason": "cohere--cohere-transcribe-2.0-nano repackaged for vLLM. Same basis as cohere--cohere-transcribe-2.0-vllm.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano-vllm"
+    ]
+  },
+  {
+    "id": "cohere--north-mini-code-1.0-dspark",
+    "reason": "Speculative-decoding drafter for North Mini Code, already on record as cohere--north-mini-code. Precedent meta--muse-glimmer-assistant.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-dspark"
+    ]
+  },
+  {
+    "id": "google-deepmind--nano-banana-3",
+    "reason": "Image generation; no language output. 2026-10-19 scope ruling. Precedent google-deepmind--gemini-nano-banana-2.1.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+    ]
+  },
+  {
+    "id": "google-deepmind--bringing-nano-banana-3",
+    "reason": "Product post for the image model in google-deepmind--nano-banana-3; no new model.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/"
+    ]
+  },
+  {
+    "id": "google-deepmind--gemini-nano-banana-3",
+    "reason": "OpenRouter id for the image model in google-deepmind--nano-banana-3.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://openrouter.ai/google/gemini-nano-banana-3"
+    ]
+  },
+  {
+    "id": "google-deepmind--magenta-realtime-3",
+    "reason": "Music generation, audio in and audio out; no language output. Nearest ruling 2026-10-19.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/google/magenta-realtime-3"
+    ]
+  },
+  {
+    "id": "google-deepmind--gemma-4-it-qat",
+    "reason": "Quantized checkpoints of Gemma 4 models already on record. Precedent meta--muse-spark-open-a42b-nvfp4.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/"
+    ]
+  },
+  {
+    "id": "openai--gpt-live-1.2",
+    "reason": "OpenAI calls it \"a new voice model\". Voice models are out by the 2026-10-19 scope ruling. Precedent xai--grok-voice-3.0.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://openai.com/index/introducing-gpt-live-1-2"
+    ]
+  },
+  {
+    "id": "mistral--mistral-5",
+    "reason": "Family slug from the post behind mistral--mistral-5-flash-preview and mistral--mistral-5-nano-preview; folded in. Precedent openai--gpt-6.2.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://mistral.ai/news/mistral-5/"
+    ]
+  },
+  {
+    "id": "mistral--mistral-5-flash",
+    "reason": "OpenRouter id for mistral--mistral-5-flash-preview; folded in. Precedent mistral--mistral-large-4-0.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://openrouter.ai/mistralai/mistral-5-flash"
+    ]
+  },
+  {
+    "id": "mistral--mistral-5-nano",
+    "reason": "OpenRouter id for mistral--mistral-5-nano-preview; folded in. Precedent mistral--mistral-large-4-0.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://openrouter.ai/mistralai/mistral-5-nano"
+    ]
+  },
+  {
+    "id": "mistral--nemochonk-flash-preview",
+    "reason": "Weights repo for mistral--mistral-5-flash-preview; it becomes that entry's model card. Precedent meta--muse-spark-open-a42b.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    ]
+  },
+  {
+    "id": "mistral--nemochonk-nano-preview",
+    "reason": "Weights repo for mistral--mistral-5-nano-preview; it becomes that entry's model card. Precedent meta--muse-spark-open-a42b.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    ]
+  },
+  {
+    "id": "google-deepmind--lyria-4",
+    "reason": "Music generation model; no language output. Nearest ruling 2026-10-19. Same footing as google-deepmind--magenta-realtime-3.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "https://openrouter.ai/google/lyria-4"
+    ]
+  },
+  {
+    "id": "meta--muse-video-2",
+    "reason": "Video and image generation. Out of scope by the 2026-10-19 scope ruling. Precedents google-deepmind--gemini-omni-1.2-flash and openai--images-2.6.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://research.meta.ai/blog/muse-video2-and-image2"
+    ]
+  },
+  {
+    "id": "google-deepmind--gnm-v4",
+    "reason": "Parametric 3D head model; no language component. Precedent google-deepmind--gnm-v3.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/google/gnm-v4"
+    ]
+  },
+  {
+    "id": "google-deepmind--glr-v4",
+    "reason": "Facial landmark regressor that ships with google-deepmind--gnm-v4; no language component. Precedent google-deepmind--gnm-v3.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/google/glr-v4"
+    ]
+  },
+  {
+    "id": "google-deepmind--gmr-v4",
+    "reason": "Face mesh regressor that ships with google-deepmind--gnm-v4; no language component. Precedent google-deepmind--gnm-v3.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/google/gmr-v4"
+    ]
+  },
+  {
+    "id": "google-deepmind--gnm-expression-mapper-v4",
+    "reason": "Blendshape mapper that ships with google-deepmind--gnm-v4; no language component. Precedent google-deepmind--gnm-v3.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://huggingface.co/google/gnm-expression-mapper-v4"
+    ]
+  },
+  {
+    "id": "alibaba-qwen--qwen-3.5-flash-hosted",
+    "reason": "Hosted form of Qwen3.5-35B-A3B, on record at 2026-02-24. Precedent alibaba-qwen--qwen-3.5-flash-hosted-a3b, the same row under an earlier slug.",
+    "rejected_on": "2026-12-23",
+    "urls": []
+  },
+  {
+    "id": "alibaba-qwen--qwen-3.5-plus-hosted",
+    "reason": "Hosted form of Qwen3.5 397B-A17B, on record at 2026-02-13. Same weights served differently. Precedent alibaba-qwen--qwen-3.5-flash-hosted-a3b.",
+    "rejected_on": "2026-12-23",
+    "urls": []
+  },
+  {
+    "id": "openai--1.5x",
+    "reason": "Customer story (Qodo), not a model release. Precedent openai--100m.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://openai.com/business/customer-stories/qodo"
+    ]
+  },
+  {
+    "id": "moonshot--ai-3d",
+    "reason": "Feature page for a 3D game builder in the Kimi app; names no model. Precedent moonshot--kimi-work-101.",
+    "rejected_on": "2026-12-23",
+    "urls": [
+      "https://www.kimi.com/capabilities/3d-game-creator"
+    ]
   }
 ]
