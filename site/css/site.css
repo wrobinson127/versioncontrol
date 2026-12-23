@@ -1285,7 +1285,7 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 /* data page, Fields: the name column wraps, so the meanings get the width (as in the Files table) */
 .pg-data section[aria-labelledby="fields"] .file-table td:first-child { white-space: normal; width: 200px; }
 /* methodology, models kept off the record: a ruling date stays on one line */
-@media (min-width: 1041px) { .pg-method h3 + p + .file-table td:nth-child(3) { white-space: nowrap; } }
+@media (min-width: 1041px) { .pg-method h3 + p + .file-table td:nth-child(3):not(:last-child) { white-space: nowrap; } }
 /* overview at tablet widths: the newest releases fill the full-width panel in three columns */
 @media (min-width: 721px) and (max-width: 1040px) {
   .feed-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; max-height: 260px; }
