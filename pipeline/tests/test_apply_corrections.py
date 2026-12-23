@@ -56,3 +56,24 @@ def test_every_row_names_its_evidence_and_changes_of_class_are_explained():
         if fix and access_class(fix["from"]) and access_class(fix["to"]) \
                 and access_class(fix["from"]) != access_class(fix["to"]):
             assert "correction_note" in row, row["id"]
+
+
+def test_sets_a_date_and_removes_a_variant(tmp_path, entry):
+    row = {"id": entry["id"], "evidence": [],
+           "set": {"date": {"from": entry["date"], "to": "2026-05-01"}},
+           "remove_variants": ["Preview"]}
+    _table(tmp_path, [row])
+    entries = [{**entry, "variants": ["Preview", "Small"]}]
+    assert ac.apply_rows(entries, str(tmp_path))["applied"] == [entry["id"]]
+    assert entries[0]["date"] == "2026-05-01"
+    assert entries[0]["variants"] == ["Small"]
+    assert ac.apply_rows(entries, str(tmp_path)) == {"applied": [], "problems": []}
+
+
+def test_a_moved_date_or_an_unlisted_field_is_reported(tmp_path, entry):
+    for field in ("date", "org"):
+        _table(tmp_path, [{"id": entry["id"], "evidence": [],
+                           "set": {field: {"from": "gone", "to": "new"}}}])
+        entries = [dict(entry)]
+        assert ac.apply_rows(entries, str(tmp_path))["problems"]
+        assert entries[0] == entry

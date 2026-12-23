@@ -8,7 +8,7 @@ import argparse
 import json
 import os
 
-from . import deltas, store
+from . import backfill, deltas, store
 
 DELTAS_PATH = os.path.join("data", "derived", "deltas.json.gz")
 META_PATH = os.path.join("data", "derived", "site_meta.json")
@@ -44,6 +44,12 @@ def build(root: str = ".", run_date: str = None) -> dict:
         "last_successful_update": run_date,
         "first_date": min(e["date"] for e in entries),
         "last_date": max(e["date"] for e in entries),
+        # Entries once published and since taken off the record; the changes
+        # page lists them, since the entry itself is no longer in the data.
+        "removed": [{k: x[k] for k in ("id", "model_name", "org", "reason",
+                                       "source_url", "removed_on")}
+                    for x in backfill.load_scope_exclusions(root).values()
+                    if x.get("removed_on")],
     }
     store.write_derived_json(meta, "site_meta.json", root=root)
 

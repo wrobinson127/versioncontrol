@@ -212,6 +212,9 @@ def apply_scope_exclusions(entries: list, root: str = ".") -> list:
     dropped = [e for e in entries if e["id"] in ruled]
     if dropped:
         entries[:] = [e for e in entries if e["id"] not in ruled]
+        for e in entries:
+            if e.get("predecessor") in ruled:
+                e["predecessor"] = None
     return dropped
 
 
@@ -246,6 +249,11 @@ PREDECESSOR_OVERRIDES = {
         "Rerank 3.5 is the previous Rerank on record; Cohere's Rerank 3.5 post "
         "now opens with \"Rerank 5 is here\" (cohere.com/blog/rerank-3pt5, "
         "retrieved 2026-10-30)."),
+    "cohere--north-small-translate": (
+        "cohere--command-a-translate",
+        "Cohere says North Small Translate \"builds on our multilingual and "
+        "translation lineage\", ending with Command A Translate "
+        "(cohere.com/blog/north-small-translate, retrieved 2026-12-23)."),
 }
 
 
@@ -260,6 +268,11 @@ def apply_predecessor_overrides(entries: list) -> list:
             e["predecessor"] = target[0]
             changed.append(e["id"])
     return changed
+
+
+def _spelling(e: dict) -> tuple:
+    name = e.get("model_name")
+    return (e.get("org"), slugify(name).replace("-", "") if name else e["id"])
 
 
 def carry_manual_entries(entries: list, root: str = ".") -> list:
@@ -278,6 +291,11 @@ def carry_manual_entries(entries: list, root: str = ".") -> list:
     have = {e["id"] for e in entries}
     carried = [e for e in existing
                if e.get("origin") in CARRIED_ORIGINS and e["id"] not in have]
+    # Epoch may spell a carried model differently ("Qwen 3.6 35B-A3B" for
+    # Qwen3.6-35B-A3B). The entry read from the lab's page stays; without
+    # this the rebuild would record the model twice.
+    spelled = {_spelling(e) for e in carried}
+    entries[:] = [e for e in entries if _spelling(e) not in spelled]
     # A carried entry's NOT_DISCLOSED predates the third state and was never
     # a researched claim; it reverts to not-researched here and is restored
     # to NOT_DISCLOSED by apply_disclosures wherever an APPROVED row says so.

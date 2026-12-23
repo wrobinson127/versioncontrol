@@ -65,18 +65,6 @@
    "researched": true
   },
   {
-   "entry_id": "google-deepmind--funsearch",
-   "model_name": "FunSearch",
-   "date": "2023-12-14",
-   "system_card": "NOT_DISCLOSED",
-   "model_card": "NOT_DISCLOSED",
-   "usage_policy": "NOT_DISCLOSED",
-   "paper": "https://www.nature.com/articles/s41586-023-06924-6",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy, paper). Researched 2026-10-19. system_card: not found: checked DeepMind blog post, Nature paper, github.com/google-deepmind/funsearch; FunSearch is a method run on PaLM 2. model_card: not found: checked DeepMind blog post, GitHub repo README, model-card hub; no model card. usage_policy: not found: code released Apache 2.0, no use policy on blog or repo. paper: Nature paper Mathematical discoveries from program search with large language models, fetched 200 (DeepMind authors). Evidence: docs/evidence/disclosure_research_2026-10-19/google-deepmind.md. Approved by Walker Robinson, 2026-10.",
-   "researched": true
-  },
-  {
    "entry_id": "google-deepmind--gemini-nano-1",
    "model_name": "Gemini Nano-1",
    "date": "2023-12-19",
@@ -302,18 +290,6 @@
    "paper": "https://arxiv.org/abs/2507.06261",
    "status": "APPROVED",
    "notes": "Model card PDF fetched 200 (application/pdf) from the deepmind-media Model-Cards bucket. Paper verified on arXiv (Gemini 2.5: Pushing the Frontier, 200); the report covers the 2.5 family including Flash. No standalone system card; safety content sits in the model card and report. Usage policy page fetched 200.",
-   "researched": true
-  },
-  {
-   "entry_id": "google-deepmind--gemma-3-qat-27b",
-   "model_name": "Gemma 3 QAT 27B",
-   "date": "2025-04-18",
-   "system_card": "NOT_DISCLOSED",
-   "model_card": "https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-gguf",
-   "usage_policy": "https://ai.google.dev/gemma/prohibited_use_policy",
-   "paper": "https://arxiv.org/abs/2503.19786",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy, paper). Researched 2026-10-19. system_card: not found: Gemma releases ship a model card and tech report, no system card (lab convention); checked ai.google.dev Gemma docs and the HF org. model_card: HF QAT card in google org fetched 200; ai.google.dev Gemma 3 card does not mention QAT. usage_policy: Gemma Prohibited Use Policy fetched 200 (lab convention for Gemma releases). paper: Gemma 3 Technical Report fetched 200; Section 2.3 Quantization Aware Training covers the QAT checkpoints. Evidence: docs/evidence/disclosure_research_2026-10-19/google-deepmind.md. Approved by Walker Robinson, 2026-10.",
    "researched": true
   },
   {

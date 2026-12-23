@@ -109,8 +109,10 @@ def test_wait_examples_are_labs_whose_wait_shortened():
     """Under a heading that says waits shortened, every example must be
     shorter, and the text version must give that lab the same figures."""
     body = next(b for n, _, _, b in _steps() if n == "5")
-    listed = re.search(r"at first and lately: (.+?)\. \"At first\"", body).group(1)
-    pairs = [re.fullmatch(r"(.+) ([\d.]+) to ([\d.]+)", p).groups() for p in listed.split(", ")]
+    listed = re.search(r"<p>(.+?)\. These are medians", body).group(1)
+    listed = listed.replace(" went from ", " from ").replace(" days between releases to ", " to ")
+    pairs = [re.fullmatch(r"(.+) from ([\d.]+) to ([\d.]+)", p).groups()
+             for p in re.split(r", | and ", listed)]
     assert pairs
     words = dict(re.findall(r"<h3>([^<]+): the wait between releases</h3><p>([^<]+)</p>", STORY))
     for lab, first, lately in pairs:
@@ -303,3 +305,12 @@ def test_canvas_labels_are_floored():
     for cls in ["f-ax", "f-lab", "f-name", "f-v"]:
         rule = re.search(r"\.fig-svg \." + cls + r" \{([^}]*)\}", CSS)
         assert rule and float(re.search(r"(\d+(?:\.\d+)?)px", rule.group(1)).group(1)) >= 11, cls
+
+
+def test_growth_words_do_not_round_up():
+    """43 to 123 is 2.86 times, which is not tripled."""
+    from pipeline.build_story import _growth
+    assert _growth(43, 123) == "nearly tripled"
+    assert _growth(100, 300) == "tripled"
+    assert _growth(100, 192) == "nearly doubled"
+    assert _growth(100, 200) == "doubled"

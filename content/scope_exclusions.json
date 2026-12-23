@@ -7,5 +7,85 @@
     "reason": "No-access preview. Epoch records this row as API access, but AWS's own launch announcement states Nova 2 Pro is in preview with early access limited to Amazon Nova Forge customers, while only Nova 2 Lite is generally available in Bedrock. The methodology excludes no-access research previews, the same rule that keeps Claude Mythos 5 and Gemini 3.5 Flash Cyber off the record. If Nova 2 Pro reaches general availability it enters then, dated to that event, not to this one.",
     "source_url": "https://aws.amazon.com/about-aws/whats-new/2025/12/nova-2-foundation-models-amazon-bedrock",
     "ruled_on": "2026-08-24"
+  },
+  {
+    "id": "openai--gpt-5.6-cyber",
+    "model_name": "GPT-5.6 Cyber",
+    "org": "openai",
+    "epoch_says": "API access",
+    "reason": "The public can't use this model. OpenAI gives access only to customers it has approved for its Daybreak Red program, and our rule is that a release counts only if the public can use it. The same rule keeps Nova 2.0 Pro Preview off the record. We added GPT-5.6 Cyber on 2026-08-24 because Epoch AI lists it as API access. If OpenAI opens it to everyone, we will add it back with that date.",
+    "source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "google-deepmind--funsearch",
+    "model_name": "FunSearch",
+    "org": "google-deepmind",
+    "epoch_says": "Open weights (unrestricted)",
+    "reason": "Google DeepMind published the code for FunSearch but not a language model to run it with. People had to bring their own, so we don't count it as a model release. We listed it because Epoch AI records it as open weights.",
+    "source_url": "https://github.com/google-deepmind/funsearch",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "openai--operator",
+    "model_name": "Operator",
+    "org": "openai",
+    "epoch_says": "API access",
+    "reason": "OpenAI only offered Operator as a research preview, to ChatGPT Pro subscribers, and then replaced it with ChatGPT agent. We don't count a research preview on a paid plan until the lab opens it up.",
+    "source_url": "https://openai.com/index/introducing-operator/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "openai--computer-using-agent-cua",
+    "model_name": "Computer-Using Agent (CUA)",
+    "org": "openai",
+    "epoch_says": "Hosted access (no API)",
+    "reason": "This is the model that ran Operator, which was only a research preview. OpenAI also offered it in the API, but only to selected developers and still as a preview.",
+    "source_url": "https://openai.com/index/new-tools-for-building-agents/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "openai--o3-operator",
+    "model_name": "o3 Operator",
+    "org": "openai",
+    "epoch_says": "Hosted access (no API)",
+    "reason": "This is the newer model OpenAI put inside Operator in May 2025. Operator was still a research preview for ChatGPT Pro subscribers.",
+    "source_url": "https://openai.com/index/o3-o4-mini-system-card-addendum-operator-o3/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "openai--codex-1",
+    "model_name": "codex-1",
+    "org": "openai",
+    "epoch_says": "API access",
+    "reason": "When OpenAI launched Codex, its coding agent, it was a research preview for paying ChatGPT users and it ran on codex-1. By the time Codex became generally available, on 2025-10-06, it ran on a different model, GPT-5-Codex. A smaller model, codex-mini, was open to any developer through the API, so that one now has its own entry.",
+    "source_url": "https://openai.com/index/introducing-codex/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "xai--grok-0",
+    "model_name": "Grok-0",
+    "org": "xai",
+    "epoch_says": "Hosted access (no API)",
+    "reason": "Grok-0 was a prototype xAI trained before Grok-1. xAI published its test results, but the Grok that people could try ran on Grok-1.",
+    "source_url": "https://x.ai/news/grok",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "google-deepmind--gemma-3-qat-27b",
+    "model_name": "Gemma 3 QAT 27B",
+    "org": "google-deepmind",
+    "epoch_says": "Open weights (restricted use)",
+    "reason": "This is Gemma 3 compressed (quantized) to run on home computers. Gemma 3 already has its own entry, and we don't count quantized copies.",
+    "source_url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
   }
 ]

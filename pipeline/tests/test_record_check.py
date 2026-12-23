@@ -30,6 +30,23 @@ def test_missing_model_is_found_whatever_its_age():
     assert rc.missing_models([gap], as_variant, set()) == []
 
 
+def test_a_differently_spelled_name_is_not_missing():
+    gap = _e("alibaba-qwen--qwen-3.6-35b-a3b", "Qwen 3.6 35B-A3B")
+    rec = [_e("alibaba-qwen--qwen3.6-35b-a3b", "Qwen3.6-35B-A3B")]
+    assert rc.missing_models([gap], rec, set()) == []
+
+
+def test_a_standard_license_filed_under_other(monkeypatch):
+    def card(name):
+        body = {"tags": ["license:other"], "cardData": {"license_name": name}}
+        monkeypatch.setattr(rc.common, "fetch",
+                            lambda url: (200, json.dumps(body).encode()))
+        return rc.fetch_license_tag("a/b")
+    assert card("apache-2.0") == "apache-2.0"
+    assert card("modified-mit") == "other"
+    assert card(None) == "other"
+
+
 def test_access_difference_and_a_settled_one():
     ours = _e(note="Open weights (non-commercial). X.", access="open_weights")
     theirs = _e(note="Open weights (restricted use). X.", access="open_weights")
@@ -101,3 +118,22 @@ def test_other_queue_files_are_untouched(tmp_path):
     (d / "openai--gpt-y.json").write_text("{}", encoding="utf-8")
     rc.sync_queue([], "2026-12-27", str(tmp_path))
     assert os.listdir(d) == ["openai--gpt-y.json"]
+
+
+def test_rebuild_keeps_one_entry_when_epoch_spells_the_name_differently():
+    from pipeline import backfill
+    epoch = {"id": "alibaba-qwen--qwen-3.6-35b-a3b", "org": "alibaba-qwen",
+             "model_name": "Qwen 3.6 35B-A3B", "date": "2026-04-14"}
+    entries = [epoch]
+    backfill.carry_manual_entries(entries, root=".")
+    ids = [e["id"] for e in entries if "35b-a3b" in e["id"] and "3.6" in e["id"]]
+    assert ids == ["alibaba-qwen--qwen3.6-35b-a3b"]
+
+
+def test_a_removed_model_is_listed_and_not_counted():
+    from pipeline import store
+    with open("data/derived/site_meta.json", encoding="utf-8") as f:
+        meta = json.load(f)
+    removed = {x["id"] for x in meta["removed"]}
+    assert "openai--gpt-5.6-cyber" in removed
+    assert not removed & {e["id"] for e in store.read_entries(root=".")}

@@ -414,29 +414,6 @@
    }
   },
   {
-   "id": "openai--gpt-5.6-cyber",
-   "checked_on": "2026-12-22",
-   "evidence": [
-    "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
-    "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
-   ],
-   "summary": {
-    "from": "available by public API.",
-    "to": "available by API only to customers approved for its Daybreak Red program."
-   },
-   "license_note": {
-    "from": "API access. Available through OpenAI's \"Daybreak Red\" program, the more restricted of two tiers of their cybersecurity-specialized services which launched alongside GPT-5.6 Cyber.",
-    "to": "API access through OpenAI's Daybreak Red program, for approved individuals and organizations."
-   },
-   "add_sources": [
-    {
-     "url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
-     "retrieval_date": "2026-12-22"
-    }
-   ],
-   "correction_note": "The summary was corrected on 2026-12-22. It said \"available by public API\"; OpenAI limits access to approved Daybreak Red customers. The availability field still shows Epoch AI's value, API access."
-  },
-  {
    "id": "moonshot--kimi-k3.1-pro",
    "checked_on": "2026-12-22",
    "epoch_access_seen": "Open weights (restricted use)",
@@ -508,6 +485,120 @@
      "retrieval_date": "2026-12-22"
     }
    ]
+  },
+  {
+   "id": "amazon--nova-2",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://aws.amazon.com/about-aws/whats-new/2025/12/nova-2-foundation-models-amazon-bedrock/"
+   ],
+   "remove_variants": [
+    "Nova 2 Pro (Preview)"
+   ],
+   "license_note": {
+    "from": "API access. Available via Amazon Bedrock, Nova 2 Pro noted as Preview/Early access in AWS announcements.",
+    "to": "API access. Available via Amazon Bedrock."
+   },
+   "correction_note": "This entry used to list Nova 2 Pro (Preview) too. We took it off on 2026-12-23 because Amazon only gives it to Nova Forge customers."
+  },
+  {
+   "id": "xai--grok-4.3-beta",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://docs.x.ai/developers/models/grok-4.3",
+    "https://openrouter.ai/api/v1/models"
+   ],
+   "set": {
+    "date": {
+     "from": "2026-04-17",
+     "to": "2026-04-30"
+    },
+    "model_name": {
+     "from": "Grok 4.3 Beta",
+     "to": "Grok 4.3"
+    },
+    "availability_class": {
+     "from": "public_service",
+     "to": "public_api"
+    }
+   },
+   "license_note": {
+    "from": "Hosted access (no API).",
+    "to": "API access."
+   },
+   "summary": {
+    "from": "xAI released Grok 4.3 Beta, available as a public service without an API.",
+    "to": "xAI released Grok 4.3, available by public API."
+   },
+   "add_sources": [
+    {
+     "url": "https://docs.x.ai/developers/models/grok-4.3",
+     "retrieval_date": "2026-12-23"
+    }
+   ],
+   "correction_note": "This entry was dated 2026-04-17, when a beta opened to people paying for xAI's SuperGrok Heavy plan. We now use 2026-04-30, when Grok 4.3 opened to everyone in the API. xAI's own pages don't give that day, so it comes from OpenRouter's model list."
+  },
+  {
+   "id": "meta--chameleon-34b",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://www.biorxiv.org/content/10.1101/2024.09.28.615626v1"
+   ],
+   "remove_variants": [
+    "FragLlama: Next-fragment prediction for molecular design"
+   ],
+   "correction_note": "This entry used to list FragLlama too. We took it off on 2026-12-23 because it is a separate model. Epoch AI's data lists it under YDS Pharmatech and, by mistake, under Meta as well."
+  },
+  {
+   "id": "xai--grok-1.5v",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://x.ai/news/grok-1.5v"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-03-28",
+     "to": "2024-04-12"
+    }
+   },
+   "correction_note": "The date was corrected on 2026-12-23. The entry said 2024-03-28, which is when xAI announced Grok-1.5. xAI's post about Grok-1.5V is dated 2024-04-12."
+  },
+  {
+   "id": "google-deepmind--gemini-2.0-pro",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
+    "https://developers.googleblog.com/en/gemini-2-family-expands/"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-12-11",
+     "to": "2025-02-05"
+    },
+    "availability_class": {
+     "from": "public_service",
+     "to": "public_api"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
+     "retrieval_date": "2026-12-23"
+    },
+    {
+     "url": "https://developers.googleblog.com/en/gemini-2-family-expands/",
+     "retrieval_date": "2026-12-23"
+    }
+   ],
+   "correction_note": "This entry was corrected on 2026-12-23. Google released Gemini 2.0 Pro on 2025-02-05. The entry said 2024-12-11, which is when Google first announced Gemini 2.0. It also said there was no API, but Google offered the model to developers in AI Studio and Vertex AI.",
+   "license_note": {
+    "from": "Hosted access (no API).",
+    "to": "API access."
+   },
+   "summary": {
+    "from": "Google DeepMind released Gemini 2.0 Pro, available as a public service without an API.",
+    "to": "Google DeepMind released Gemini 2.0 Pro as an experimental model, available by public API."
+   }
   }
  ]
 }

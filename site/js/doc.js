@@ -256,8 +256,8 @@
   }
 
   function redHtml(D) {
-    var n = D.entries.filter(function (e) { return e._retracted; }).length;
-    return '<p class="rn-big">' + num(n) + " of " + D.entries.length + '</p><p class="rn-s">entries are retracted. A retracted entry is marked <span class="tag-retracted">retracted</span> wherever it appears.</p>' +
+    var n = (D.meta.removed || []).length;
+    return '<p class="rn-big">' + num(n) + '</p><p class="rn-s">' + (n === 1 ? "model has" : "models have") + " been taken off the record. The counts on this site no longer include " + (n === 1 ? "it" : "them") + ".</p>" +
       '<p class="rn-s" style="margin-top:10px">Red marks a correction or a retraction, and nothing else.</p>';
   }
 
@@ -298,10 +298,12 @@
       return '<div class="corr-item"><p class="corr-h"><span class="corr-tag">Correction</span>' + entryLink(e) + "</p><p>" + esc(e.correction_note) + "</p></div>";
     }).join("") : "<p>No corrections on record.</p>";
 
-    var retracted = all.filter(function (e) { return e._retracted; });
-    $("#changes-retractions").innerHTML = retracted.length ? retracted.map(function (e) {
+    var removed = D.meta.removed || [], retracted = all.filter(function (e) { return e._retracted; });
+    $("#changes-retractions").innerHTML = removed.length + retracted.length ? removed.map(function (x) {
+      return '<div class="corr-item"><p class="corr-h"><span class="corr-tag">Retracted</span><a href="' + esc(x.source_url) + '" rel="external">' + esc(x.model_name) + '</a> <span class="num">' + esc(x.removed_on) + "</span></p><p>" + esc(x.reason) + "</p></div>";
+    }).concat(retracted.map(function (e) {
       return '<div class="corr-item"><p class="corr-h"><span class="corr-tag">Retracted</span>' + entryLink(e) + "</p><p>" + esc(e.retraction_note || "") + "</p></div>";
-    }).join("") : "<p>No entry has been retracted.</p>";
+    })).join("") : "<p>No entry has been retracted.</p>";
 
     var backfill = all.filter(function (e) { return e.origin === "backfill-epoch"; });
     var byDate = {};
