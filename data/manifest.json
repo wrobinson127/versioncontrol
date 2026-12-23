@@ -304,7 +304,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "d6fc61629af22707daa63d0d3a1b3edc8ef7c1862b4c5071c4010f381879f4c5"
+      "sha256": "921c5fd7eae38b2ad2a152c951608d40a70f8c1fd89217ca8f4479369f2ebc10"
     },
     "data/entries/2026.json.gz": {
       "count": 127,
@@ -437,7 +437,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "50d59bd1bbabc70c92f95ddb5e9a747c951597dabe56fbf65f86cade3788bb68"
+      "sha256": "b5b7987813ef36832e0dd8f6f0c633968f84fd644b4ec32a2e372a6841ec0367"
     }
   },
   "schema_version": 1

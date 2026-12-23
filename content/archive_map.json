@@ -127,6 +127,12 @@
     "checked": "2026-10-20",
     "via": "existing"
   },
+  "https://aistudio.google.com/docs/changelog": {
+    "archived_url": "https://web.archive.org/web/20261223042007/https://aistudio.google.com/docs/changelog",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
+    "via": "existing"
+  },
   "https://api-docs.deepseek.com/news/news1210/": {
     "archived_url": "https://web.archive.org/web/20261117222104/https://api-docs.deepseek.com/news/news1210/",
     "checked": "2026-12-08",
@@ -610,6 +616,12 @@
     "checked": "2026-10-20",
     "via": "existing"
   },
+  "https://arxiv.org/abs/2601.09012": {
+    "archived_url": "https://web.archive.org/web/20261129102613/https://arxiv.org/abs/2601.09012",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
+    "via": "existing"
+  },
   "https://arxiv.org/abs/2602.02276": {
     "archived_url": "https://web.archive.org/web/20260824205106/https://arxiv.org/abs/2602.02276",
     "checked": "2026-10-19",
@@ -628,6 +640,12 @@
   "https://arxiv.org/abs/2604.15804": {
     "archived_url": "https://web.archive.org/web/20260825211341/https://arxiv.org/abs/2604.15804",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://arxiv.org/abs/2605.27295": {
+    "archived_url": "https://web.archive.org/web/20261209134924/https://arxiv.org/abs/2605.27295",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
     "via": "existing"
   },
   "https://arxiv.org/abs/2606.19348": {
@@ -775,6 +793,18 @@
     "checked": "2026-11-18",
     "via": "existing"
   },
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2-generally-available/": {
+    "archived_url": "https://web.archive.org/web/20261028063750/https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2-generally-available/",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
+    "via": "existing"
+  },
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/": {
+    "archived_url": "https://web.archive.org/web/20261205064911/https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
+    "via": "existing"
+  },
   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon": {
     "archived_url": "https://web.archive.org/web/20261018091314/https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon",
     "checked": "2026-10-19",
@@ -815,6 +845,11 @@
   "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2": {
     "archived_url": "https://web.archive.org/web/20261016010937/https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/": {
+    "archived_url": "https://web.archive.org/web/20261209055727/https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/",
+    "checked": "2026-12-23",
     "via": "existing"
   },
   "https://blog.google/innovation-and-ai/technology/health/medgemma-2/": {
@@ -979,6 +1014,11 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://cohere.com/blog/command-a-translate": {
+    "archived_url": "https://web.archive.org/web/20261218051928/https://cohere.com/blog/command-a-translate",
+    "checked": "2026-12-23",
+    "via": "existing"
+  },
   "https://cohere.com/blog/command-a-vision": {
     "archived_url": "https://web.archive.org/web/20260412090241/https://cohere.com/blog/command-a-vision",
     "checked": "2026-10-19",
@@ -1002,6 +1042,11 @@
   "https://cohere.com/blog/north-mini-code": {
     "archived_url": "https://web.archive.org/web/20260912032007/https://cohere.com/blog/north-mini-code",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://cohere.com/blog/north-small-translate": {
+    "archived_url": "https://web.archive.org/web/20261210225237/https://cohere.com/blog/north-small-translate",
+    "checked": "2026-12-23",
     "via": "existing"
   },
   "https://cohere.com/blog/rerank-3pt5": {
@@ -1206,6 +1251,11 @@
     "checked": "2026-11-12",
     "via": "existing"
   },
+  "https://developers.openai.com/api/docs/models/codex-mini-latest": {
+    "archived_url": "https://web.archive.org/web/20261218051935/https://developers.openai.com/api/docs/models/codex-mini-latest",
+    "checked": "2026-12-23",
+    "via": "existing"
+  },
   "https://developers.openai.com/api/docs/models/gpt-6.1-terra": {
     "archived_url": "https://web.archive.org/web/20261028090600/https://developers.openai.com/api/docs/models/gpt-6.1-terra",
     "checked": "2026-10-30",
@@ -1266,9 +1316,19 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://docs.cohere.com/changelog/2025-08-28-command-a-translate": {
+    "archived_url": "https://web.archive.org/web/20260814223344/https://docs.cohere.com/changelog/2025-08-28-command-a-translate",
+    "checked": "2026-12-23",
+    "via": "existing"
+  },
   "https://docs.cohere.com/changelog/command-a-plus-05-2026": {
     "archived_url": "https://web.archive.org/web/20260608121909/https://docs.cohere.com/changelog/command-a-plus-05-2026",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://docs.cohere.com/changelog/north-small-translate-1-0": {
+    "archived_url": "https://web.archive.org/web/20261213202948/https://docs.cohere.com/changelog/north-small-translate-1-0",
+    "checked": "2026-12-23",
     "via": "existing"
   },
   "https://docs.cohere.com/docs/cohere-embed": {
@@ -1296,6 +1356,12 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://docs.mistral.ai/models/leanstral-26-03": {
+    "archived_url": "https://web.archive.org/web/20261205125952/https://docs.mistral.ai/models/leanstral-26-03",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
+    "via": "existing"
+  },
   "https://docs.mistral.ai/models/mistral-large-4": {
     "archived_url": "https://web.archive.org/web/20261010010006/https://docs.mistral.ai/models/mistral-large-4",
     "checked": "2026-10-19",
@@ -1304,6 +1370,12 @@
   "https://docs.x.ai/developers/models": {
     "archived_url": "https://web.archive.org/web/20260822171706/https://docs.x.ai/developers/models",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://docs.x.ai/developers/models/grok-4.3": {
+    "archived_url": "https://web.archive.org/web/20261221230428/https://docs.x.ai/developers/models/grok-4.3",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
     "via": "existing"
   },
   "https://docs.z.ai/guides/llm/glm-5.4": {
@@ -1461,6 +1533,12 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://help.aliyun.com/zh/model-studio/newly-released-models": {
+    "archived_url": "https://web.archive.org/web/20261217130445/https://help.aliyun.com/zh/model-studio/newly-released-models",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
+    "via": "existing"
+  },
   "https://help.openai.com/en/articles/10561834-operator-release-notes": {
     "archived_url": "https://web.archive.org/web/20250815034214/https://help.openai.com/en/articles/10561834-operator-release-notes",
     "checked": "2026-10-19",
@@ -1561,6 +1639,12 @@
     "checked": "2026-10-20",
     "via": "existing"
   },
+  "https://huggingface.co/CohereLabs/North-Small-Translate-1.0": {
+    "archived_url": "https://web.archive.org/web/20261212164759/https://huggingface.co/CohereLabs/North-Small-Translate-1.0",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
+    "via": "existing"
+  },
   "https://huggingface.co/CohereLabs/aya-101": {
     "archived_url": "https://web.archive.org/web/20261005012649/https://huggingface.co/CohereLabs/aya-101",
     "checked": "2026-10-19",
@@ -1600,6 +1684,12 @@
   "https://huggingface.co/CohereLabs/command-a-reasoning-08-2025": {
     "archived_url": "https://web.archive.org/web/20260814144722/https://huggingface.co/CohereLabs/command-a-reasoning-08-2025",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://huggingface.co/CohereLabs/command-a-translate-08-2025": {
+    "archived_url": "https://web.archive.org/web/20261202055758/https://huggingface.co/CohereLabs/command-a-translate-08-2025",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
     "via": "existing"
   },
   "https://huggingface.co/CohereLabs/command-a-vision-07-2025": {
@@ -1808,6 +1898,12 @@
   "https://huggingface.co/Qwen/Qwen3.6-27B": {
     "archived_url": "https://web.archive.org/web/20260824235910/https://huggingface.co/Qwen/Qwen3.6-27B",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://huggingface.co/Qwen/Qwen3.6-35B-A3B": {
+    "archived_url": "https://web.archive.org/web/20261223050442/https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
     "via": "existing"
   },
   "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B": {
@@ -2084,6 +2180,11 @@
     "found_by": "cdx",
     "via": "existing"
   },
+  "https://huggingface.co/google/translategemma-27b-it": {
+    "archived_url": "https://web.archive.org/web/20261205023728/https://huggingface.co/google/translategemma-27b-it",
+    "checked": "2026-12-23",
+    "via": "existing"
+  },
   "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct": {
     "archived_url": "https://web.archive.org/web/20260826150220/https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "checked": "2026-10-19",
@@ -2148,6 +2249,11 @@
     "archived_url": "https://web.archive.org/web/20260816072214/https://huggingface.co/mistralai/Leanstral-1.5-119B-A6B",
     "checked": "2026-10-20",
     "found_by": "cdx",
+    "via": "existing"
+  },
+  "https://huggingface.co/mistralai/Leanstral-2603": {
+    "archived_url": "https://web.archive.org/web/20261211170442/https://huggingface.co/mistralai/Leanstral-2603",
+    "checked": "2026-12-23",
     "via": "existing"
   },
   "https://huggingface.co/mistralai/Magistral-Small-2506": {
@@ -2483,6 +2589,11 @@
   "https://mistral.ai/news/la-plateforme/": {
     "archived_url": "https://web.archive.org/web/20260909062306/https://mistral.ai/news/la-plateforme/",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://mistral.ai/news/leanstral": {
+    "archived_url": "https://web.archive.org/web/20261219004707/https://mistral.ai/news/leanstral",
+    "checked": "2026-12-23",
     "via": "existing"
   },
   "https://mistral.ai/news/leanstral-1-5": {
@@ -2914,6 +3025,11 @@
     "checked": "2026-11-12",
     "via": "existing"
   },
+  "https://qwenlm.github.io/blog/qwen-mt": {
+    "archived_url": "https://web.archive.org/web/20261207095530/https://qwenlm.github.io/blog/qwen-mt",
+    "checked": "2026-12-23",
+    "via": "existing"
+  },
   "https://qwenlm.github.io/blog/qwen-vl/": {
     "archived_url": "https://web.archive.org/web/20260914223407/https://qwenlm.github.io/blog/qwen-vl/",
     "checked": "2026-10-19",
@@ -3323,6 +3439,12 @@
     "found_by": "cdx",
     "via": "existing"
   },
+  "https://www.alibabacloud.com/blog/qwen3-6-35b-a3b-agentic-coding-power-now-open-to-all_603043": {
+    "archived_url": "https://web.archive.org/web/20261210114018/https://www.alibabacloud.com/blog/qwen3-6-35b-a3b-agentic-coding-power-now-open-to-all_603043",
+    "checked": "2026-12-23",
+    "found_by": "cdx",
+    "via": "existing"
+  },
   "https://www.alibabacloud.com/blog/qwen3-8-omni-flash-omni-senses--agentic-delivery-_603580": {
     "archived_url": "https://web.archive.org/web/20261012091245/https://www.alibabacloud.com/blog/qwen3-8-omni-flash-omni-senses--agentic-delivery-_603580",
     "checked": "2026-10-19",
@@ -3353,6 +3475,11 @@
     "checked": "2026-10-19",
     "found_by": "cdx",
     "via": "existing"
+  },
+  "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-text-embedding": {
+    "archived_url": "https://web.archive.org/web/20261223073005/https://www.alibabacloud.com/help/en/model-studio/qwen3-7-text-embedding",
+    "checked": "2026-12-23",
+    "via": "saved"
   },
   "https://www.alibabacloud.com/help/en/model-studio/qwq": {
     "archived_url": "https://web.archive.org/web/20260102000051/https://www.alibabacloud.com/help/en/model-studio/qwq",
