@@ -421,7 +421,6 @@ PAIRS_LEAD = (f"{n_pair_models} releases were graded twice on the same benchmark
               f"once by Epoch. ")
 SWE_NOTE = (f"On a second benchmark, SWE-bench Verified (fixing real GitHub issues), Epoch's top score rose from "
             f"{swe_lo} in {swe_lo_yr} to {swe_hi} in {swe_hi_yr}.")
-WAIT_RULE = ("\"At first\" is the median of a lab's first third of gaps on record; \"lately\", of its last third.")
 
 # ---------------------------------------------------------------------------
 # Headings and step text. A heading states the view's point, worked out from
@@ -495,10 +494,15 @@ _shorter_all = [o for o in REG if _wait_all[o][0] is not None and _wait_all[o][1
                 and _wait_all[o][1] < _wait_all[o][0]]
 # Only labs whose wait shortened: an example must not contradict the heading.
 _wait = {o: _wait_all[o] for o in CASE_ORDER if o in _shorter_all}
-H5 = f"The wait between releases shortened at {nword(len(_shorter_all))} of the {nword(N_LABS)} labs"
-STEP5 = ("<p>For example, median days between releases at first and lately: "
-         + ", ".join(f"{NMSHORT[o]} {_wait[o][0]} to {_wait[o][1]}" for o in _wait)
-         + f". {WAIT_RULE}</p>"
+# One added or removed release can move a lab across the line, so the heading
+# says "most" while two thirds of the labs shortened, and gives a count below that.
+H5 = (f"Most of the {nword(N_LABS)} labs now release models more often than they used to"
+      if 3 * len(_shorter_all) >= 2 * N_LABS else
+      f"The wait between releases shortened at {nword(len(_shorter_all))} of the {nword(N_LABS)} labs")
+_w5 = [f"{NMSHORT[o]} went from {_wait[o][0]} days between releases to {_wait[o][1]}" if i == 0
+       else f"{NMSHORT[o]} from {_wait[o][0]} to {_wait[o][1]}" for i, o in enumerate(_wait)]
+STEP5 = ((f"<p>{_join_and(_w5)}. " if _w5 else "<p>")
+         + "These are medians: we compare the first third of each lab's waits with the last third.</p>"
          "<p>ByteDance, Tencent and Baidu are not tracked, so the record cannot support a comparison between countries.</p>")
 
 STEPS = [(H1, STEP1), (H2, STEP2), (H3, STEP3), (H4, STEP4), (H5, STEP5)]

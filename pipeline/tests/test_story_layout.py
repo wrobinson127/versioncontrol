@@ -109,8 +109,10 @@ def test_wait_examples_are_labs_whose_wait_shortened():
     """Under a heading that says waits shortened, every example must be
     shorter, and the text version must give that lab the same figures."""
     body = next(b for n, _, _, b in _steps() if n == "5")
-    listed = re.search(r"at first and lately: (.+?)\. \"At first\"", body).group(1)
-    pairs = [re.fullmatch(r"(.+) ([\d.]+) to ([\d.]+)", p).groups() for p in listed.split(", ")]
+    listed = re.search(r"<p>(.+?)\. These are medians", body).group(1)
+    listed = listed.replace(" went from ", " from ").replace(" days between releases to ", " to ")
+    pairs = [re.fullmatch(r"(.+) from ([\d.]+) to ([\d.]+)", p).groups()
+             for p in re.split(r", | and ", listed)]
     assert pairs
     words = dict(re.findall(r"<h3>([^<]+): the wait between releases</h3><p>([^<]+)</p>", STORY))
     for lab, first, lately in pairs:
