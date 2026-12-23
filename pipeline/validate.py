@@ -307,6 +307,35 @@ def validate_entry(entry) -> list:
     return errors
 
 
+_NO_SCORE_RE = re.compile(
+    r"\bNo (?P<ind>independent )?(?:benchmark )?score\b[^.]*\bon record\b", re.I)
+_EPOCH_SCORES_RE = re.compile(
+    r"\b(?P<ind>independent )?benchmark scores? (?:are|is an?) "
+    r"(?:independent )?measurements? by Epoch AI", re.I)
+
+
+def check_summary_scores(entry: dict) -> list:
+    """What the summary says about benchmark scores must match the entry's
+    own scores. A score refresh changes the scores and not the prose: the
+    2026-12-12 refresh left 25 summaries denying a score they showed."""
+    summary = entry.get("summary") or ""
+    classes = {(n.get("provenance") or {}).get("source_class")
+               for n in entry.get("benchmarks") or []}
+    errors = []
+    for m in _NO_SCORE_RE.finditer(summary):
+        if "INDEPENDENT" in classes or (classes and not m.group("ind")):
+            errors.append(f"summary says {m.group(0)!r} but the entry shows "
+                          "one; delete that sentence")
+    m = _EPOCH_SCORES_RE.search(summary)
+    if m and "INDEPENDENT" not in classes:
+        errors.append("summary cites independent scores by Epoch AI but the "
+                      "entry has none")
+    if m and not m.group("ind") and "LAB_REPORTED" in classes:
+        errors.append("summary credits every score to Epoch AI but the entry "
+                      "also shows a lab-reported one")
+    return errors
+
+
 def validate_record(entries: list) -> list:
     """Record-level rules no single entry can check: ids are unique and
     every predecessor names an entry on the record. A carried-forward entry
@@ -329,6 +358,10 @@ def validate_record(entries: list) -> list:
         for i, src in enumerate(e.get("sources") or []):
             if isinstance(src, dict) and isinstance(src.get("url"), str) and _PLACEHOLDER_HOST_RE.match(src["url"]):
                 errors.append(f"{e.get('id')}: sources[{i}] is a placeholder URL: {src['url']}")
+    # Checked on the record, not per entry, so a score refresh can still
+    # write its scores; CI then fails until the stale sentence is removed.
+    for e in entries:
+        errors.extend(f"{e.get('id')}: {msg}" for msg in check_summary_scores(e))
     for e in entries:
         pred = e.get("predecessor")
         if pred is not None and pred not in seen:

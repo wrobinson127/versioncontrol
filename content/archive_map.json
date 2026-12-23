@@ -148,6 +148,11 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://api-docs.deepseek.com/news/news261214/": {
+    "archived_url": "https://web.archive.org/web/20261218182220/https://api-docs.deepseek.com/news/news261214/",
+    "checked": "2026-12-22",
+    "via": "existing"
+  },
   "https://api-docs.deepseek.com/updates/": {
     "archived_url": "https://web.archive.org/web/20261019115018/https://api-docs.deepseek.com/updates/",
     "checked": "2026-10-19",
@@ -1821,6 +1826,11 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://huggingface.co/Qwen/Qwen4-35B-A3B": {
+    "archived_url": "https://web.archive.org/web/20261221052855/https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "checked": "2026-12-22",
+    "via": "existing"
+  },
   "https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5": {
     "archived_url": "https://web.archive.org/web/20260217232113/https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5",
     "checked": "2026-10-20",
@@ -1941,6 +1951,11 @@
   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
     "archived_url": "https://web.archive.org/web/20261019014204/https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+    "archived_url": "https://web.archive.org/web/20261222061205/https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "checked": "2026-12-22",
     "via": "existing"
   },
   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf": {
@@ -2072,6 +2087,16 @@
   "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct": {
     "archived_url": "https://web.archive.org/web/20260826150220/https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B": {
+    "archived_url": "https://web.archive.org/web/20261222035559/https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+    "checked": "2026-12-22",
+    "via": "existing"
+  },
+  "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/USAGE_POLICY.md": {
+    "archived_url": "https://web.archive.org/web/20261222071354/https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/USAGE_POLICY.md",
+    "checked": "2026-12-22",
     "via": "existing"
   },
   "https://huggingface.co/meta-models/Muse-Glimmer-30B": {
@@ -2975,6 +3000,16 @@
     "checked": "2026-11-12",
     "via": "existing"
   },
+  "https://research.meta.ai/blog/muse-ember-1-1": {
+    "archived_url": "https://web.archive.org/web/20261219194607/https://research.meta.ai/blog/muse-ember-1-1",
+    "checked": "2026-12-22",
+    "via": "existing"
+  },
+  "https://research.meta.ai/blog/muse-glimmer-1-5": {
+    "archived_url": "https://web.archive.org/web/20261222055552/https://research.meta.ai/blog/muse-glimmer-1-5",
+    "checked": "2026-12-22",
+    "via": "existing"
+  },
   "https://research.meta.ai/blog/muse-spark-open": {
     "archived_url": "https://web.archive.org/web/20261018045118/https://research.meta.ai/blog/muse-spark-open",
     "checked": "2026-10-19",
@@ -2985,9 +3020,19 @@
     "checked": "2026-10-19",
     "via": "existing"
   },
+  "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology": {
+    "archived_url": "https://web.archive.org/web/20261218104042/https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
+    "checked": "2026-12-22",
+    "via": "existing"
+  },
   "https://research.meta.ai/static/muse-ember-evaluation-report": {
     "archived_url": "https://web.archive.org/web/20261110164212/https://research.meta.ai/static/muse-ember-evaluation-report",
     "checked": "2026-11-12",
+    "via": "existing"
+  },
+  "https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology": {
+    "archived_url": "https://web.archive.org/web/20261220045751/https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology",
+    "checked": "2026-12-22",
     "via": "existing"
   },
   "https://research.meta.ai/static/muse-spark-open-evaluation-methodology": {
@@ -3622,6 +3667,11 @@
     "checked": "2026-10-30",
     "via": "existing"
   },
+  "https://www.kimi.com/en/blog/kimi-k3-2-flash": {
+    "archived_url": "https://web.archive.org/web/20261222114535/https://www.kimi.com/en/blog/kimi-k3-2-flash",
+    "checked": "2026-12-22",
+    "via": "existing"
+  },
   "https://www.kimi.com/user/agreement/modelUse": {
     "archived_url": "https://web.archive.org/web/20260821213601/https://www.kimi.com/user/agreement/modelUse",
     "checked": "2026-10-19",
@@ -3650,6 +3700,11 @@
     "archived_url": "https://web.archive.org/web/20260814160123/https://www.qwencloud.com/models/qwen3.7-flash",
     "checked": "2026-10-19",
     "found_by": "cdx",
+    "via": "existing"
+  },
+  "https://www.qwencloud.com/models/qwen4-35b-a3b": {
+    "archived_url": "https://web.archive.org/web/20261213013523/https://www.qwencloud.com/models/qwen4-35b-a3b",
+    "checked": "2026-12-22",
     "via": "existing"
   },
   "https://www.tomsguide.com/ai/google-gemini/google-drops-new-gemini-model-and-it-goes-straight-to-the-top-of-the-llm-leaderboard": {

@@ -20,12 +20,10 @@ Every page below was fetched on 2026-12-22 and returned HTTP 200. HTML was reduc
 - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card: one system card for both. It gives no GPQA score and says "We have retired SWE-bench".
 - Two entries from one post follows openai--gpt-6.2-astra and openai--gpt-6.2-sol.
 
-## Drafted, not approved
-
-The files in `december_2026_drafts/` are complete candidates with no approval. To publish one after approval: copy it to `data/pending/`, set `"approved": true`, run `promote` with `--ids`, then `build_story`.
+## Added after Walker's ruling of 2026-12-22
 
 - **alibaba-qwen--qwen4-35b-a3b** (2026-12-04, open_weights). Card: "35B with 3B activated, plus 20B n-gram embedding and 2B MTP"; licence apache-2.0. Date from Alibaba Cloud's model release log. The chart on the card says "GPQA" 86.9 with no version, so it is an unpinned claim. The nightly did not queue it.
 - **meta--muse-ember-1.1** (2026-12-08, public_api). "available today on Muse Code and the Meta Model API as muse-ember-1.1".
 - **deepseek--deepseek-v4.1-flash-1214** (2026-12-14, revision, open_weights). "Now live across Web, App & API"; MIT licence on the card. A revision, following deepseek--deepseek-v4.1-flash-1017.
 - **meta--muse-glimmer-1.5** (2026-12-18, open_weights). "available now on dev.meta.ai and Hugging Face"; the card gives total parameters "~29.6B" and Apache 2.0.
-- **moonshot--kimi-k3.2-flash** (2026-12-22, public_service). "available today in Kimi Work, Kimi Code, Kimi.com, and the Kimi app"; "We'll roll out API access and open the model weights in the coming weeks." Page metadata gives datePublished 2026-12-22. The results image gives GPQA-Diamond 93.2 at "'max' reasoning effort", temperature 1.0, top-p 0.95; it is in the draft as LAB_REPORTED.
+- **moonshot--kimi-k3.2-flash** (2026-12-22, public_service). "available today in Kimi Work, Kimi Code, Kimi.com, and the Kimi app"; "We'll roll out API access and open the model weights in the coming weeks." Page metadata gives datePublished 2026-12-22. The results image gives GPQA-Diamond 93.2 at "'max' reasoning effort", temperature 1.0, top-p 0.95; it is on the entry as LAB_REPORTED.

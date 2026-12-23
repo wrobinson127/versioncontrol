@@ -494,10 +494,11 @@ _wait_all = {o: (lambda v: (_med(v[:max(1, len(v) // 3)]), _med(v[-max(1, len(v)
                  if v else (None, None))(_waits(o)) for o in REG}
 _shorter_all = [o for o in REG if _wait_all[o][0] is not None and _wait_all[o][1] is not None
                 and _wait_all[o][1] < _wait_all[o][0]]
-_wait = {o: _wait_all[o] for o in CASE_ORDER}
+# Only labs whose wait shortened: an example must not contradict the heading.
+_wait = {o: _wait_all[o] for o in CASE_ORDER if o in _shorter_all}
 H5 = f"The wait between releases shortened at {nword(len(_shorter_all))} of the {nword(N_LABS)} labs"
 STEP5 = ("<p>For example, median days between releases at first and lately: "
-         + ", ".join(f"{NMSHORT[o]} {_wait[o][0]} to {_wait[o][1]}" for o in CASE_ORDER)
+         + ", ".join(f"{NMSHORT[o]} {_wait[o][0]} to {_wait[o][1]}" for o in _wait)
          + f". {WAIT_RULE}</p>"
          "<p>ByteDance, Tencent and Baidu are not tracked, so the record cannot support a comparison between countries.</p>")
 
