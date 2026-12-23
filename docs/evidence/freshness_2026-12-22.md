@@ -70,7 +70,7 @@ Added: Command A Translate (Cohere blog, 2025-08-28), TranslateGemma (Google blo
 - **Second pass, same day,** so the ruling covers all twelve labs evenly. Six more added:
   - Translation LLM (Google): dated 2024-05-09, the Google Cloud post that calls it new and offers it in the Translation API. That post does not say preview or generally available. Adaptive translation, an earlier feature built on Google's language models, was in preview from 2023-12-12 and generally available from 2024-02-14; the release notes do not name its model.
   - Marco-MT-Algharb (Alibaba): weights uploaded 2025-09-22, Apache 2.0. The paper came out in November 2025.
-  - Qwen-MT-Flash (Alibaba): 2025-11-06 in the Beijing region, 2025-11-11 globally. Alibaba says it performs better than qwen-mt-turbo, which it no longer updates, and logs it as its own release.
+  - Qwen-MT-Flash (Alibaba): 2025-11-06 in the Beijing region, 2025-11-11 globally. Alibaba logs it as its own release. Whether it replaces qwen-mt-turbo could not be confirmed on a current page.
   - Qwen-MT-Lite (Alibaba): 2025-11-19 in Alibaba's release log.
   - Qwen-MT-Lumen (Alibaba): dated 2026-08-12, when the weights were uploaded. The repository was created on 2026-08-07 without them.
   - Qwen-MT-Uni (Alibaba): 2026-09-16 in Alibaba's Chinese release log. It also takes images and audio. It stays in because it reads and returns text, as the Qwen Omni models on the record do.
