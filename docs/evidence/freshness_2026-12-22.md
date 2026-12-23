@@ -9,7 +9,6 @@ All 189 open-weights entries were compared with the license on their model card.
 - **Judgment call:** Kimi K2.5, K2.6 and K2.7 Code. Their modified MIT license only requires large products to display the model's name. Epoch calls Kimi K2 and K2 Thinking "restricted use" and these three "unrestricted" under the same terms. The record now uses "restricted use" for all five.
 - **Left as they are:** Janus 1.3B and Janus-Pro-7B carry an `mit` tag, but their READMEs put the model under the DeepSeek Model License, so restricted use stands.
 - **Could not be checked:** DeepSeek-Prover-V2-671B (its card points to a LICENSE-MODEL file that returns 404), AgentFounder-30B (its repository returns 401), OPT-IML 175B (its note says "unclear license").
-- **Open question:** FunSearch is recorded as open weights, but its own note says the code was released and the model was not.
 
 ## Released since the entry was written
 
@@ -37,7 +36,7 @@ All five were checked again on 2026-12-23 and added.
 Kept out by a recorded rule:
 
 - **Qwen3.6-Flash**: Alibaba's blog says Qwen3.6-35B-A3B is called through the API as `qwen3.6-flash`. Same weights served differently.
-- **gpt-realtime-2**: speech-to-speech model; out by the 2026-10-19 voice ruling. gpt-realtime and gpt-realtime-2.1-mini stay because they were already on the record.
+- **gpt-realtime-2**: speech-to-speech model; out by the 2026-10-19 voice ruling. gpt-realtime was already on the record; gpt-realtime-2.1-mini was approved on 2026-11-12.
 - **GPT-6 Cyber**: open only to selected Daybreak Red customers.
 - **GPT-Ada**: OpenAI grants access "to partners on specific use cases".
 
@@ -55,38 +54,38 @@ A separate agent read every changed fact against its source on 23 December. It q
 
 GPT-5.6 Cyber is in `content/scope_exclusions.json` with `removed_on`, which puts it in the Retractions list on the changes page. Its rows in `content/entry_corrections.json` and `content/disclosure_links/openai.json` were deleted with it; the disclosure research stays in `disclosure_research_2026-10-19/openai.md`.
 
-Every entry that is not open weights was then checked for limited access. Nothing below was changed. Each needs a ruling.
-
-No sign the public could use the model:
-
-- **FunSearch**: the repository "does not contain language models for generating new programs". Only code was released.
-- **LearnLM-Tutor**: nothing found in the paper says it was offered to the public. It mentions a Study Hall course at Arizona State University.
-- **AgentFounder-30B**: its Hugging Face page returns 401 and Alibaba's DeepResearch repository does not mention it. Not confirmed either way.
-- **Grok-1.5V**: xAI's post says it "will be available soon to our early testers and existing Grok users". No page found shows that it opened. The post is dated 2024-04-12; the record has 2024-03-28.
-- **Nova 2** lists "Nova 2 Pro (Preview)" as a variant. That is the model already kept off the record.
-
-Research preview or beta on a paid plan, which the 2026-10-19 ruling keeps out until general availability:
-
-- **Operator** and **Computer-Using Agent (CUA)**: a research preview for ChatGPT Pro users in the U.S. (2025-01-23).
-- **o3 Operator**: replaced the model in the same preview (2025-05-23).
-- **codex-1**: Codex opened as a research preview for ChatGPT Pro, Enterprise and Business users (2025-05-16).
-- **Grok 4.3 Beta**: press reports say it opened on the SuperGrok Heavy plan on 2026-04-17, with API access on 2026-04-30. No xAI page was found.
-
 ## Weekly check on real data (2026-12-23)
 
 `python -m pipeline.record_check --dry-run` was run with the 12 December Epoch capture and the live Hugging Face API. It read 136 repositories and none failed. Two faults were found and fixed: a standard license filed under the tag "other" was reported as a difference (Qwen2.5-Omni-7B, Qwen3-Omni-30B-A3B), and a model that Epoch spells differently was reported as missing (Qwen3.6-35B-A3B). Run against the record as it stood before the 22 December corrections, the license half found 11 of the 16 wrong classes.
 
 It does not read 55 open-weights entries: 32 cite no Hugging Face repository, and 23 have no access class in their license note.
 
-## Other translation models from the twelve labs (2026-12-23)
+## Translation models (2026-12-23)
 
-Not on the record, and in scope under the 2026-12-23 ruling:
+Added: Command A Translate (Cohere blog, 2025-08-28), TranslateGemma (Google blog, 2026-01-15) and Qwen-MT (Qwen blog, 2025-07-24).
 
-- **Command A Translate** (Cohere, 2025-08-28): API and open weights for research (cohere.com/blog/command-a-translate).
-- **TranslateGemma** (Google, 2026-01-15): open weights in 4B, 12B and 27B (blog.google, "TranslateGemma"). Trained from Gemma 3 by Google itself, so not a third-party fine-tune.
-- **Qwen-MT** (Alibaba, 2025-07-24): API model qwen-mt-turbo (qwenlm.github.io/blog/qwen-mt). The post calls it an update, so there was an earlier version to date.
+- **Qwen-MT dates.** Alibaba's Chinese release log lists qwen-mt-turbo and qwen-mt-plus on 22 July in the Beijing region and 24 July globally. The entry uses the blog's date. The log goes back to 2024-07-12 and shows no earlier Qwen-MT, so the version before this one has no date.
+- **SeamlessM4T** (Meta, 2023-08-22): out by the 2026-10-19 voice ruling. Meta lists five tasks, and four take or return speech. gpt-realtime-2 also accepts text and was left out under the same ruling.
+- **Omnilingual MT** (Meta, 2026-03-17): could not confirm. The paper releases its test data and leaderboard and does not say whether the models are available.
+- **Marco-MT-Algharb** (Alibaba, weights uploaded 2025-09-22, Apache 2.0): found while checking. In scope and not yet added.
 
-Need a closer look:
+## All entries against two questions (2026-12-23)
 
-- **SeamlessM4T** (Meta, 2023-08-22): open weights; translates text to text, but speech is its main job, so the 2026-10-19 voice ruling may keep it out.
-- **Omnilingual MT** (Meta, 2026-03-17): the paper's page does not say whether the weights were released.
+Could the public use it, and is its type in scope? All 400 entries were read. Reasons for each removal are in `content/scope_exclusions.json`, and changes to entries that stay are in `content/entry_corrections.json`.
+
+- **Removed:** FunSearch, Operator, Computer-Using Agent, o3 Operator, codex-1, Grok-0, Gemma 3 QAT, and the variants "Nova 2 Pro (Preview)" and "FragLlama".
+- **codex-1:** no OpenAI page shows it generally available. codex-mini was sold in the API from 2025-05-16, so it has its own entry.
+- **Grok 4.3:** stays, dated 2026-04-30. xAI's documentation lists it in the API with a price but no launch day. OpenRouter's catalog listed it on 2026-04-30 (`pipeline/tests/fixtures/captures/2026-07-16/openrouter_models.json`), and press reports give the same day.
+- **Grok-1.5V:** date corrected to xAI's post, 2024-04-12.
+
+Still open:
+
+- **LearnLM-Tutor:** the paper describes a trial with learners in one Arizona State University course (113 opted in). It does not say whether anyone else could use it.
+- **AgentFounder-30B:** the paper links to Alibaba's DeepResearch repository, which offers a different model. The Hugging Face page returns 401.
+- **Grok-1.5V:** xAI said it would come "soon to our early testers and existing Grok users". No page found shows that it did.
+- **PaLM-2 Otter**, a variant of PaLM-2 Bison: Google named the size; no page found offers it.
+- **LLaMA 65B and 33B, OPT-IML 175B:** the weights were given out by application.
+- **Grok 4.20, Grok-2 and Grok 3** opened as betas for paying subscribers, and xAI does not call them research previews. All three later reached the API. xAI dates Grok 4.20's API release only to March 2026.
+- **GPT-Realtime-2.1 Mini** is on the record and gpt-realtime-2 is not, though both are voice models.
+- **Gemini 2.0 Pro** is dated 2024-12-11, when Google announced 2.0 Flash. Google's 2.0 Pro post is dated 2025-02-05.
+- **o3, Gemini 1.5 Pro and Gemini 3 Deep Think** are dated by announcement, as the methods page says, and opened to the public later (2025-04-16, 2024-04-09 and 2025-12-04).
