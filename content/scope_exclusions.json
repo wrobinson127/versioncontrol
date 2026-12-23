@@ -17,5 +17,15 @@
     "source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
     "ruled_on": "2026-12-23",
     "removed_on": "2026-12-23"
+  },
+  {
+    "id": "google-deepmind--funsearch",
+    "model_name": "FunSearch",
+    "org": "google-deepmind",
+    "epoch_says": "Open weights (unrestricted)",
+    "reason": "Google DeepMind released the code for FunSearch but not a language model to run it with, so there was no model for the public to use. We listed it because Epoch AI records it as open weights.",
+    "source_url": "https://github.com/google-deepmind/funsearch",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
   }
 ]

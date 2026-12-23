@@ -485,6 +485,21 @@
      "retrieval_date": "2026-12-22"
     }
    ]
+  },
+  {
+   "id": "amazon--nova-2",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://aws.amazon.com/about-aws/whats-new/2025/12/nova-2-foundation-models-amazon-bedrock/"
+   ],
+   "remove_variants": [
+    "Nova 2 Pro (Preview)"
+   ],
+   "license_note": {
+    "from": "API access. Available via Amazon Bedrock, Nova 2 Pro noted as Preview/Early access in AWS announcements.",
+    "to": "API access. Available via Amazon Bedrock."
+   },
+   "correction_note": "Nova 2 Pro (Preview) was removed from this entry on 2026-12-23. Amazon gives it only to Nova Forge customers."
   }
  ]
 }

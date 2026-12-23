@@ -65,18 +65,6 @@
    "researched": true
   },
   {
-   "entry_id": "google-deepmind--funsearch",
-   "model_name": "FunSearch",
-   "date": "2023-12-14",
-   "system_card": "NOT_DISCLOSED",
-   "model_card": "NOT_DISCLOSED",
-   "usage_policy": "NOT_DISCLOSED",
-   "paper": "https://www.nature.com/articles/s41586-023-06924-6",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy, paper). Researched 2026-10-19. system_card: not found: checked DeepMind blog post, Nature paper, github.com/google-deepmind/funsearch; FunSearch is a method run on PaLM 2. model_card: not found: checked DeepMind blog post, GitHub repo README, model-card hub; no model card. usage_policy: not found: code released Apache 2.0, no use policy on blog or repo. paper: Nature paper Mathematical discoveries from program search with large language models, fetched 200 (DeepMind authors). Evidence: docs/evidence/disclosure_research_2026-10-19/google-deepmind.md. Approved by Walker Robinson, 2026-10.",
-   "researched": true
-  },
-  {
    "entry_id": "google-deepmind--gemini-nano-1",
    "model_name": "Gemini Nano-1",
    "date": "2023-12-19",

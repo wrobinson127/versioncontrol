@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "8dc6cfa3234a59a5bee136bd2220e2c4c39d091ee503df9b1b37770268e3956f"
+      "sha256": "85a19e213b258b66f142582fb961c309c28943ec7c67409eabcbeb879e63752f"
     },
     "data/derived/views.json.gz": {
-      "sha256": "a56d7f4a43880471ae7c8a0687451e4aaa327de28088870d333abbfb5634729f"
+      "sha256": "a77cb8beb48b9d77ce9bdb1b4f82d19205c9d710a96f5718a06dc75cba5f1681"
     }
   },
-  "entry_count": 403,
+  "entry_count": 402,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -21,7 +21,7 @@
       "sha256": "49f59cea7405285a11e2deae9a4c2508fdf090ece1caaeb29ba85df3371d0a7a"
     },
     "data/entries/2023.json.gz": {
-      "count": 46,
+      "count": 45,
       "ids": [
         "meta--llama-65b",
         "meta--llama-33b",
@@ -67,10 +67,9 @@
         "meta--llama-guard",
         "mistral--mistral-medium",
         "mistral--mixtral-8x7b",
-        "google-deepmind--funsearch",
         "google-deepmind--gemini-nano-1"
       ],
-      "sha256": "2b459d9691dedb3ca712becf87653849f9205f351faeeeb7dad0f22082b9bb54"
+      "sha256": "1489a0f1a5039863cb54ffaaabf331f96c377517d0b3c888a28d780a2a258775"
     },
     "data/entries/2024.json.gz": {
       "count": 97,
@@ -310,7 +309,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "39568240c85a9c705f4797512db70140c86f1f8d449e4221ae0f1f416dbff20d"
+      "sha256": "0b24ece16cb3fee1f4bf49d8a56eedf2d786ff9e19dcc144a5bac108980b3b77"
     },
     "data/entries/2026.json.gz": {
       "count": 127,
