@@ -562,6 +562,26 @@
     }
    },
    "correction_note": "The date was corrected on 2026-12-23. The entry said 2024-03-28, which is when xAI announced Grok-1.5. xAI's post about Grok-1.5V is dated 2024-04-12."
+  },
+  {
+   "id": "google-deepmind--gemini-2.0-pro",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-12-11",
+     "to": "2025-02-05"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
+     "retrieval_date": "2026-12-23"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-23. Google released Gemini 2.0 Pro on 2025-02-05. The entry said 2024-12-11, which is when Google first announced Gemini 2.0."
   }
  ]
 }

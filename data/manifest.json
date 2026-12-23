@@ -7,7 +7,7 @@
       "sha256": "30ef4a28e1110dc2517bcf734c270d472e7fc24b66aa33d7490ff2d5ed18396e"
     },
     "data/derived/views.json.gz": {
-      "sha256": "fadf966fe6d59caa5452901bb12c7c3add86fbd0f7bf275c70fb56af35327507"
+      "sha256": "824410d8edd072cbf903c6dded0478fc19ad67a9d4000d8d115607eb536eaf4a"
     }
   },
   "entry_count": 397,
@@ -71,7 +71,7 @@
       "sha256": "a1d5f7cbdd013218490d7459ac4a69bb744fface12a0cc54ca4ca7cd67596e46"
     },
     "data/entries/2024.json.gz": {
-      "count": 97,
+      "count": 96,
       "ids": [
         "deepseek--deepseekmoe-16b",
         "zai--glm-4",
@@ -165,16 +165,15 @@
         "meta--llama-3.3-70b",
         "deepseek--deepseek-v2.5-1210",
         "google-deepmind--gemini-2.0-flash",
-        "google-deepmind--gemini-2.0-pro",
         "google-deepmind--gemini-2.0-flash-thinking",
         "openai--o3",
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "1134ecde962b70804961c57d82612092817e0656179d87b2eb9e2b66492a6b42"
+      "sha256": "814ec751221e77630a4cbc56eadda9502c666b4ca24ae616ba688efeaefb7bae"
     },
     "data/entries/2025.json.gz": {
-      "count": 127,
+      "count": 128,
       "ids": [
         "mistral--codestral-25.01",
         "deepseek--deepseek-r1",
@@ -187,6 +186,7 @@
         "mistral--mistral-small-3",
         "openai--o3-mini",
         "google-deepmind--gemini-2.0-flash-lite",
+        "google-deepmind--gemini-2.0-pro",
         "mistral--mistral-saba",
         "xai--grok-3",
         "alibaba-qwen--qwen2.5-vl-72b",
@@ -304,7 +304,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "e8eb7669634170581aeb543a63d583f2ef1e6ae7ee8d31840bf2a1271242fde9"
+      "sha256": "472ba3282b3e1cfb291836606f994cbdb3bcbcf901fa9b4af4f6a64400d4ff24"
     },
     "data/entries/2026.json.gz": {
       "count": 127,
