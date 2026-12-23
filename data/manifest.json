@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "30ef4a28e1110dc2517bcf734c270d472e7fc24b66aa33d7490ff2d5ed18396e"
+      "sha256": "ca04af5824b053526e2a9d083d6956e24a4885b1bd28d8c6436f9decfd5bdec3"
     },
     "data/derived/views.json.gz": {
-      "sha256": "824410d8edd072cbf903c6dded0478fc19ad67a9d4000d8d115607eb536eaf4a"
+      "sha256": "eb72f06cfaa09c49b2f11785fbd241b4459e6aacec7ae5f6d5f2b69b0602400a"
     }
   },
-  "entry_count": 397,
+  "entry_count": 402,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -71,7 +71,7 @@
       "sha256": "a1d5f7cbdd013218490d7459ac4a69bb744fface12a0cc54ca4ca7cd67596e46"
     },
     "data/entries/2024.json.gz": {
-      "count": 96,
+      "count": 97,
       "ids": [
         "deepseek--deepseekmoe-16b",
         "zai--glm-4",
@@ -105,6 +105,7 @@
         "meta--multi-token-prediction-7b",
         "amazon--amazon-titan-text-premier",
         "deepseek--deepseek-v2-moe-236b",
+        "google-deepmind--translation-llm",
         "google-deepmind--gemini-1.5-flash-8b",
         "openai--gpt-4o",
         "google-deepmind--learnlm-tutor",
@@ -170,10 +171,10 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "814ec751221e77630a4cbc56eadda9502c666b4ca24ae616ba688efeaefb7bae"
+      "sha256": "17d0ee4fba2786d5124903f14b52273959e93279e94b968f18fc6db34466b102"
     },
     "data/entries/2025.json.gz": {
-      "count": 128,
+      "count": 130,
       "ids": [
         "mistral--codestral-25.01",
         "deepseek--deepseek-r1",
@@ -270,6 +271,7 @@
         "mistral--magistral-medium-1.2",
         "mistral--magistral-small-1.2",
         "xai--grok-4-fast",
+        "alibaba-qwen--marco-mt-algharb",
         "alibaba-qwen--qwen3-omni-30b-a3b",
         "deepseek--deepseek-v3.1-terminus",
         "alibaba-qwen--qwen3-vl-235b-a22b",
@@ -291,6 +293,7 @@
         "xai--grok-4.1",
         "google-deepmind--gemini-3-deep-think",
         "google-deepmind--gemini-3-pro",
+        "alibaba-qwen--qwen-mt-lite",
         "openai--gpt-5.1-codex-max",
         "xai--grok-4.1-fast",
         "anthropic--claude-opus-4.5",
@@ -304,10 +307,10 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "472ba3282b3e1cfb291836606f994cbdb3bcbcf901fa9b4af4f6a64400d4ff24"
+      "sha256": "1cb229a427075e0bb3d7b6a170e8bc8f42d2e57793bd8b0767e2e1cdf3e9904b"
     },
     "data/entries/2026.json.gz": {
-      "count": 127,
+      "count": 129,
       "ids": [
         "google-deepmind--translategemma-27b",
         "zai--glm-4.7-flash",
@@ -378,6 +381,7 @@
         "alibaba-qwen--qwen3.8-2.4t-a95b",
         "cohere--north-micro-vision-instruct",
         "meta--muse-glimmer",
+        "alibaba-qwen--qwen-mt-lumen",
         "deepseek--deepseek-v4-pro-0813",
         "xai--grok-4.6",
         "google-deepmind--gemini-3.7-flash",
@@ -395,6 +399,7 @@
         "openai--gpt-6-astra",
         "cohere--north-small-translate",
         "deepseek--deepseek-v4.1-flash",
+        "alibaba-qwen--qwen-mt-uni",
         "alibaba-qwen--qwen3.8-omni-flash",
         "xai--grok-4.7",
         "anthropic--claude-opus-5.5",
@@ -437,7 +442,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "633c6f0da403432538d061bc11e8d88064b046cdf52532517fdc3cdec51abe5a"
+      "sha256": "2c1344500b7266d175d49ac625d12e2f06e120cc7b5cdf4b4a882aed7ef2b276"
     }
   },
   "schema_version": 1

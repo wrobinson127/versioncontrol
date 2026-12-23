@@ -53,7 +53,8 @@ REGISTRY = {
         # Google's own (see config.is_lab_url).
         "lab_domains": ["deepmind.google", "blog.google", "ai.google.dev",
                         "developers.googleblog.com", "research.google",
-                        "storage.googleapis.com/deepmind-media"],
+                        "storage.googleapis.com/deepmind-media",
+                        "cloud.google.com/blog"],
         "epoch_names": ["Google DeepMind", "Google", "DeepMind", "Google Brain", "Google Research", "Google AI"],
         "hf_handles": ["google"],
         # The deepmind.google feed alone missed EmbeddingGemma 2 (2026-10-06;
@@ -120,7 +121,12 @@ REGISTRY = {
     "alibaba-qwen": {
         "country": "China",
         "display": "Alibaba (Qwen)",
-        "lab_domains": ["qwenlm.github.io", "qwen.ai", "alibabacloud.com"],
+        # help.aliyun.com is Alibaba Cloud's Chinese documentation. ATH-MaaS is
+        # the Hugging Face account of Alibaba's own model team (formerly
+        # AIDC-AI). It is listed here, not in hf_handles, so the nightly
+        # detector does not start queueing its research repositories.
+        "lab_domains": ["qwenlm.github.io", "qwen.ai", "alibabacloud.com",
+                        "help.aliyun.com", "huggingface.co/ATH-MaaS"],
         "epoch_names": ["Alibaba", "Alibaba DAMO Academy"],
         "hf_handles": ["Qwen"],
         "news": {"kind": "rss", "url": "https://qwenlm.github.io/blog/index.xml"},

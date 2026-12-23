@@ -305,4 +305,8 @@ def test_shared_host_counts_only_under_the_labs_path():
         "https://storage.googleapis.com/someone-else/x.pdf")
     assert config.is_lab_url("meta", "https://dev.meta.ai/legal/aup")
     assert config.is_lab_url("meta", "https://huggingface.co/meta-models/x")
+    assert config.is_lab_url("alibaba-qwen", "https://huggingface.co/ATH-MaaS/x")
+    assert not config.is_lab_url("alibaba-qwen", "https://huggingface.co/ATH-MaaS-fan/x")
+    assert config.is_lab_url("google-deepmind", "https://cloud.google.com/blog/x")
+    assert not config.is_lab_url("google-deepmind", "https://cloud.google.com/customers/x")
 
