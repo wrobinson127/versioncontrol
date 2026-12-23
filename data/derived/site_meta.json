@@ -20,7 +20,7 @@
       "id": "google-deepmind--funsearch",
       "model_name": "FunSearch",
       "org": "google-deepmind",
-      "reason": "Google DeepMind released the code for FunSearch but not a language model to run it with, so there was no model for the public to use. We listed it because Epoch AI records it as open weights.",
+      "reason": "Google DeepMind published the code for FunSearch but not a language model to run it with, so there was no model for anyone to use. We listed it because Epoch AI records it as open weights.",
       "removed_on": "2026-12-23",
       "source_url": "https://github.com/google-deepmind/funsearch"
     },
@@ -28,7 +28,7 @@
       "id": "openai--operator",
       "model_name": "Operator",
       "org": "openai",
-      "reason": "Operator was a research preview for ChatGPT Pro subscribers in the U.S. OpenAI replaced it with ChatGPT agent and never made it generally available.",
+      "reason": "OpenAI only offered Operator as a research preview, to ChatGPT Pro subscribers, and then replaced it with ChatGPT agent. We don't count a research preview on a paid plan until the lab opens it up.",
       "removed_on": "2026-12-23",
       "source_url": "https://openai.com/index/introducing-operator/"
     },
@@ -36,7 +36,7 @@
       "id": "openai--computer-using-agent-cua",
       "model_name": "Computer-Using Agent (CUA)",
       "org": "openai",
-      "reason": "This is the model that ran Operator. OpenAI also offered it in the API, but only as a research preview for selected developers. It never became generally available.",
+      "reason": "This is the model that ran Operator, which was only a research preview. OpenAI also offered it in the API, but only to selected developers and still as a preview.",
       "removed_on": "2026-12-23",
       "source_url": "https://openai.com/index/new-tools-for-building-agents/"
     },
@@ -44,7 +44,7 @@
       "id": "openai--o3-operator",
       "model_name": "o3 Operator",
       "org": "openai",
-      "reason": "This model replaced the first one inside Operator, which was still a research preview for ChatGPT Pro subscribers.",
+      "reason": "This is the newer model OpenAI put inside Operator in May 2025. Operator was still a research preview for ChatGPT Pro subscribers.",
       "removed_on": "2026-12-23",
       "source_url": "https://openai.com/index/o3-o4-mini-system-card-addendum-operator-o3/"
     },
@@ -52,7 +52,7 @@
       "id": "openai--codex-1",
       "model_name": "codex-1",
       "org": "openai",
-      "reason": "codex-1 ran OpenAI's Codex while it was a research preview for paying ChatGPT users. When Codex became generally available, on 2025-10-06, it ran on GPT-5-Codex. The smaller codex-mini was open to every developer in the API, so it now has its own entry.",
+      "reason": "codex-1 ran Codex, OpenAI's coding agent, while Codex was a research preview for paying ChatGPT users. By the time Codex became generally available, on 2025-10-06, it used a different model, GPT-5-Codex. Any developer could use the smaller codex-mini through the API, so that one now has its own entry.",
       "removed_on": "2026-12-23",
       "source_url": "https://openai.com/index/introducing-codex/"
     },
@@ -60,7 +60,7 @@
       "id": "xai--grok-0",
       "model_name": "Grok-0",
       "org": "xai",
-      "reason": "Grok-0 was a prototype that xAI trained before Grok-1. xAI's announcement gives its test results but does not offer it to anyone. The Grok that early users tried ran on Grok-1.",
+      "reason": "Grok-0 was a prototype xAI trained before Grok-1. xAI published its test results, but the Grok that people could try ran on Grok-1.",
       "removed_on": "2026-12-23",
       "source_url": "https://x.ai/news/grok"
     },
@@ -68,7 +68,7 @@
       "id": "google-deepmind--gemma-3-qat-27b",
       "model_name": "Gemma 3 QAT 27B",
       "org": "google-deepmind",
-      "reason": "These are quantized copies of Gemma 3, which has its own entry. Our rule leaves quantized copies out.",
+      "reason": "This is Gemma 3 compressed (quantized) to run on home computers. Gemma 3 already has its own entry, and we don't count quantized copies.",
       "removed_on": "2026-12-23",
       "source_url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/"
     }

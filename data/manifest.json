@@ -4,7 +4,7 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "066e7e637f55f0040e4589e6ad8e3df8a423d5e70f11681c38f2346adaee1ed0"
+      "sha256": "e9f98565de9ea31d9a30ee81f61d504e009c94f03245a5582950b6e3864d840e"
     },
     "data/derived/views.json.gz": {
       "sha256": "fadf966fe6d59caa5452901bb12c7c3add86fbd0f7bf275c70fb56af35327507"
@@ -171,7 +171,7 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "051ea38008e8436830155ea55f9b1b06de48fe310d66a0220fc0b81eadcde154"
+      "sha256": "090c08a47fcc7d52c74b5cab1f4317208c5281f735433210ee4de76ef1e66680"
     },
     "data/entries/2025.json.gz": {
       "count": 127,
@@ -304,7 +304,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "921c5fd7eae38b2ad2a152c951608d40a70f8c1fd89217ca8f4479369f2ebc10"
+      "sha256": "e8eb7669634170581aeb543a63d583f2ef1e6ae7ee8d31840bf2a1271242fde9"
     },
     "data/entries/2026.json.gz": {
       "count": 127,
@@ -437,7 +437,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "b5b7987813ef36832e0dd8f6f0c633968f84fd644b4ec32a2e372a6841ec0367"
+      "sha256": "633c6f0da403432538d061bc11e8d88064b046cdf52532517fdc3cdec51abe5a"
     }
   },
   "schema_version": 1

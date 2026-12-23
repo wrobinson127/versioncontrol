@@ -499,7 +499,7 @@
     "from": "API access. Available via Amazon Bedrock, Nova 2 Pro noted as Preview/Early access in AWS announcements.",
     "to": "API access. Available via Amazon Bedrock."
    },
-   "correction_note": "Nova 2 Pro (Preview) was removed from this entry on 2026-12-23. Amazon gives it only to Nova Forge customers."
+   "correction_note": "This entry used to list Nova 2 Pro (Preview) too. We took it off on 2026-12-23 because Amazon only gives it to Nova Forge customers."
   },
   {
    "id": "xai--grok-4.3-beta",
@@ -536,7 +536,7 @@
      "retrieval_date": "2026-12-23"
     }
    ],
-   "correction_note": "The entry was dated 2026-04-17, when a beta opened to subscribers of xAI's SuperGrok Heavy plan. It now has the date Grok 4.3 opened to everyone in the API, 2026-04-30. That day comes from OpenRouter's model list, because xAI's own pages do not give one."
+   "correction_note": "This entry was dated 2026-04-17, when a beta opened to people paying for xAI's SuperGrok Heavy plan. We now use 2026-04-30, when Grok 4.3 opened to everyone in the API. xAI's own pages don't give that day, so it comes from OpenRouter's model list."
   },
   {
    "id": "meta--chameleon-34b",
@@ -547,7 +547,7 @@
    "remove_variants": [
     "FragLlama: Next-fragment prediction for molecular design"
    ],
-   "correction_note": "FragLlama was removed from this entry on 2026-12-23. It is a model by YDS Pharmatech that Epoch AI's data also lists as Meta's."
+   "correction_note": "This entry used to list FragLlama too. We took it off on 2026-12-23. YDS Pharmatech made it, and Epoch AI's data also lists it under Meta by mistake."
   },
   {
    "id": "xai--grok-1.5v",
@@ -561,7 +561,7 @@
      "to": "2024-04-12"
     }
    },
-   "correction_note": "The date was corrected on 2026-12-23. The entry said 2024-03-28, Epoch AI's date, which is the day xAI announced Grok-1.5. xAI's post on Grok-1.5V is dated 2024-04-12."
+   "correction_note": "The date was corrected on 2026-12-23. The entry said 2024-03-28, which is when xAI announced Grok-1.5. xAI's post about Grok-1.5V is dated 2024-04-12."
   }
  ]
 }
