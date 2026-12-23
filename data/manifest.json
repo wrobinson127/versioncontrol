@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "13cc4f4d4b7b92d8bb0a0b70b420d6c535d318b7f00e79652efaedab34b78588"
+      "sha256": "14278ba1ca98ea0f37446f8358dd103e22f56c4f627ef1513d9b1ac5f3f0a81c"
     },
     "data/derived/views.json.gz": {
-      "sha256": "b66a815f708d99b061d6963d76048049f856bf161f737d64d4ea21edf12a6ada"
+      "sha256": "c62c8ecfbf277f0255f2fcb467907bb8e781bafeee9aaddb752bec09aba86e19"
     }
   },
-  "entry_count": 399,
+  "entry_count": 400,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -311,7 +311,7 @@
       "sha256": "352d3008222517cee20515c5ee85b3b8b4bd7ca9588f9dccd268e5dc586b388c"
     },
     "data/entries/2026.json.gz": {
-      "count": 125,
+      "count": 126,
       "ids": [
         "zai--glm-4.7-flash",
         "alibaba-qwen--qwen3-max-thinking",
@@ -396,6 +396,7 @@
         "google-deepmind--gemini-3.8-flash",
         "meta--muse-spark-1.3",
         "openai--gpt-6-astra",
+        "cohere--north-small-translate",
         "deepseek--deepseek-v4.1-flash",
         "alibaba-qwen--qwen3.8-omni-flash",
         "xai--grok-4.7",
@@ -439,7 +440,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "a46a26f1664322a36e53497f630d054788128be04dc4633bdc06375cca037edc"
+      "sha256": "5af1f134b6de3e84d514c480c413ab64b1c88de3f1717410ec444531b5e5e3e9"
     }
   },
   "schema_version": 1

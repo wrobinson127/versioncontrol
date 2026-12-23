@@ -26,13 +26,13 @@ OpenAI's model page: "GPT-5.6 Cyber is available to all Daybreak Red customers."
 
 ## Releases missing from the record
 
-The first four were checked again on 2026-12-23 and added. North Small Translate is drafted in `freshness_2026-12-22_drafts/` and is not on the record.
+All five were checked again on 2026-12-23 and added.
 
 - **Qwen3.6-35B-A3B** (2026-04-17). Alibaba Cloud's blog and release log give 17 April; the repository was created on 15 April and Epoch has 14 April. The card's 73.4 is labelled "SWE-bench Verified", with settings; its 86.0 is labelled only "GPQA", so it is unpinned.
 - **Leanstral** (2026-03-16). The announcement says 120B, the card 119B with 6.5B active. It is now the predecessor of Leanstral 1.5. Mistral's documentation lists it as retired on 30 June 2026.
 - **Gemini Embedding 2** (2026-03-10, public preview; general availability 2026-04-22). In scope by the 2026-10-19 embedding ruling.
 - **Qwen3.7-Text-Embedding** (2026-07-15). Same ruling. Alibaba's Chinese release log dates it 15 July (Beijing region); the English log dates it 31 July (international) and 8 December (global).
-- **North Small Translate** (2026-09-10). Text in, text out, open weights, free API tier. No rule keeps it out.
+- **North Small Translate** (2026-09-10). Text in, text out, open weights, free API tier. Added under the 2026-12-23 ruling on translation models.
 
 Kept out by a recorded rule:
 
@@ -77,3 +77,16 @@ Research preview or beta on a paid plan, which the 2026-10-19 ruling keeps out u
 `python -m pipeline.record_check --dry-run` was run with the 12 December Epoch capture and the live Hugging Face API. It read 136 repositories and none failed. Two faults were found and fixed: a standard license filed under the tag "other" was reported as a difference (Qwen2.5-Omni-7B, Qwen3-Omni-30B-A3B), and a model that Epoch spells differently was reported as missing (Qwen3.6-35B-A3B). Run against the record as it stood before the 22 December corrections, the license half found 11 of the 16 wrong classes.
 
 It does not read 55 open-weights entries: 32 cite no Hugging Face repository, and 23 have no access class in their license note.
+
+## Other translation models from the twelve labs (2026-12-23)
+
+Not on the record, and in scope under the 2026-12-23 ruling:
+
+- **Command A Translate** (Cohere, 2025-08-28): API and open weights for research (cohere.com/blog/command-a-translate).
+- **TranslateGemma** (Google, 2026-01-15): open weights in 4B, 12B and 27B (blog.google, "TranslateGemma"). Trained from Gemma 3 by Google itself, so not a third-party fine-tune.
+- **Qwen-MT** (Alibaba, 2025-07-24): API model qwen-mt-turbo (qwenlm.github.io/blog/qwen-mt). The post calls it an update, so there was an earlier version to date.
+
+Need a closer look:
+
+- **SeamlessM4T** (Meta, 2023-08-22): open weights; translates text to text, but speech is its main job, so the 2026-10-19 voice ruling may keep it out.
+- **Omnilingual MT** (Meta, 2026-03-17): the paper's page does not say whether the weights were released.
