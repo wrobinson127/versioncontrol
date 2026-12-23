@@ -212,6 +212,9 @@ def apply_scope_exclusions(entries: list, root: str = ".") -> list:
     dropped = [e for e in entries if e["id"] in ruled]
     if dropped:
         entries[:] = [e for e in entries if e["id"] not in ruled]
+        for e in entries:
+            if e.get("predecessor") in ruled:
+                e["predecessor"] = None
     return dropped
 
 

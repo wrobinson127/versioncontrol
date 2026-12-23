@@ -446,3 +446,11 @@ def test_pre_release_run_is_used_when_it_is_the_only_one():
     entries = _mini_entries()
     backfill.attach_hub_numbers(entries, _runs("gpt-4o-pre-release_xhigh"))
     assert entries[0]["benchmarks"][0]["configuration"] == "gpt-4o-pre-release_xhigh"
+
+
+def test_a_removed_entry_is_nobodys_predecessor(monkeypatch):
+    monkeypatch.setattr(backfill, "load_scope_exclusions", lambda root=".": {"xai--grok-0": {}})
+    entries = [{"id": "xai--grok-0", "predecessor": None},
+               {"id": "xai--grok-1", "predecessor": "xai--grok-0"}]
+    assert [e["id"] for e in backfill.apply_scope_exclusions(entries)] == ["xai--grok-0"]
+    assert entries == [{"id": "xai--grok-1", "predecessor": None}]
