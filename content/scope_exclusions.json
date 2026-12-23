@@ -27,5 +27,45 @@
     "source_url": "https://github.com/google-deepmind/funsearch",
     "ruled_on": "2026-12-23",
     "removed_on": "2026-12-23"
+  },
+  {
+    "id": "openai--operator",
+    "model_name": "Operator",
+    "org": "openai",
+    "epoch_says": "API access",
+    "reason": "Operator was a research preview for ChatGPT Pro subscribers in the U.S. OpenAI replaced it with ChatGPT agent and never made it generally available.",
+    "source_url": "https://openai.com/index/introducing-operator/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "openai--computer-using-agent-cua",
+    "model_name": "Computer-Using Agent (CUA)",
+    "org": "openai",
+    "epoch_says": "Hosted access (no API)",
+    "reason": "This is the model that ran Operator. OpenAI also offered it in the API, but only as a research preview for selected developers. It never became generally available.",
+    "source_url": "https://openai.com/index/new-tools-for-building-agents/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "openai--o3-operator",
+    "model_name": "o3 Operator",
+    "org": "openai",
+    "epoch_says": "Hosted access (no API)",
+    "reason": "This model replaced the first one inside Operator, which was still a research preview for ChatGPT Pro subscribers.",
+    "source_url": "https://openai.com/index/o3-o4-mini-system-card-addendum-operator-o3/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "openai--codex-1",
+    "model_name": "codex-1",
+    "org": "openai",
+    "epoch_says": "API access",
+    "reason": "codex-1 ran OpenAI's Codex while it was a research preview for paying ChatGPT users. When Codex became generally available, on 2025-10-06, it ran on GPT-5-Codex. The smaller codex-mini was open to every developer in the API, so it now has its own entry.",
+    "source_url": "https://openai.com/index/introducing-codex/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
   }
 ]

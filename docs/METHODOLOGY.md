@@ -93,7 +93,7 @@ A second evaluator that publishes per-benchmark scores openly would strengthen t
 
 We use Artificial Analysis's free data only for an internal check of which models we might be missing. Its terms do not allow us to display its numbers, and none appear on the site or in the dataset.
 
-Where the site says "availability", it is showing Epoch AI's "Model accessibility" field under a shorter name. The values are Epoch's. OpenAI's Operator is one case to read with care: it carries Epoch's value (API access), though OpenAI's system card describes it at launch as a research preview.
+Where the site says "availability", it is showing Epoch AI's "Model accessibility" field under a shorter name. The values are Epoch's.
 
 Some counts for closed models are third-party reports that Epoch AI records (GPT-4's 1.8T is one). We label them as reported by others and leave them out of the parameter findings. The entry's `parameters_basis` field says which counts these are (`third_party`), and `parameters_note` keeps Epoch's note on where the count came from.
 
@@ -105,7 +105,7 @@ Prices quoted in an entry's summary are the lab's own figures. We do not show Op
 
 ## Corrections
 
-When we find an error, the entry shows a correction note with the old value and the evidence. Red marks a correction or a retraction, and nothing else. Errors in Epoch AI's data are corrected the same way (`UPSTREAM_CORRECTIONS` in `pipeline/backfill.py` and `content/entry_corrections.json`), and the original value stays in the note. OpenAI's Operator is one such entry: Epoch dated it 2023-01-23, and OpenAI announced it on 2025-01-23.
+When we find an error, the entry shows a correction note with the old value and the evidence. Red marks a correction or a retraction, and nothing else. Errors in Epoch AI's data are corrected the same way (`UPSTREAM_CORRECTIONS` in `pipeline/backfill.py` and `content/entry_corrections.json`), and the original value stays in the note. Mistral's Devstral Medium is one such entry: Epoch dated it 2025-06-10, and Mistral announced it on 2025-07-10.
 
 To report an error, open an issue: https://github.com/wrobinson127/versioncontrol/issues/new. Say which entry and what is wrong, and link a source if you have one.
 

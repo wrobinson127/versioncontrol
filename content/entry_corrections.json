@@ -500,6 +500,43 @@
     "to": "API access. Available via Amazon Bedrock."
    },
    "correction_note": "Nova 2 Pro (Preview) was removed from this entry on 2026-12-23. Amazon gives it only to Nova Forge customers."
+  },
+  {
+   "id": "xai--grok-4.3-beta",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://docs.x.ai/developers/models/grok-4.3",
+    "https://openrouter.ai/api/v1/models"
+   ],
+   "set": {
+    "date": {
+     "from": "2026-04-17",
+     "to": "2026-04-30"
+    },
+    "model_name": {
+     "from": "Grok 4.3 Beta",
+     "to": "Grok 4.3"
+    },
+    "availability_class": {
+     "from": "public_service",
+     "to": "public_api"
+    }
+   },
+   "license_note": {
+    "from": "Hosted access (no API).",
+    "to": "API access."
+   },
+   "summary": {
+    "from": "xAI released Grok 4.3 Beta, available as a public service without an API.",
+    "to": "xAI released Grok 4.3, available by public API."
+   },
+   "add_sources": [
+    {
+     "url": "https://docs.x.ai/developers/models/grok-4.3",
+     "retrieval_date": "2026-12-23"
+    }
+   ],
+   "correction_note": "The entry was dated 2026-04-17, when a beta opened to subscribers of xAI's SuperGrok Heavy plan. It now has the date Grok 4.3 opened to everyone in the API, 2026-04-30. That day comes from OpenRouter's model list, because xAI's own pages do not give one."
   }
  ]
 }

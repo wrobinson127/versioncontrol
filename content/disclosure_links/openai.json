@@ -17,18 +17,6 @@
    "researched": true
   },
   {
-   "entry_id": "openai--operator",
-   "model_name": "Operator",
-   "date": "2023-01-23",
-   "system_card": "https://cdn.openai.com/operator_system_card.pdf",
-   "model_card": "NOT_DISCLOSED",
-   "usage_policy": "https://openai.com/policies/usage-policies/",
-   "paper": "NOT_DISCLOSED",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy, paper). system_card: Operator System Card PDF fetched 200; title page January 23, 2025 matches. model_card: not found: checked announcement, Deployment Safety Hub sitemap, no HF repo; OpenAI issues system cards, not model cards, for proprietary models (approved-row ruling). usage_policy: openai.com/policies/usage-policies/ fetched 200 (lab-wide policy, per approved OpenAI rows). paper: not found: checked announcement links and arXiv title search (no OpenAI-authored report). Evidence: docs/evidence/disclosure_research_2026-10-19/openai.md. Approved by Walker Robinson, 2026-10.",
-   "researched": true
-  },
-  {
    "entry_id": "openai--gpt-3.5-turbo",
    "model_name": "GPT-3.5 Turbo",
    "date": "2023-06-13",
@@ -149,18 +137,6 @@
    "researched": true
   },
   {
-   "entry_id": "openai--computer-using-agent-cua",
-   "model_name": "Computer-Using Agent (CUA)",
-   "date": "2025-01-23",
-   "system_card": "https://cdn.openai.com/operator_system_card.pdf",
-   "model_card": "NOT_DISCLOSED",
-   "usage_policy": "https://openai.com/policies/usage-policies/",
-   "paper": "NOT_DISCLOSED",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy, paper). system_card: Operator System Card PDF fetched 200; it describes Operator as a research preview of the CUA model; linked from the CUA post via openai.com/index/operator-system-card/ (200), which adds a March 11, 2025 note on the CUA API. model_card: not found: checked announcement, Deployment Safety Hub sitemap, no HF repo; OpenAI issues system cards, not model cards, for proprietary models (approved-row ruling). usage_policy: openai.com/policies/usage-policies/ fetched 200 (lab-wide policy, per approved OpenAI rows). paper: not found: the CUA post is a research blog with an eval appendix PDF (CUA_eval_extra_information.pdf), not a technical report; arXiv title search found none. Evidence: docs/evidence/disclosure_research_2026-10-19/openai.md. Approved by Walker Robinson, 2026-10.",
-   "researched": true
-  },
-  {
    "entry_id": "openai--o3-mini",
    "model_name": "o3-mini",
    "date": "2025-01-31",
@@ -218,30 +194,6 @@
    "paper": "NOT_DISCLOSED",
    "status": "APPROVED",
    "notes": "o3 and o4-mini system card PDF fetched 200 in July 2026; it covers o4-mini. No standalone model card or technical report. Usage policy page fetched 200.",
-   "researched": true
-  },
-  {
-   "entry_id": "openai--codex-1",
-   "model_name": "codex-1",
-   "date": "2025-05-16",
-   "system_card": "https://cdn.openai.com/pdf/8df7697b-c1b2-4222-be00-1fd3298f351d/codex_system_card.pdf",
-   "model_card": "NOT_DISCLOSED",
-   "usage_policy": "https://openai.com/policies/usage-policies/",
-   "paper": "NOT_DISCLOSED",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy, paper). system_card: Addendum to o3 and o4-mini system card: Codex PDF fetched 200; dated May 16, 2025; says Codex is powered by codex-1; linked from openai.com/index/o3-o4-mini-codex-system-card-addendum/ (200). model_card: not found: checked announcement, Deployment Safety Hub sitemap, no HF repo; OpenAI issues system cards, not model cards, for proprietary models (approved-row ruling). usage_policy: openai.com/policies/usage-policies/ fetched 200 (lab-wide policy, per approved OpenAI rows). paper: not found: checked announcement links and arXiv title search (no OpenAI-authored report). Evidence: docs/evidence/disclosure_research_2026-10-19/openai.md. Approved by Walker Robinson, 2026-10.",
-   "researched": true
-  },
-  {
-   "entry_id": "openai--o3-operator",
-   "model_name": "o3 Operator",
-   "date": "2025-05-23",
-   "system_card": "https://cdn.openai.com/pdf/4375e605-f9a6-438d-bcc8-190599c183a6/o3_cua_system_card.pdf",
-   "model_card": "NOT_DISCLOSED",
-   "usage_policy": "https://openai.com/policies/usage-policies/",
-   "paper": "NOT_DISCLOSED",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy, paper). system_card: Addendum to OpenAI o3 and o4-mini system card: OpenAI o3 Operator PDF fetched 200; dated May 23, 2025, matches. model_card: not found: checked announcement, Deployment Safety Hub sitemap, no HF repo; OpenAI issues system cards, not model cards, for proprietary models (approved-row ruling). usage_policy: openai.com/policies/usage-policies/ fetched 200 (lab-wide policy, per approved OpenAI rows). paper: not found: checked announcement links and arXiv title search (no OpenAI-authored report). Evidence: docs/evidence/disclosure_research_2026-10-19/openai.md. Approved by Walker Robinson, 2026-10.",
    "researched": true
   },
   {
