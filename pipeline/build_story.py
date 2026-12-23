@@ -306,7 +306,7 @@ def _pulse_note(y):
     if new and y > slots[0]:
         s += f" First on record this year: {_list_names(new)}."
     if MEDGAP.get(y) is not None:
-        s += f" Median time between one release and the next: {MEDGAP[y]} days."
+        s += f" Median time between one release and the next: {MEDGAP[y]} {'day' if MEDGAP[y] == 1 else 'days'}."
     bw = _busiest_week(y)
     if bw > 1:
         s += f" The busiest week brought {bw} releases."
