@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "14278ba1ca98ea0f37446f8358dd103e22f56c4f627ef1513d9b1ac5f3f0a81c"
+      "sha256": "8dc6cfa3234a59a5bee136bd2220e2c4c39d091ee503df9b1b37770268e3956f"
     },
     "data/derived/views.json.gz": {
-      "sha256": "c62c8ecfbf277f0255f2fcb467907bb8e781bafeee9aaddb752bec09aba86e19"
+      "sha256": "a56d7f4a43880471ae7c8a0687451e4aaa327de28088870d333abbfb5634729f"
     }
   },
-  "entry_count": 400,
+  "entry_count": 403,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -176,7 +176,7 @@
       "sha256": "1b59005d3ecd65ae315fab6d439e1c44d5e0ccef41455cb9912b2c30e2d5f5a3"
     },
     "data/entries/2025.json.gz": {
-      "count": 129,
+      "count": 131,
       "ids": [
         "mistral--codestral-25.01",
         "deepseek--deepseek-r1",
@@ -249,6 +249,7 @@
         "openai--chatgpt-agent",
         "alibaba-qwen--qwen3-coder-480b-a35b",
         "google-deepmind--aeneas",
+        "alibaba-qwen--qwen-mt",
         "mistral--magistral-small-1.1",
         "alibaba-qwen--qwen3-235b-a22b-jul-2025",
         "mistral--codestral-25.08",
@@ -264,6 +265,7 @@
         "zai--glm-4.5v",
         "cohere--cohere-command-a-reasoning",
         "deepseek--deepseek-v3.1",
+        "cohere--command-a-translate",
         "openai--gpt-realtime",
         "xai--grok-code-fast-1",
         "alibaba-qwen--qwen3-max",
@@ -308,11 +310,12 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "352d3008222517cee20515c5ee85b3b8b4bd7ca9588f9dccd268e5dc586b388c"
+      "sha256": "39568240c85a9c705f4797512db70140c86f1f8d449e4221ae0f1f416dbff20d"
     },
     "data/entries/2026.json.gz": {
-      "count": 126,
+      "count": 127,
       "ids": [
+        "google-deepmind--translategemma-27b",
         "zai--glm-4.7-flash",
         "alibaba-qwen--qwen3-max-thinking",
         "alibaba-qwen--qwen3-coder-next",
@@ -440,7 +443,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "5af1f134b6de3e84d514c480c413ab64b1c88de3f1717410ec444531b5e5e3e9"
+      "sha256": "b33125ccc28ac253559aeffdeb2ef6683630cb1a5dc1a3f486c51002ae024ff9"
     }
   },
   "schema_version": 1

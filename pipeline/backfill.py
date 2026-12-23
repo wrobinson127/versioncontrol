@@ -246,6 +246,11 @@ PREDECESSOR_OVERRIDES = {
         "Rerank 3.5 is the previous Rerank on record; Cohere's Rerank 3.5 post "
         "now opens with \"Rerank 5 is here\" (cohere.com/blog/rerank-3pt5, "
         "retrieved 2026-10-30)."),
+    "cohere--north-small-translate": (
+        "cohere--command-a-translate",
+        "Cohere says North Small Translate \"builds on our multilingual and "
+        "translation lineage\", ending with Command A Translate "
+        "(cohere.com/blog/north-small-translate, retrieved 2026-12-23)."),
 }
 
 
