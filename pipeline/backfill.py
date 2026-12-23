@@ -262,6 +262,11 @@ def apply_predecessor_overrides(entries: list) -> list:
     return changed
 
 
+def _spelling(e: dict) -> tuple:
+    name = e.get("model_name")
+    return (e.get("org"), slugify(name).replace("-", "") if name else e["id"])
+
+
 def carry_manual_entries(entries: list, root: str = ".") -> list:
     """Keep entries the capture cannot produce.
 
@@ -278,6 +283,11 @@ def carry_manual_entries(entries: list, root: str = ".") -> list:
     have = {e["id"] for e in entries}
     carried = [e for e in existing
                if e.get("origin") in CARRIED_ORIGINS and e["id"] not in have]
+    # Epoch may spell a carried model differently ("Qwen 3.6 35B-A3B" for
+    # Qwen3.6-35B-A3B). The entry read from the lab's page stays; without
+    # this the rebuild would record the model twice.
+    spelled = {_spelling(e) for e in carried}
+    entries[:] = [e for e in entries if _spelling(e) not in spelled]
     # A carried entry's NOT_DISCLOSED predates the third state and was never
     # a researched claim; it reverts to not-researched here and is restored
     # to NOT_DISCLOSED by apply_disclosures wherever an APPROVED row says so.

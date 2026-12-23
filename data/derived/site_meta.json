@@ -1,11 +1,21 @@
 {
   "delta_chips": 74,
-  "entries_with_numbers": 138,
-  "entry_count": 396,
+  "entries_with_numbers": 139,
+  "entry_count": 399,
   "first_date": "2022-11-30",
   "last_date": "2026-12-22",
-  "last_successful_update": "2026-12-22",
+  "last_successful_update": "2026-12-23",
   "refused_comparisons": 3,
-  "releases": 380,
+  "releases": 383,
+  "removed": [
+    {
+      "id": "openai--gpt-5.6-cyber",
+      "model_name": "GPT-5.6 Cyber",
+      "org": "openai",
+      "reason": "The public can't use this model. OpenAI gives access only to customers it has approved for its Daybreak Red program, and our rule is that a release counts only if the public can use it. The same rule keeps Nova 2.0 Pro Preview off the record. We added GPT-5.6 Cyber on 2026-08-24 because Epoch AI lists it as API access. If OpenAI opens it to everyone, we will add it back with that date.",
+      "removed_on": "2026-12-23",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber"
+    }
+  ],
   "revisions": 16
 }

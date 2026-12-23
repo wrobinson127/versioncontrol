@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "ad41b9a920bbf3fc222c882e3b4ee58349368136a923bb8722befb2790c77f11"
+      "sha256": "13cc4f4d4b7b92d8bb0a0b70b420d6c535d318b7f00e79652efaedab34b78588"
     },
     "data/derived/views.json.gz": {
-      "sha256": "fa871719571ea7f6d2f2fc85a25692521857e97cfa22dfb5e050277bc76bab7d"
+      "sha256": "b66a815f708d99b061d6963d76048049f856bf161f737d64d4ea21edf12a6ada"
     }
   },
-  "entry_count": 396,
+  "entry_count": 399,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -311,7 +311,7 @@
       "sha256": "352d3008222517cee20515c5ee85b3b8b4bd7ca9588f9dccd268e5dc586b388c"
     },
     "data/entries/2026.json.gz": {
-      "count": 122,
+      "count": 125,
       "ids": [
         "zai--glm-4.7-flash",
         "alibaba-qwen--qwen3-max-thinking",
@@ -328,6 +328,8 @@
         "alibaba-qwen--qwen3.5-35b-a3b",
         "google-deepmind--gemini-3.1-flash-lite",
         "openai--gpt-5.4",
+        "google-deepmind--gemini-embedding-2",
+        "mistral--leanstral",
         "mistral--mistral-small-4",
         "openai--gpt-5.4-mini",
         "alibaba-qwen--qwen3.5-omni-plus",
@@ -338,6 +340,7 @@
         "meta--muse-spark",
         "google-deepmind--gemini-robotics-er-1.6",
         "anthropic--claude-opus-4.7",
+        "alibaba-qwen--qwen3.6-35b-a3b",
         "xai--grok-4.3-beta",
         "moonshot--kimi-k2.6",
         "alibaba-qwen--qwen3.6-27b",
@@ -364,6 +367,7 @@
         "openai--gpt-5.6-luna",
         "openai--gpt-5.6-sol",
         "openai--gpt-5.6-terra",
+        "alibaba-qwen--qwen3.7-text-embedding",
         "moonshot--kimi-k3",
         "xai--grok-4.5",
         "alibaba-qwen--qwen-3.8-max",
@@ -377,7 +381,6 @@
         "alibaba-qwen--qwen3.8-2.4t-a95b",
         "cohere--north-micro-vision-instruct",
         "meta--muse-glimmer",
-        "openai--gpt-5.6-cyber",
         "deepseek--deepseek-v4-pro-0813",
         "xai--grok-4.6",
         "google-deepmind--gemini-3.7-flash",
@@ -436,7 +439,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "762dee111516b643056925d2c49b1bb61b5adc89841657632dc93bf30a5ce442"
+      "sha256": "a46a26f1664322a36e53497f630d054788128be04dc4633bdc06375cca037edc"
     }
   },
   "schema_version": 1

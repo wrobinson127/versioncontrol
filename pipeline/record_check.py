@@ -57,12 +57,18 @@ def access_class(note: str):
     return m.group(1) if m else None
 
 
+def _squash(name: str) -> str:
+    """"Qwen 3.6 35B-A3B" and "Qwen3.6-35B-A3B" are one name."""
+    return backfill.slugify(name).replace("-", "")
+
+
 def missing_models(expected: list, record: list, known_ids: set) -> list:
     known = known_slugs(record)
     ids = {e["id"] for e in record} | known_ids
+    names = {(r["org"], _squash(r["model_name"])) for r in record}
     out = []
     for e in expected:
-        if e["id"] in ids:
+        if e["id"] in ids or (e["org"], _squash(e["model_name"])) in names:
             continue
         # A name the record already holds as a variant or a fuller name.
         slug = base_slug(e["model_name"])
@@ -148,9 +154,13 @@ def fetch_license_tag(repo: str):
     status, content = common.fetch(f"{config.HF_API_URL}/{repo}")
     if status != 200:
         raise RuntimeError(f"HTTP {status}")
-    tags = json.loads(content).get("tags") or []
-    return next((t.split(":", 1)[1] for t in tags
-                 if t.startswith("license:")), None)
+    data = json.loads(content)
+    tag = next((t.split(":", 1)[1] for t in data.get("tags") or []
+                if t.startswith("license:")), None)
+    # Some cards file a standard license under "other" and name it beside the
+    # tag (Qwen2.5-Omni-7B: other, "apache-2.0").
+    name = str((data.get("cardData") or {}).get("license_name") or "").lower()
+    return name if tag == "other" and name in _UNRESTRICTED_TAGS else tag
 
 
 def license_tag_differences(record: list, fetch=fetch_license_tag):

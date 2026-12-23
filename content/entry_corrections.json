@@ -414,29 +414,6 @@
    }
   },
   {
-   "id": "openai--gpt-5.6-cyber",
-   "checked_on": "2026-12-22",
-   "evidence": [
-    "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
-    "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
-   ],
-   "summary": {
-    "from": "available by public API.",
-    "to": "available by API only to customers approved for its Daybreak Red program."
-   },
-   "license_note": {
-    "from": "API access. Available through OpenAI's \"Daybreak Red\" program, the more restricted of two tiers of their cybersecurity-specialized services which launched alongside GPT-5.6 Cyber.",
-    "to": "API access through OpenAI's Daybreak Red program, for approved individuals and organizations."
-   },
-   "add_sources": [
-    {
-     "url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
-     "retrieval_date": "2026-12-22"
-    }
-   ],
-   "correction_note": "The summary was corrected on 2026-12-22. It said \"available by public API\"; OpenAI limits access to approved Daybreak Red customers. The availability field still shows Epoch AI's value, API access."
-  },
-  {
    "id": "moonshot--kimi-k3.1-pro",
    "checked_on": "2026-12-22",
    "epoch_access_seen": "Open weights (restricted use)",
