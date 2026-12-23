@@ -1,0 +1,47 @@
+{
+  "announcement_url": "https://arxiv.org/pdf/2504.07491",
+  "confidence": 1,
+  "date_hint": "2025-06-23",
+  "detected_on": "2026-12-22",
+  "detectors": [
+    "epoch"
+  ],
+  "draft_entry": {
+    "availability_class": null,
+    "benchmarks": [],
+    "date": null,
+    "disclosure_links": {
+      "model_card": "NOT_RESEARCHED",
+      "paper": "NOT_RESEARCHED",
+      "system_card": "NOT_RESEARCHED",
+      "usage_policy": "NOT_RESEARCHED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-22",
+      "source_url": "https://arxiv.org/pdf/2504.07491"
+    },
+    "model_name": "Kimi-VL",
+    "organization": "Kimi Team",
+    "review_note": "drafted from arxiv.org, which is not a moonshot domain; 0 benchmark figure(s), all links and the summary dropped. Re-anchor on the lab's own page and write the summary from it.",
+    "summary": null,
+    "third_party_source": true,
+    "unpinned_claims": []
+  },
+  "id": "moonshot--kimi-vl",
+  "model_hints": [
+    "Kimi-VL"
+  ],
+  "org": "moonshot",
+  "signals": [
+    {
+      "date_hint": "2025-06-23",
+      "detector": "epoch",
+      "model_hint": "Kimi-VL",
+      "org": "moonshot",
+      "title": "Kimi-VL",
+      "url": "https://arxiv.org/pdf/2504.07491"
+    }
+  ],
+  "status": "pending-review"
+}

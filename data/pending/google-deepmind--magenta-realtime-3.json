@@ -1,0 +1,45 @@
+{
+  "announcement_url": "https://huggingface.co/google/magenta-realtime-3",
+  "confidence": 1,
+  "date_hint": "2026-12-07",
+  "detected_on": "2026-12-08",
+  "detectors": [
+    "hf_orgs"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": null,
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-08",
+      "source_url": "https://huggingface.co/google/magenta-realtime-3"
+    },
+    "model_name": "Magenta RealTime 3",
+    "organization": "Google",
+    "summary": "Google released Magenta RealTime 3, an open-weights music generation model for real-time, on-device music accompaniment steered by live audio input. Google states the model uses a 2.3B-parameter streaming encoder-decoder LLM alongside SpectroStream and MusicCoCa components, and was trained on about 71k hours of mostly instrumental stock music. Google states the weights are licensed under Creative Commons Attribution 4.0 and the codebase under Apache 2.0. Google states that evaluation results will appear in a forthcoming technical report, so no benchmark figures are reported.",
+    "unpinned_claims": []
+  },
+  "id": "google-deepmind--magenta-realtime-3",
+  "model_hints": [
+    "magenta-realtime-3"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2026-12-07",
+      "detector": "hf_orgs",
+      "model_hint": "magenta-realtime-3",
+      "org": "google-deepmind",
+      "title": "google/magenta-realtime-3",
+      "url": "https://huggingface.co/google/magenta-realtime-3"
+    }
+  ],
+  "status": "pending-review"
+}

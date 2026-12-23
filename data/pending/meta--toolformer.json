@@ -1,0 +1,47 @@
+{
+  "announcement_url": "https://arxiv.org/abs/2302.04761",
+  "confidence": 1,
+  "date_hint": "2023-02-09",
+  "detected_on": "2026-12-22",
+  "detectors": [
+    "epoch"
+  ],
+  "draft_entry": {
+    "availability_class": null,
+    "benchmarks": [],
+    "date": "2023-02-09",
+    "disclosure_links": {
+      "model_card": "NOT_RESEARCHED",
+      "paper": "NOT_RESEARCHED",
+      "system_card": "NOT_RESEARCHED",
+      "usage_policy": "NOT_RESEARCHED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-22",
+      "source_url": "https://arxiv.org/abs/2302.04761"
+    },
+    "model_name": "Toolformer",
+    "organization": "None",
+    "review_note": "drafted from arxiv.org, which is not a meta domain; 0 benchmark figure(s), all links and the summary dropped. Re-anchor on the lab's own page and write the summary from it.",
+    "summary": null,
+    "third_party_source": true,
+    "unpinned_claims": []
+  },
+  "id": "meta--toolformer",
+  "model_hints": [
+    "ToolFormer"
+  ],
+  "org": "meta",
+  "signals": [
+    {
+      "date_hint": "2023-02-09",
+      "detector": "epoch",
+      "model_hint": "ToolFormer",
+      "org": "meta",
+      "title": "ToolFormer",
+      "url": "https://arxiv.org/abs/2302.04761"
+    }
+  ],
+  "status": "pending-review"
+}
