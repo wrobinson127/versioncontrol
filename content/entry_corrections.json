@@ -573,6 +573,10 @@
     "date": {
      "from": "2024-12-11",
      "to": "2025-02-05"
+    },
+    "availability_class": {
+     "from": "public_service",
+     "to": "public_api"
     }
    },
    "add_sources": [
@@ -581,7 +585,15 @@
      "retrieval_date": "2026-12-23"
     }
    ],
-   "correction_note": "The date was corrected on 2026-12-23. Google released Gemini 2.0 Pro on 2025-02-05. The entry said 2024-12-11, which is when Google first announced Gemini 2.0."
+   "correction_note": "This entry was corrected on 2026-12-23. Google released Gemini 2.0 Pro on 2025-02-05. The entry said 2024-12-11, which is when Google first announced Gemini 2.0. It also said there was no API, but Google offered the model to developers in AI Studio and Vertex AI.",
+   "license_note": {
+    "from": "Hosted access (no API).",
+    "to": "API access."
+   },
+   "summary": {
+    "from": "Google DeepMind released Gemini 2.0 Pro, available as a public service without an API.",
+    "to": "Google DeepMind released Gemini 2.0 Pro as an experimental model, available by public API."
+   }
   }
  ]
 }
