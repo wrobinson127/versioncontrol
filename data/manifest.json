@@ -7,7 +7,7 @@
       "sha256": "066e7e637f55f0040e4589e6ad8e3df8a423d5e70f11681c38f2346adaee1ed0"
     },
     "data/derived/views.json.gz": {
-      "sha256": "f36d8052e1b6e7c089aab55115f78ff4560b286151386b49019f86c625766717"
+      "sha256": "fadf966fe6d59caa5452901bb12c7c3add86fbd0f7bf275c70fb56af35327507"
     }
   },
   "entry_count": 397,
@@ -94,9 +94,9 @@
         "deepseek--deepseek-vl-7b",
         "cohere--command-r",
         "xai--grok-1.5",
-        "xai--grok-1.5v",
         "cohere--command-r-plus",
         "openai--gpt-4-turbo-apr-2024",
+        "xai--grok-1.5v",
         "mistral--mixtral-8x22b",
         "meta--llama-3-70b",
         "meta--llama-3-instruct-8b",
@@ -171,7 +171,7 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "e30b8d8b81ea7a3fef6354b6a9e1d2b0970925c6bdb3199fc7fdfac45902f434"
+      "sha256": "051ea38008e8436830155ea55f9b1b06de48fe310d66a0220fc0b81eadcde154"
     },
     "data/entries/2025.json.gz": {
       "count": 127,

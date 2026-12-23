@@ -548,6 +548,20 @@
     "FragLlama: Next-fragment prediction for molecular design"
    ],
    "correction_note": "FragLlama was removed from this entry on 2026-12-23. It is a model by YDS Pharmatech that Epoch AI's data also lists as Meta's."
+  },
+  {
+   "id": "xai--grok-1.5v",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://x.ai/news/grok-1.5v"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-03-28",
+     "to": "2024-04-12"
+    }
+   },
+   "correction_note": "The date was corrected on 2026-12-23. The entry said 2024-03-28, Epoch AI's date, which is the day xAI announced Grok-1.5. xAI's post on Grok-1.5V is dated 2024-04-12."
   }
  ]
 }
