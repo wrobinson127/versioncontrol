@@ -585,7 +585,7 @@
       if (narrow) { s += T(p.x, p.base + 19, SHORT[p.o] + " " + cnt[p.o], "hd-t"); }
       else { s += T(p.x, p.base + 34, CR.ORG_NAMES[p.o], "hd-t") + T(p.x, p.base + 49, cnt[p.o] + " releases, " + CR.ORG_COUNTRY[p.o], "hd-s"); }
     });
-    if (narrow) { s += T(R[5].x0, R[5].y1 + 6, "Ticks mark 1 January of 2024 and 2026; figures count releases.", "ax-t"); }
+    if (narrow) { s += T(R[5].x0, R[5].y1 + 6, "Ticks: 1 January 2024 and 2026. Numbers: releases.", "ax-t"); }
     return s;
   }
   /* guide lines and bands go on a layer behind the marks; labels in front */
