@@ -171,7 +171,7 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "17d0ee4fba2786d5124903f14b52273959e93279e94b968f18fc6db34466b102"
+      "sha256": "6ad6236cf5809b25e473d7fbdebb8651c98cf134e376f957444e23dafb555ddf"
     },
     "data/entries/2025.json.gz": {
       "count": 130,
@@ -307,7 +307,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "1cb229a427075e0bb3d7b6a170e8bc8f42d2e57793bd8b0767e2e1cdf3e9904b"
+      "sha256": "c270a8f81337b23a14c17ad3055e399c8648ddd4c7b6503fd7000062fecdd5c3"
     },
     "data/entries/2026.json.gz": {
       "count": 129,
@@ -442,7 +442,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "2c1344500b7266d175d49ac625d12e2f06e120cc7b5cdf4b4a882aed7ef2b276"
+      "sha256": "5d88ba109f390724baf2cc36126bd5bb63e7f68196357d305d0df52090b4c9ea"
     }
   },
   "schema_version": 1
