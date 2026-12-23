@@ -567,7 +567,8 @@
    "id": "google-deepmind--gemini-2.0-pro",
    "checked_on": "2026-12-23",
    "evidence": [
-    "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/"
+    "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
+    "https://developers.googleblog.com/en/gemini-2-family-expands/"
    ],
    "set": {
     "date": {
@@ -582,6 +583,10 @@
    "add_sources": [
     {
      "url": "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/",
+     "retrieval_date": "2026-12-23"
+    },
+    {
+     "url": "https://developers.googleblog.com/en/gemini-2-family-expands/",
      "retrieval_date": "2026-12-23"
     }
    ],

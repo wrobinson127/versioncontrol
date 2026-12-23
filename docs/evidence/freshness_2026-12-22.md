@@ -85,7 +85,7 @@ Could the public use it, and is its type in scope? All 400 entries were read. Re
 - **codex-1:** no OpenAI page shows it generally available. codex-mini was sold in the API from 2025-05-16, so it has its own entry.
 - **Grok 4.3:** stays, dated 2026-04-30. xAI's documentation lists it in the API with a price but no launch day. OpenRouter's catalog listed it on 2026-04-30 (`pipeline/tests/fixtures/captures/2026-07-16/openrouter_models.json`), and press reports give the same day.
 - **Grok-1.5V:** date corrected to xAI's post, 2024-04-12.
-- **Gemini 2.0 Pro:** date corrected from 2024-12-11, when Google announced Gemini 2.0 Flash, to 2025-02-05. Google's post of that day releases an experimental 2.0 Pro in AI Studio, Vertex AI and Gemini Advanced. Access changed from public service to public API for the same reason.
+- **Gemini 2.0 Pro:** date corrected from 2024-12-11, when Google announced Gemini 2.0 Flash, to 2025-02-05. Google's post of that day releases an experimental 2.0 Pro in AI Studio, Vertex AI and Gemini Advanced. Access changed from public service to public API: Google's developer blog of the same day lists 2.0 Pro among models available in the Gemini API.
 
 Still open. An entry comes off only if the lab's own pages show the public could not use the model. For the first four nothing found shows that, so they stay:
 

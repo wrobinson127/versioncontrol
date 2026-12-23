@@ -308,7 +308,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "7e127bd901c523465587d0ff8ab96d1e06d56c8d2541f182b370830212943eda"
+      "sha256": "d42f1ec47e735b654b006afb3019b578748ea434b2cfa27c1fca02eb3c10fa45"
     },
     "data/entries/2026.json.gz": {
       "count": 129,
