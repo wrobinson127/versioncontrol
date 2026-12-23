@@ -11,6 +11,9 @@ Row fields, all but `id` and `evidence` optional:
   license_note      {"from": old, "to": new}
   summary           {"from": old phrase, "to": new phrase}
   summary_add       sentence placed at the end of the summary
+  set               {field: {"from": old, "to": new}} for `date`,
+                    `model_name` and `availability_class`
+  remove_variants   names to take off the entry's variant list
   parameters        a lab-stated count, where the entry had none
   add_sources       lab pages to cite, each {"url", "retrieval_date"}
   epoch_access_seen Epoch's newer access value, where the entry keeps its
@@ -31,6 +34,7 @@ import sys
 from . import archive, store, validate
 
 TABLE_PATH = os.path.join("content", "entry_corrections.json")
+SETTABLE = ("date", "model_name", "availability_class")
 
 
 def load_rows(root: str = ".") -> list:
@@ -44,6 +48,18 @@ def load_rows(root: str = ".") -> list:
 def _apply_row(entry: dict, row: dict) -> dict:
     """The corrected copy of one entry. Raises ValueError when stale."""
     e = {**entry, "sources": list(entry["sources"])}
+    for field, fix in row.get("set", {}).items():
+        if field not in SETTABLE:
+            raise ValueError(f"{field} cannot be set here")
+        if e[field] != fix["to"]:
+            if e[field] != fix["from"]:
+                raise ValueError(f"{field} is now {e[field]!r}")
+            e[field] = fix["to"]
+    if row.get("remove_variants"):
+        kept = [v for v in e.get("variants", []) if v not in row["remove_variants"]]
+        e.pop("variants", None)
+        if kept:
+            e["variants"] = kept
     fix = row.get("license_note")
     if fix and e["license_note"] != fix["to"]:
         if e["license_note"] != fix["from"]:
