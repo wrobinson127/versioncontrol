@@ -1,0 +1,36 @@
+{
+  "announcement_url": "https://huggingface.co/ATH-MaaS/Qwen-MT-Lumen",
+  "approved": true,
+  "date_hint": "2026-08-12",
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2026-08-12",
+    "disclosure_links": {
+      "model_card": "https://huggingface.co/ATH-MaaS/Qwen-MT-Lumen",
+      "paper": "https://arxiv.org/abs/2610.19758",
+      "system_card": "NOT_RESEARCHED",
+      "usage_policy": "NOT_RESEARCHED"
+    },
+    "extra_sources": [
+      "https://arxiv.org/abs/2610.19758"
+    ],
+    "extraction": {
+      "model": "none (drafted from the lab page)",
+      "retrieval_date": "2026-12-23",
+      "source_url": "https://huggingface.co/ATH-MaaS/Qwen-MT-Lumen"
+    },
+    "model_name": "Qwen-MT-Lumen",
+    "organization": "alibaba-qwen",
+    "parameters": "14.8B",
+    "predecessor": null,
+    "summary": "Alibaba released Qwen-MT-Lumen, a translation model it built from Qwen3-14B and entered in the 2026 WMT translation competition. It can also follow instructions about style, terminology and format. The weights are open under the Apache 2.0 license. Alibaba says it has 14.8 billion parameters.",
+    "unpinned_claims": [],
+    "variants": []
+  },
+  "entry_type": "release",
+  "id": "alibaba-qwen--qwen-mt-lumen",
+  "org": "alibaba-qwen",
+  "origin": "manual",
+  "status": "pending-review"
+}

@@ -1,0 +1,37 @@
+{
+  "announcement_url": "https://help.aliyun.com/zh/model-studio/qwen-mt-uni",
+  "approved": true,
+  "date_hint": "2026-09-16",
+  "draft_entry": {
+    "availability_class": "public_api",
+    "benchmarks": [],
+    "date": "2026-09-16",
+    "disclosure_links": {
+      "model_card": "NOT_RESEARCHED",
+      "paper": "NOT_RESEARCHED",
+      "system_card": "NOT_RESEARCHED",
+      "usage_policy": "NOT_RESEARCHED"
+    },
+    "extra_sources": [
+      "https://help.aliyun.com/zh/model-studio/qwen-mt-uni-api",
+      "https://help.aliyun.com/zh/model-studio/newly-released-models"
+    ],
+    "extraction": {
+      "model": "none (drafted from the lab page)",
+      "retrieval_date": "2026-12-23",
+      "source_url": "https://help.aliyun.com/zh/model-studio/qwen-mt-uni"
+    },
+    "model_name": "Qwen-MT-Uni",
+    "organization": "alibaba-qwen",
+    "parameters": "NOT_DISCLOSED",
+    "predecessor": null,
+    "summary": "Alibaba released Qwen-MT-Uni, a model that translates text, documents, images and audio, on its API as qwen-mt-uni.",
+    "unpinned_claims": [],
+    "variants": []
+  },
+  "entry_type": "release",
+  "id": "alibaba-qwen--qwen-mt-uni",
+  "org": "alibaba-qwen",
+  "origin": "manual",
+  "status": "pending-review"
+}

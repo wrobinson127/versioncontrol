@@ -1,0 +1,36 @@
+{
+  "announcement_url": "https://help.aliyun.com/en/model-studio/qwen-mt-lite",
+  "approved": true,
+  "date_hint": "2025-11-19",
+  "draft_entry": {
+    "availability_class": "public_api",
+    "benchmarks": [],
+    "date": "2025-11-19",
+    "disclosure_links": {
+      "model_card": "NOT_RESEARCHED",
+      "paper": "NOT_RESEARCHED",
+      "system_card": "NOT_RESEARCHED",
+      "usage_policy": "NOT_RESEARCHED"
+    },
+    "extra_sources": [
+      "https://help.aliyun.com/zh/model-studio/newly-released-models"
+    ],
+    "extraction": {
+      "model": "none (drafted from the lab page)",
+      "retrieval_date": "2026-12-23",
+      "source_url": "https://help.aliyun.com/en/model-studio/qwen-mt-lite"
+    },
+    "model_name": "Qwen-MT-Lite",
+    "organization": "alibaba-qwen",
+    "parameters": "NOT_DISCLOSED",
+    "predecessor": null,
+    "summary": "Alibaba released Qwen-MT-Lite, the fastest and cheapest of its Qwen-MT translation models, on its API as qwen-mt-lite. Alibaba's release log lists 32 languages.",
+    "unpinned_claims": [],
+    "variants": []
+  },
+  "entry_type": "release",
+  "id": "alibaba-qwen--qwen-mt-lite",
+  "org": "alibaba-qwen",
+  "origin": "manual",
+  "status": "pending-review"
+}
