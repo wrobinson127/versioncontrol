@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "82daea280f439aaeb4ea83301a9678f71143c6945e9f17749b59e9cc05c4d9a9"
+      "sha256": "bea43ae478c3fb50bbef5e76d89cbec37c044de775e2f670b82a7c480268398b"
     },
     "data/derived/views.json.gz": {
-      "sha256": "182bf4506ba2392a39216d43c265e4dd6532d52ebddf8bd1c2c9a530e387409e"
+      "sha256": "83602bcd9ad03eb6f77cec8c3aa9d9b2d55c32835afadb0e49ea5c8eee2ab497"
     }
   },
-  "entry_count": 403,
+  "entry_count": 407,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -311,7 +311,7 @@
       "sha256": "d42f1ec47e735b654b006afb3019b578748ea434b2cfa27c1fca02eb3c10fa45"
     },
     "data/entries/2026.json.gz": {
-      "count": 129,
+      "count": 133,
       "ids": [
         "google-deepmind--translategemma-27b",
         "zai--glm-4.7-flash",
@@ -437,13 +437,17 @@
         "meta--muse-ember-1.1",
         "openai--gpt-6.3-astra",
         "deepseek--deepseek-v4.1-flash-1214",
+        "google-deepmind--gemini-decision-2",
+        "google-deepmind--embeddinggemma-for-biomedicine",
+        "mistral--mistral-5-flash-preview",
+        "mistral--mistral-5-nano-preview",
         "google-deepmind--gemini-helium",
         "meta--muse-glimmer-1.5",
         "anthropic--claude-opus-5.6",
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "5d88ba109f390724baf2cc36126bd5bb63e7f68196357d305d0df52090b4c9ea"
+      "sha256": "91579743044339a20188d6bd0597a66a204a3f19045567649a0db0fab8c66009"
     }
   },
   "schema_version": 1
