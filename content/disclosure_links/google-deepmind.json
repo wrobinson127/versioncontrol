@@ -293,18 +293,6 @@
    "researched": true
   },
   {
-   "entry_id": "google-deepmind--gemma-3-qat-27b",
-   "model_name": "Gemma 3 QAT 27B",
-   "date": "2025-04-18",
-   "system_card": "NOT_DISCLOSED",
-   "model_card": "https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-gguf",
-   "usage_policy": "https://ai.google.dev/gemma/prohibited_use_policy",
-   "paper": "https://arxiv.org/abs/2503.19786",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy, paper). Researched 2026-10-19. system_card: not found: Gemma releases ship a model card and tech report, no system card (lab convention); checked ai.google.dev Gemma docs and the HF org. model_card: HF QAT card in google org fetched 200; ai.google.dev Gemma 3 card does not mention QAT. usage_policy: Gemma Prohibited Use Policy fetched 200 (lab convention for Gemma releases). paper: Gemma 3 Technical Report fetched 200; Section 2.3 Quantization Aware Training covers the QAT checkpoints. Evidence: docs/evidence/disclosure_research_2026-10-19/google-deepmind.md. Approved by Walker Robinson, 2026-10.",
-   "researched": true
-  },
-  {
    "entry_id": "google-deepmind--gemma-3n",
    "model_name": "Gemma 3n",
    "date": "2025-05-20",

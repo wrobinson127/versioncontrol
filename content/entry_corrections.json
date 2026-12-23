@@ -537,6 +537,17 @@
     }
    ],
    "correction_note": "The entry was dated 2026-04-17, when a beta opened to subscribers of xAI's SuperGrok Heavy plan. It now has the date Grok 4.3 opened to everyone in the API, 2026-04-30. That day comes from OpenRouter's model list, because xAI's own pages do not give one."
+  },
+  {
+   "id": "meta--chameleon-34b",
+   "checked_on": "2026-12-23",
+   "evidence": [
+    "https://www.biorxiv.org/content/10.1101/2024.09.28.615626v1"
+   ],
+   "remove_variants": [
+    "FragLlama: Next-fragment prediction for molecular design"
+   ],
+   "correction_note": "FragLlama was removed from this entry on 2026-12-23. It is a model by YDS Pharmatech that Epoch AI's data also lists as Meta's."
   }
  ]
 }

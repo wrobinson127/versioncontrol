@@ -1,12 +1,12 @@
 {
   "delta_chips": 74,
   "entries_with_numbers": 139,
-  "entry_count": 399,
+  "entry_count": 397,
   "first_date": "2022-11-30",
   "last_date": "2026-12-22",
   "last_successful_update": "2026-12-23",
   "refused_comparisons": 3,
-  "releases": 383,
+  "releases": 381,
   "removed": [
     {
       "id": "openai--gpt-5.6-cyber",
@@ -55,6 +55,22 @@
       "reason": "codex-1 ran OpenAI's Codex while it was a research preview for paying ChatGPT users. When Codex became generally available, on 2025-10-06, it ran on GPT-5-Codex. The smaller codex-mini was open to every developer in the API, so it now has its own entry.",
       "removed_on": "2026-12-23",
       "source_url": "https://openai.com/index/introducing-codex/"
+    },
+    {
+      "id": "xai--grok-0",
+      "model_name": "Grok-0",
+      "org": "xai",
+      "reason": "Grok-0 was a prototype that xAI trained before Grok-1. xAI's announcement gives its test results but does not offer it to anyone. The Grok that early users tried ran on Grok-1.",
+      "removed_on": "2026-12-23",
+      "source_url": "https://x.ai/news/grok"
+    },
+    {
+      "id": "google-deepmind--gemma-3-qat-27b",
+      "model_name": "Gemma 3 QAT 27B",
+      "org": "google-deepmind",
+      "reason": "These are quantized copies of Gemma 3, which has its own entry. Our rule leaves quantized copies out.",
+      "removed_on": "2026-12-23",
+      "source_url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/"
     }
   ],
   "revisions": 16

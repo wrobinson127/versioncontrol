@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "8574ec196d6dccbc15c749afa2373a31d7a72d652acb4db2ba3c474e81b85508"
+      "sha256": "066e7e637f55f0040e4589e6ad8e3df8a423d5e70f11681c38f2346adaee1ed0"
     },
     "data/derived/views.json.gz": {
-      "sha256": "1d0d6aaeac976120a15d6ee0d810c7907096f8dc013bdebe0d1b274cf024999d"
+      "sha256": "f36d8052e1b6e7c089aab55115f78ff4560b286151386b49019f86c625766717"
     }
   },
-  "entry_count": 399,
+  "entry_count": 397,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -21,7 +21,7 @@
       "sha256": "49f59cea7405285a11e2deae9a4c2508fdf090ece1caaeb29ba85df3371d0a7a"
     },
     "data/entries/2023.json.gz": {
-      "count": 45,
+      "count": 44,
       "ids": [
         "meta--llama-65b",
         "meta--llama-33b",
@@ -52,7 +52,6 @@
         "alibaba-qwen--tongyi-qianwen-2.0",
         "cohere--cohere-embed",
         "deepseek--deepseek-coder-33b",
-        "xai--grok-0",
         "xai--grok-1",
         "openai--gpt-4-turbo",
         "alibaba-qwen--mplug-owl2",
@@ -69,7 +68,7 @@
         "mistral--mixtral-8x7b",
         "google-deepmind--gemini-nano-1"
       ],
-      "sha256": "1489a0f1a5039863cb54ffaaabf331f96c377517d0b3c888a28d780a2a258775"
+      "sha256": "a1d5f7cbdd013218490d7459ac4a69bb744fface12a0cc54ca4ca7cd67596e46"
     },
     "data/entries/2024.json.gz": {
       "count": 97,
@@ -172,10 +171,10 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "1b59005d3ecd65ae315fab6d439e1c44d5e0ccef41455cb9912b2c30e2d5f5a3"
+      "sha256": "e30b8d8b81ea7a3fef6354b6a9e1d2b0970925c6bdb3199fc7fdfac45902f434"
     },
     "data/entries/2025.json.gz": {
-      "count": 128,
+      "count": 127,
       "ids": [
         "mistral--codestral-25.01",
         "deepseek--deepseek-r1",
@@ -216,7 +215,6 @@
         "cohere--cohere-embed-4",
         "openai--o4-mini",
         "google-deepmind--gemini-2.5-flash",
-        "google-deepmind--gemma-3-qat-27b",
         "alibaba-qwen--qwen3-235b-a22b",
         "amazon--amazon-nova-premier",
         "deepseek--deepseek-prover-v2-671b",
@@ -306,7 +304,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "a86eb59c0d7606002e05af99f4d87100fad4e2991a0d42359e3a33482948e73a"
+      "sha256": "d6fc61629af22707daa63d0d3a1b3edc8ef7c1862b4c5071c4010f381879f4c5"
     },
     "data/entries/2026.json.gz": {
       "count": 127,

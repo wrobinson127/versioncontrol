@@ -5,18 +5,6 @@
  "instructions": "Fill each artifact cell with a URL or the literal NOT_DISCLOSED after checking the lab's site. A row publishes to its entry only when status is APPROVED.",
  "rows": [
   {
-   "entry_id": "xai--grok-0",
-   "model_name": "Grok-0",
-   "date": "2023-11-04",
-   "system_card": "NOT_DISCLOSED",
-   "model_card": "NOT_DISCLOSED",
-   "usage_policy": "https://x.ai/legal/acceptable-use-policy",
-   "paper": "NOT_DISCLOSED",
-   "status": "APPROVED",
-   "notes": "Not researched in July 2026. Grok-0 was an internal prototype mentioned only inside the Grok announcement; no standalone artifacts expected but not verified. Researched 2026-10-19 (system_card, model_card, usage_policy, paper). system_card: not found: Grok-0 is the 33B prototype mentioned only in x.ai/news/grok (200); the Grok-1 Model Card page (200) covers Grok-1 and mentions Grok-0 only as a source of feedback; x.ai/safety lists no Grok-0 card. model_card: not found: closed weights; xai-org on Hugging Face lists only grok-1 and grok-2 (HF API 200); xAI model card PDFs are recorded under system_card (approved-row ruling). usage_policy: AUP fetched 200, applied per the xAI convention, though Grok-0 was never offered publicly. paper: not found: xAI publishes no technical papers; announcement links none; arXiv title search returns no xAI paper. Evidence: docs/evidence/disclosure_research_2026-10-19/xai.md. Approved by Walker Robinson, 2026-10.",
-   "researched": true
-  },
-  {
    "entry_id": "xai--grok-1",
    "model_name": "Grok-1",
    "date": "2023-11-04",

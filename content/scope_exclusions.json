@@ -67,5 +67,25 @@
     "source_url": "https://openai.com/index/introducing-codex/",
     "ruled_on": "2026-12-23",
     "removed_on": "2026-12-23"
+  },
+  {
+    "id": "xai--grok-0",
+    "model_name": "Grok-0",
+    "org": "xai",
+    "epoch_says": "Hosted access (no API)",
+    "reason": "Grok-0 was a prototype that xAI trained before Grok-1. xAI's announcement gives its test results but does not offer it to anyone. The Grok that early users tried ran on Grok-1.",
+    "source_url": "https://x.ai/news/grok",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
+  },
+  {
+    "id": "google-deepmind--gemma-3-qat-27b",
+    "model_name": "Gemma 3 QAT 27B",
+    "org": "google-deepmind",
+    "epoch_says": "Open weights (restricted use)",
+    "reason": "These are quantized copies of Gemma 3, which has its own entry. Our rule leaves quantized copies out.",
+    "source_url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/",
+    "ruled_on": "2026-12-23",
+    "removed_on": "2026-12-23"
   }
 ]
