@@ -1,0 +1,35 @@
+{
+  "announcement_url": "https://cohere.com/blog/north-small-translate",
+  "date_hint": "2026-09-10",
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2026-09-10",
+    "disclosure_links": {
+      "model_card": "https://huggingface.co/CohereLabs/North-Small-Translate-1.0",
+      "paper": "NOT_RESEARCHED",
+      "system_card": "NOT_RESEARCHED",
+      "usage_policy": "NOT_RESEARCHED"
+    },
+    "extra_sources": [
+      "https://huggingface.co/CohereLabs/North-Small-Translate-1.0",
+      "https://docs.cohere.com/changelog/north-small-translate-1-0"
+    ],
+    "extraction": {
+      "model": "none (drafted from the lab page)",
+      "retrieval_date": "2026-12-22",
+      "source_url": "https://cohere.com/blog/north-small-translate"
+    },
+    "model_name": "North Small Translate",
+    "organization": "cohere",
+    "parameters": "218B",
+    "predecessor": null,
+    "summary": "Cohere released North Small Translate, a machine translation model available with open weights under the CC BY-NC 4.0 licence and on the free tier of the Cohere API as north-small-translate-1.0. Cohere states that it is a mixture-of-experts model with 218 billion parameters, 25 billion of them active, that takes and returns text in more than 50 languages, with a 16,000-token context. Cohere reports a score on a translation benchmark outside the pinned pair; it is not recorded as a measurement.",
+    "unpinned_claims": []
+  },
+  "entry_type": "release",
+  "id": "cohere--north-small-translate",
+  "org": "cohere",
+  "origin": "manual",
+  "status": "pending-review"
+}

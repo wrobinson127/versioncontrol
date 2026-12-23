@@ -284,6 +284,8 @@ CRUSH = """() => {
     let box = el;
     while (box.parentElement && getComputedStyle(box).display === 'inline') box = box.parentElement;
     const r = box.getBoundingClientRect();
+    // a short name on one line is narrow, not crushed
+    if (el.getClientRects().length === 1 && el.getBoundingClientRect().height < 1.6 * (parseFloat(cs.lineHeight) || 1.3 * parseFloat(cs.fontSize))) return;
     if (r.width < 120 && words > 3 && cs.whiteSpace !== 'nowrap') out.push(el.tagName.toLowerCase() + '.' + el.className + ' ' + Math.round(r.width) + 'px: ' + own.slice(0, 40));
   });
   return out; }"""

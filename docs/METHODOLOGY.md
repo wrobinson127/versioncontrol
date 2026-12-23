@@ -105,7 +105,7 @@ Prices quoted in an entry's summary are the lab's own figures. We do not show Op
 
 ## Corrections
 
-When we find an error, the entry shows a correction note with the old value and the evidence. Red marks a correction or a retraction, and nothing else. Errors in Epoch AI's data are corrected the same way (`UPSTREAM_CORRECTIONS` in `pipeline/backfill.py`), and the original value stays in the note. OpenAI's Operator is one such entry: Epoch dated it 2023-01-23, and OpenAI announced it on 2025-01-23.
+When we find an error, the entry shows a correction note with the old value and the evidence. Red marks a correction or a retraction, and nothing else. Errors in Epoch AI's data are corrected the same way (`UPSTREAM_CORRECTIONS` in `pipeline/backfill.py` and `content/entry_corrections.json`), and the original value stays in the note. OpenAI's Operator is one such entry: Epoch dated it 2023-01-23, and OpenAI announced it on 2025-01-23.
 
 To report an error, open an issue: https://github.com/wrobinson127/versioncontrol/issues/new. Say which entry and what is wrong, and link a source if you have one.
 

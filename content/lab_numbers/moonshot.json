@@ -4,7 +4,23 @@
  "reviewed_by_walker": true,
  "instructions": "LAB_REPORTED benchmark numbers researched from official lab materials only (D22 stretch, tranche 1, newest-and-most-notable-first). A row publishes to its entry only when status is APPROVED; then run python -m pipeline.apply_lab_numbers --run-date <date>. The applied number carries the pinned benchmark name and version; the benchmark_name_as_stated and quote fields are the evidence trail. unpinned_claims and not_found are records of the research, never applied.",
  "tranche": "1 (2026-07-17)",
- "rows": [],
+ "rows": [
+  {
+   "entry_id": "moonshot--kimi-k3.1-pro",
+   "model_name": "Kimi K3.1 Pro",
+   "benchmark": "gpqa-diamond",
+   "value": 94.2,
+   "value_as_stated": "94.2",
+   "benchmark_name_as_stated": "GPQA Diamond",
+   "configuration": "reasoning effort max, temperature 1.0, top-p 0.95 (the card's default for its results)",
+   "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+   "source_kind": "model_card",
+   "retrieval_date": "2026-12-22",
+   "quote": "GPQA Diamond 94.2 (column: Kimi K3.1 Pro)",
+   "status": "DRAFT_FLAGGED",
+   "notes": "Awaiting Walker's approval. Not on the entry."
+  }
+ ],
  "unpinned_claims": [],
  "not_found": [
   {

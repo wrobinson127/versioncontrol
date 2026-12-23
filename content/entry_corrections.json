@@ -1,0 +1,513 @@
+{
+ "about": "Hand-checked corrections and dated updates, applied by pipeline/apply_corrections.py, which documents the fields. A row without a correction_note only repairs text cut short or repeated when Epoch's note was imported.",
+ "rows": [
+  {
+   "id": "google-deepmind--gemma-4-31b-it",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/google/gemma-4-31B-it",
+    "https://gemma.ai/resources/apache-2/"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use).",
+    "to": "Open weights (unrestricted). Apache 2.0."
+   },
+   "summary": {
+    "from": "under a restricted-use license",
+    "to": "under an unrestricted license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (restricted use)\", Epoch AI's value. Google's model card lists Apache 2.0 (huggingface.co/google/gemma-4-31B-it)."
+  },
+  {
+   "id": "alibaba-qwen--qwen3.5-122b-a10b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen3.5-122B-A10B"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use). Modified Apache 2.0 license on.",
+    "to": "Open weights (unrestricted). Apache 2.0."
+   },
+   "summary": {
+    "from": "under a restricted-use license",
+    "to": "under an unrestricted license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (restricted use)\", Epoch AI's value. Qwen's model card lists Apache 2.0 (huggingface.co/Qwen/Qwen3.5-122B-A10B)."
+  },
+  {
+   "id": "alibaba-qwen--qwen3.5-397b-a17b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). Modified Apache 2.0 license on.",
+    "to": "Open weights (unrestricted). Apache 2.0."
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Modified Apache 2.0 license on\", Epoch AI's value. Qwen's model card lists Apache 2.0 (huggingface.co/Qwen/Qwen3.5-397B-A17B)."
+  },
+  {
+   "id": "moonshot--kimi-k3",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/moonshotai/Kimi-K3/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (non-commercial). Kimi K3 license requires that if K3 is used for a product with >100M MAU or >$20M monthly revenue, that the licensee enter a separate agreement with Moonshot. Therefore, the license does not grant free commercial use for all users, though commercial use is free for smaller companies.",
+    "to": "Open weights (restricted use). Kimi K3 License: a Model-as-a-Service business whose revenue, with its affiliates, exceeds $20 million over any 12 months needs a separate agreement with Moonshot AI before commercial use. Products with more than 100 million monthly active users or $20 million in monthly revenue must display \"Kimi K3\"."
+   },
+   "summary": {
+    "from": "under a non-commercial license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (non-commercial)\", Epoch AI's value. The Kimi K3 License allows commercial use within limits, and ties the separate agreement to Model-as-a-Service revenue; the old note tied it to 100 million monthly active users or $20 million in monthly revenue (huggingface.co/moonshotai/Kimi-K3)."
+  },
+  {
+   "id": "alibaba-qwen--qwen1.5-7b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen1.5-7B/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted).",
+    "to": "Open weights (restricted use). Tongyi Qianwen License Agreement: products with more than 100 million monthly active users need a separate license."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The model's license requires a separate license above 100 million monthly active users (huggingface.co/Qwen/Qwen1.5-7B)."
+  },
+  {
+   "id": "alibaba-qwen--qwen1.5-14b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen1.5-14B/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted).",
+    "to": "Open weights (restricted use). Tongyi Qianwen License Agreement: products with more than 100 million monthly active users need a separate license."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The model's license requires a separate license above 100 million monthly active users (huggingface.co/Qwen/Qwen1.5-14B)."
+  },
+  {
+   "id": "alibaba-qwen--qwen1.5-110b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen1.5-110B/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted).",
+    "to": "Open weights (restricted use). Tongyi Qianwen License Agreement: products with more than 100 million monthly active users need a separate license."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The model's license requires a separate license above 100 million monthly active users (huggingface.co/Qwen/Qwen1.5-110B)."
+  },
+  {
+   "id": "alibaba-qwen--qwen2-72b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen2-72B/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). Apache 2.0.",
+    "to": "Open weights (restricted use). Tongyi Qianwen License Agreement: products with more than 100 million monthly active users need a separate license."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The smaller sizes checked are Apache 2.0, but the 72B model's license requires a separate license above 100 million monthly active users (huggingface.co/Qwen/Qwen2-72B)."
+  },
+  {
+   "id": "alibaba-qwen--qwen2.5-72b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen2.5-72B/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). license: allows commercial. weights only.",
+    "to": "Open weights (restricted use). Qwen License Agreement: products with more than 100 million monthly active users need a separate license."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The 7B, 14B and 32B sizes are Apache 2.0, but the 72B model's license requires a separate license above 100 million monthly active users (huggingface.co/Qwen/Qwen2.5-72B)."
+  },
+  {
+   "id": "alibaba-qwen--seallm-7b-v2.5",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5",
+    "https://huggingface.co/SeaLLMs/SeaLLM-13B-Chat/blob/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted).",
+    "to": "Open weights (restricted use). SeaLLMs License Agreement: products with more than 100 million monthly active users need a separate license."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The license the model card links to requires a separate license above 100 million monthly active users (huggingface.co/SeaLLMs/SeaLLM-13B-Chat)."
+  },
+  {
+   "id": "cohere--aya-expanse-32b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/CohereLabs/aya-expanse-32b"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use). CC-BY-NC, requires also adhering to C4AI's Acceptable Use Policy.",
+    "to": "Open weights (non-commercial). CC BY-NC 4.0; use must also follow Cohere Labs' Acceptable Use Policy."
+   },
+   "summary": {
+    "from": "under a restricted-use license",
+    "to": "under a non-commercial license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (restricted use)\", Epoch AI's value. The model card lists CC BY-NC 4.0, which bars commercial use (huggingface.co/CohereLabs/aya-expanse-32b)."
+  },
+  {
+   "id": "google-deepmind--paligemma-2-3b-mix-224",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/google/paligemma2-3b-mix-224"
+   ],
+   "license_note": {
+    "from": "Open weights (non-commercial). gemma license \"The model is available in the bfloat16 format for research purposes only.\" apache 2.0 for inference.",
+    "to": "Open weights (restricted use). Gemma license."
+   },
+   "summary": {
+    "from": "under a non-commercial license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (non-commercial)\", Epoch AI's value. The model card lists the Gemma license, which allows commercial use under Google's use policy; the \"research purposes\" line it quoted describes one file format (huggingface.co/google/paligemma2-3b-mix-224)."
+  },
+  {
+   "id": "zai--glm-4v-9b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/zai-org/glm-4v-9b/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (non-commercial).",
+    "to": "Open weights (restricted use). GLM-4-9B License: commercial use requires registration; military and illegal use is barred."
+   },
+   "summary": {
+    "from": "under a non-commercial license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (non-commercial)\", Epoch AI's value. The model's license allows commercial use after registration (huggingface.co/zai-org/glm-4v-9b)."
+  },
+  {
+   "id": "deepseek--deepseek-v3-mar-2025",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use). MIT and deepseek license I cannot see training code in this repo.",
+    "to": "Open weights (unrestricted). MIT."
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (restricted use)\", Epoch AI's value. The March 2025 weights are under the MIT License (huggingface.co/deepseek-ai/DeepSeek-V3-0324)."
+  },
+  {
+   "id": "moonshot--kimi-k2.5",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/moonshotai/Kimi-K2.5/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). Modified MIT license.",
+    "to": "Open weights (restricted use). Modified MIT license: products with more than 100 million monthly active users or $20 million in monthly revenue must display \"Kimi K2.5\"."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The license adds a display condition for large products, the same condition under which Kimi K2 is recorded as restricted use (huggingface.co/moonshotai/Kimi-K2.5)."
+  },
+  {
+   "id": "moonshot--kimi-k2.6",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/moonshotai/Kimi-K2.6/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted).",
+    "to": "Open weights (restricted use). Modified MIT license: products with more than 100 million monthly active users or $20 million in monthly revenue must display \"Kimi K2.6\"."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The license adds a display condition for large products, the same condition under which Kimi K2 is recorded as restricted use (huggingface.co/moonshotai/Kimi-K2.6)."
+  },
+  {
+   "id": "moonshot--kimi-k2.7-code",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/moonshotai/Kimi-K2.7-Code/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). Modified MIT license.",
+    "to": "Open weights (restricted use). Modified MIT license: products with more than 100 million monthly active users or $20 million in monthly revenue must display \"Kimi K2.7 Code\"."
+   },
+   "summary": {
+    "from": "under an unrestricted license",
+    "to": "under a restricted-use license"
+   },
+   "correction_note": "The license was corrected on 2026-12-22. The entry said \"Open weights (unrestricted)\", Epoch AI's value. The license adds a display condition for large products, the same condition under which Kimi K2 is recorded as restricted use (huggingface.co/moonshotai/Kimi-K2.7-Code)."
+  },
+  {
+   "id": "moonshot--kimi-k2",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/moonshotai/Kimi-K2-Instruct/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use). Modified MIT license (separare license is required for entities with 100M+ MAU or $20M+ in annual revenue) for weights and inference code: API.",
+    "to": "Open weights (restricted use). Modified MIT license: products with more than 100 million monthly active users or $20 million in monthly revenue must display \"Kimi K2\"."
+   },
+   "correction_note": "The license note was corrected on 2026-12-22. It said \"separare license is required for entities with 100M+ MAU or $20M+ in annual revenue\", from Epoch AI's data. The license requires displaying the name above those limits, not a separate license, and the revenue limit is monthly (huggingface.co/moonshotai/Kimi-K2-Instruct)."
+  },
+  {
+   "id": "moonshot--kimi-k2-thinking",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/moonshotai/Kimi-K2-Thinking/raw/main/LICENSE"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use). modified MIT license (capped by 100M MAU or $20M monthly revenue).",
+    "to": "Open weights (restricted use). Modified MIT license: products with more than 100 million monthly active users or $20 million in monthly revenue must display \"Kimi K2\"."
+   },
+   "correction_note": "The license note was corrected on 2026-12-22. It said \"capped by 100M MAU or $20M monthly revenue\", from Epoch AI's data. The license sets no cap; it requires displaying the name above those limits (huggingface.co/moonshotai/Kimi-K2-Thinking)."
+  },
+  {
+   "id": "google-deepmind--c2s-scale",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/vandijklab/C2S-Scale-Gemma-2-27B"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). cc-by-4.0 Attribution-NonCommercial-NoDerivatives 4.0 International.",
+    "to": "Open weights (unrestricted). CC BY 4.0."
+   },
+   "correction_note": "The license note was corrected on 2026-12-22. It said \"cc-by-4.0 Attribution-NonCommercial-NoDerivatives 4.0 International\", from Epoch AI's data. The model card lists CC BY 4.0 alone (huggingface.co/vandijklab/C2S-Scale-Gemma-2-27B)."
+  },
+  {
+   "id": "meta--llama-3-70b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use). License A custom commercial license is available at.",
+    "to": "Open weights (restricted use). Meta Llama 3 Community License, a custom commercial license."
+   }
+  },
+  {
+   "id": "meta--llama-3-instruct-8b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use). License A custom commercial license is available at.",
+    "to": "Open weights (restricted use). Meta Llama 3 Community License, a custom commercial license."
+   }
+  },
+  {
+   "id": "meta--llama-3.3-70b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md"
+   ],
+   "license_note": {
+    "from": "Open weights (restricted use). License A custom commercial license, the Llama 3.3 Community License Agreement, is available at: \"Llama 3.3 is intended for commercial and research use in multiple languages.\".",
+    "to": "Open weights (restricted use). Llama 3.3 Community License Agreement, a custom commercial license."
+   }
+  },
+  {
+   "id": "deepseek--deepseekmath-v2",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-Math-V2"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). Weights + model card: (Apache-2.0). Inference support referenced to.",
+    "to": "Open weights (unrestricted). Apache 2.0."
+   }
+  },
+  {
+   "id": "alibaba-qwen--qwen3-coder-next",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). No currently accessible LICENSE file but its listed on as Apache 2.0.",
+    "to": "Open weights (unrestricted). Apache 2.0."
+   }
+  },
+  {
+   "id": "zai--glm-5",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/zai-org/GLM-5"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). MIT license listed on where weights are available.",
+    "to": "Open weights (unrestricted). MIT."
+   }
+  },
+  {
+   "id": "zai--glm-4-32b-0414",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/zai-org/GLM-4-32B-0414"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). MIT license Apche 2.0.",
+    "to": "Open weights (unrestricted). MIT."
+   }
+  },
+  {
+   "id": "alibaba-qwen--qwen2.5-omni-7b",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Qwen/Qwen2.5-Omni-7B"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). Apache 2.0 Apache 2.0.",
+    "to": "Open weights (unrestricted). Apache 2.0."
+   }
+  },
+  {
+   "id": "meta--longvu",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/Vision-CAIR/LongVU_Qwen2_7B"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). Apache 2.0 license Apache 2.0.",
+    "to": "Open weights (unrestricted). Apache 2.0."
+   }
+  },
+  {
+   "id": "alibaba-qwen--marco-o1",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/ATH-MaaS/Marco-o1"
+   ],
+   "license_note": {
+    "from": "Open weights (unrestricted). Apache 2,0 for weights.",
+    "to": "Open weights (unrestricted). Apache 2.0."
+   }
+  },
+  {
+   "id": "openai--gpt-5.6-cyber",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
+    "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
+   ],
+   "summary": {
+    "from": "available by public API.",
+    "to": "available by API only to customers approved for its Daybreak Red program."
+   },
+   "license_note": {
+    "from": "API access. Available through OpenAI's \"Daybreak Red\" program, the more restricted of two tiers of their cybersecurity-specialized services which launched alongside GPT-5.6 Cyber.",
+    "to": "API access through OpenAI's Daybreak Red program, for approved individuals and organizations."
+   },
+   "add_sources": [
+    {
+     "url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
+     "retrieval_date": "2026-12-22"
+    }
+   ],
+   "correction_note": "The summary was corrected on 2026-12-22. It said \"available by public API\"; OpenAI limits access to approved Daybreak Red customers. The availability field still shows Epoch AI's value, API access."
+  },
+  {
+   "id": "moonshot--kimi-k3.1-pro",
+   "checked_on": "2026-12-22",
+   "epoch_access_seen": "Open weights (restricted use)",
+   "evidence": [
+    "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+    "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE"
+   ],
+   "parameters": 2800000000000.0,
+   "summary": {
+    "from": "Kimi reports scores on benchmarks outside the pinned pair;",
+    "to": "The announcement reports scores on benchmarks outside the pinned pair;"
+   },
+   "summary_add": "As of December 22, 2026, the weights are on Hugging Face under the Kimi K3.1 Pro License, and the model card states 2.8 trillion total parameters, 104 billion of them active. Under that license, a Model-as-a-Service business whose revenue, with its affiliates, exceeds $20 million over any 12 months needs a separate agreement with Moonshot AI before commercial use. Products with more than 100 million monthly active users or $20 million in monthly revenue must display \"Kimi K3.1-Pro\".",
+   "add_sources": [
+    {
+     "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+     "retrieval_date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "zai--glm-5.3",
+   "checked_on": "2026-12-22",
+   "epoch_access_seen": "Open weights (restricted use)",
+   "evidence": [
+    "https://huggingface.co/zai-org/GLM-5.3",
+    "https://huggingface.co/zai-org/GLM-5.3/raw/main/LICENSE"
+   ],
+   "summary_add": "As of December 22, 2026, the weights are on Hugging Face under the GLM-5.3 License. A Model-as-a-Service business whose revenue, with its affiliates, exceeds $10 billion over any 12 months must pass Z.ai's security review before commercial use.",
+   "add_sources": [
+    {
+     "url": "https://huggingface.co/zai-org/GLM-5.3",
+     "retrieval_date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "mistral--mistral-large-4",
+   "checked_on": "2026-12-22",
+   "epoch_access_seen": "Open weights (restricted use)",
+   "evidence": [
+    "https://mistral.ai/news/mistral-large-4-oss/"
+   ],
+   "summary_add": "Mistral published the weights of an updated version on October 29, 2026, recorded as Mistral Large 4 Oct 2026."
+  },
+  {
+   "id": "mistral--mistral-large-4-oct-2026",
+   "checked_on": "2026-12-22",
+   "evidence": [
+    "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+   ],
+   "summary": {
+    "from": "49 billion active parameters per token.",
+    "to": "49 billion active parameters per token, or 52 billion including embeddings and output layers."
+   }
+  },
+  {
+   "id": "zai--glm-5.4",
+   "checked_on": "2026-12-22",
+   "epoch_access_seen": "API access",
+   "evidence": [
+    "https://docs.z.ai/guides/llm/glm-5.4",
+    "https://docs.z.ai/guides/overview/pricing"
+   ],
+   "summary_add": "As of December 22, 2026, Z.ai's documentation offers GLM-5.4 through its public API at $1.40 per million input tokens and $4.40 per million output tokens.",
+   "add_sources": [
+    {
+     "url": "https://docs.z.ai/guides/overview/pricing",
+     "retrieval_date": "2026-12-22"
+    }
+   ]
+  }
+ ]
+}

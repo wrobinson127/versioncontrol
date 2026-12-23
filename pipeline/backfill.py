@@ -29,7 +29,8 @@ import re
 import zipfile
 from collections import Counter
 
-from . import archive, config, lint_voice, settings, store, validate
+from . import (apply_corrections, archive, config, lint_voice, settings, store,
+               validate)
 
 HUB_URL = "https://epoch.ai/benchmarks"
 HUB_FILES = {
@@ -918,6 +919,13 @@ def main():
     excluded = apply_scope_exclusions(entries, root=args.root)
     for e in excluded:
         print(f"EXCLUDED (ruled out of scope): {e['id']}")
+
+    # Rows checked against the lab's own page; see apply_corrections.
+    corrected = apply_corrections.apply_rows(entries, root=args.root)
+    for eid in corrected["applied"]:
+        print(f"CORRECTED: {eid}")
+    for problem in corrected["problems"]:
+        print(f"CORRECTION NOT APPLIED: {problem}")
 
     # Archive snapshots (D5) live in content/archive_map.json, not in the
     # capture; re-apply them so a rebuild keeps every archive link.

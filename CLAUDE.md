@@ -7,7 +7,7 @@ what it is and `docs/METHODOLOGY.md` for the rules every number obeys.
 ## Commands
 
 ```
-python -m pytest -q                     # 358 tests
+python -m pytest -q                     # full suite
 python -m pipeline.validate             # every entry against the schema and provenance rules
 python -m pipeline.build_story          # regenerate site/story.html from data/
 python -m pipeline.build_story --check  # fail if story.html has drifted from the data (CI runs this)
@@ -16,6 +16,8 @@ python -m pipeline.promote --run-date YYYY-MM-DD   # approved candidates -> entr
 python -m pipeline.archive              # snapshot lab URLs on archive.org -> content/archive_map.json -> entries
 python -m pipeline.archive --apply      # re-apply content/archive_map.json to the entries; no network
 python -m pipeline.archive --report     # count lab URLs with no snapshot (CI prints it as a ::warning::)
+python -m pipeline.apply_corrections --run-date YYYY-MM-DD   # content/entry_corrections.json -> entries
+python -m pipeline.record_check --run-date YYYY-MM-DD --dry-run   # whole record vs Epoch and license tags; no model calls
 ```
 
 The full record rebuild, in order: `backfill` -> `apply_disclosures` ->
@@ -61,7 +63,8 @@ general design guidance; it is distilled into the public methodology page.
   derivation, and the story generator; tests in `pipeline/tests/`.
 - `data/entries/*.json.gz` the record, one file per year; `data/derived/` the
   views the site renders verbatim; `data/pending/` the review queue.
-- `content/` hand-curated tables: disclosure links per lab, scope rulings.
+- `content/` hand-curated tables: disclosure links per lab, corrections read
+  off a lab's page (`entry_corrections.json`), scope rulings.
 - `site/` the static site. `site/story.html` is generated; edit
   `pipeline/build_story.py` instead.
 - `.github/workflows/` CI, nightly detection, promotion, Pages deploy.
