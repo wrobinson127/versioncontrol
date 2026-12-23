@@ -12,7 +12,7 @@ import json
 import os
 import sys
 
-from . import config, correlate, extract, pending, store
+from . import config, correlate, extract, pending, store, validate
 from .detectors import common, epoch, hf_orgs, html_diff, openrouter, rss
 
 
@@ -152,9 +152,16 @@ def reap_published_candidates(entries: list, root: str) -> list:
     every one of them stayed in the queue afterwards, where a reviewer could
     approve a model the record already held.
 
+    A file can also be queued under a fragment of the name: Kimi K3.2 Flash
+    was queued as moonshot--kimi-k3.2, so its id never matched. It is cleared
+    when its draft names a published entry and that entry cites the same
+    announcement. Both are required, because one post can announce two models
+    and only one may be on the record.
+
     Returns the ids reaped, for the morning report.
     """
     published = {e["id"] for e in entries}
+    cited = correlate.record_urls(entries)
     directory = os.path.join(root, pending.PENDING_DIR)
     if not os.path.isdir(directory):
         return []
@@ -163,8 +170,19 @@ def reap_published_candidates(entries: list, root: str) -> list:
         if not name.endswith(".json") or name == "rejected.json":
             continue
         candidate_id = name[:-5]
-        if candidate_id in published:
-            os.remove(os.path.join(directory, name))
+        path = os.path.join(directory, name)
+        if candidate_id not in published:
+            with open(path, encoding="utf-8") as f:
+                c = json.load(f)
+            drafted = (c.get("draft_entry") or {}).get("model_name")
+            url = c.get("announcement_url")
+            on_record = (drafted and url and
+                         validate.make_entry_id(c["org"], drafted)
+                         in cited.get(pending.normalize_url(url), ()))
+        else:
+            on_record = True
+        if on_record:
+            os.remove(path)
             reaped.append(candidate_id)
     return reaped
 

@@ -70,7 +70,7 @@
         "google-deepmind--funsearch",
         "google-deepmind--gemini-nano-1"
       ],
-      "sha256": "740f6c889c439b850bcd56714efbf01cf26d00e97910efd630375933cd8b0825"
+      "sha256": "2b459d9691dedb3ca712becf87653849f9205f351faeeeb7dad0f22082b9bb54"
     },
     "data/entries/2024.json.gz": {
       "count": 97,
@@ -173,7 +173,7 @@
         "deepseek--deepseek-v3",
         "alibaba-qwen--qvq"
       ],
-      "sha256": "5db492b9977b33a02fa615ca4f3c3dc829819b0f1c84d312609ac8a4cddfa793"
+      "sha256": "1b59005d3ecd65ae315fab6d439e1c44d5e0ccef41455cb9912b2c30e2d5f5a3"
     },
     "data/entries/2025.json.gz": {
       "count": 129,
@@ -308,7 +308,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "8387c6a834b112cacc0d251c2cd00d109ed4366a1b36e1ed94d7ecd10db2ceb6"
+      "sha256": "352d3008222517cee20515c5ee85b3b8b4bd7ca9588f9dccd268e5dc586b388c"
     },
     "data/entries/2026.json.gz": {
       "count": 122,
@@ -436,7 +436,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "15409de63da0ba64366358767844a6407d0b5622d26a0841570648d278185ea2"
+      "sha256": "762dee111516b643056925d2c49b1bb61b5adc89841657632dc93bf30a5ce442"
     }
   },
   "schema_version": 1

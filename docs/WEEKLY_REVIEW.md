@@ -57,6 +57,22 @@ The flag is informational; it does not fail the run.
    it there. Claude Code merges only on Walker's explicit OK for that PR
    (ruling C1), then confirms the merge on GitHub.
 
+## Files that start with `check--`
+
+`record-check` runs on Sunday evening. It compares the whole record with
+Epoch AI's file and with the Hugging Face license tags, with no model calls,
+and queues one file per difference. Its title says what differs. Each is a
+question, never a draft, and cannot be promoted.
+
+- **A missing model**: if it is in scope, draft it from the lab's page as a
+  new candidate. If not, reject the check with the rule that keeps it out.
+- **An access or license difference**: read the lab's own license. If the
+  record is wrong, add a row to `content/entry_corrections.json` and run
+  `python -m pipeline.apply_corrections`. If the record is right, reject the
+  check. It comes back only if the source's value changes again.
+
+A check whose difference is gone is removed on the next run.
+
 ## What does not change
 
 - Nothing publishes without Walker's approval. A default is not an approval.

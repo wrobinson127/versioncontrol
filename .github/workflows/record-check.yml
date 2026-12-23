@@ -1,0 +1,49 @@
+name: record-check
+
+# The nightly reads only what changed in the last 14 days. Once a week this
+# compares the whole record with Epoch AI's file and with the license tags on
+# the Hugging Face repos it cites, and puts each difference in the review
+# queue. No model calls: no API key is passed. Sunday evening, so the list is
+# ready for Monday's review.
+
+on:
+  schedule:
+    - cron: "40 20 * * 0"   # Sundays 20:40 UTC, clear of the 08:20 nightly
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    if: vars.NIGHTLY_ENABLED == 'true'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Bring the review branch up to date with main
+        run: |
+          git config user.name "versioncontrol-nightly"
+          git config user.email "nightly@users.noreply.github.com"
+          git checkout -B nightly-pending origin/main
+          if git ls-remote --exit-code origin nightly-pending >/dev/null 2>&1; then
+            git fetch origin nightly-pending
+            git merge --no-edit FETCH_HEAD
+          fi
+      - name: Compare the whole record
+        run: python -m pipeline.record_check --run-date "$(date -u +%F)"
+      - name: Commit differences to the review branch
+        # The next nightly opens or refreshes the review PR and lists these
+        # files under "Held from earlier runs".
+        run: |
+          git add -A -- data/pending
+          if git diff --cached --quiet; then
+            echo "No change in the differences."
+            exit 0
+          fi
+          git commit -m "record check: differences awaiting review $(date -u +%F)"
+          git push origin nightly-pending

@@ -283,6 +283,27 @@ def test_unpublished_candidate_survives(tmp_path):
     assert p.exists()
 
 
+def test_a_fragment_slug_is_reaped_only_with_name_and_page(tmp_path):
+    """moonshot--kimi-k3.2 was the queued slug of Kimi K3.2 Flash."""
+    url = "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+    entries = [{"id": "moonshot--kimi-k3.2-flash",
+                "sources": [{"url": url}]}]
+    d = tmp_path / "data" / "pending"
+    d.mkdir(parents=True)
+
+    def queue(cid, name, page):
+        (d / f"{cid}.json").write_text(json.dumps(
+            {"id": cid, "org": "moonshot", "announcement_url": page,
+             "draft_entry": {"model_name": name} if name else None}),
+            encoding="utf-8")
+    queue("moonshot--kimi-k3.2", "Kimi K3.2 Flash", url)
+    queue("moonshot--kimi-k3.2-pro", "Kimi K3.2 Pro", url)
+    queue("moonshot--other-page", "Kimi K3.2 Flash", "https://kimi.com/x")
+    queue("moonshot--no-draft", None, url)
+    assert nightly.reap_published_candidates(entries, str(tmp_path)) == [
+        "moonshot--kimi-k3.2"]
+
+
 def test_reaping_never_touches_the_durable_rejection_list(tmp_path):
     d = tmp_path / "data" / "pending"
     d.mkdir(parents=True)

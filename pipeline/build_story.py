@@ -122,13 +122,12 @@ RD_MODELS = max(_epoch_models_rd) if _epoch_models_rd else None
 RD_BENCH = max(_epoch_bench_rd) if _epoch_bench_rd else None
 # Each date says what it is: when Epoch's rows were read, and when the
 # record was last updated.
-if RD_MODELS and RD_MODELS == RD_BENCH:
-    SOURCE_LINE = (f"Releases and independent scores retrieved from Epoch AI (Data on AI models; Capabilities &amp; benchmarking) "
-                   f"on <span class=\"nw\">{RD_MODELS}</span>; record updated <span class=\"nw\">{AS_OF}</span>")
-else:
-    SOURCE_LINE = (f"Releases retrieved from Epoch AI, Data on AI models, on <span class=\"nw\">{RD_MODELS}</span>; "
-                   f"independent scores from Epoch AI, Capabilities &amp; benchmarking, on <span class=\"nw\">{RD_BENCH}</span>; "
-                   f"record updated <span class=\"nw\">{AS_OF}</span>")
+# Epoch's file gave the record its first import. Everything since, and a few
+# older releases Epoch lacked, was read from the labs' own pages.
+SOURCE_LINE = (f"Most releases through August 2026 from Epoch AI, retrieved <span class=\"nw\">{RD_MODELS}</span>; "
+               f"later ones from each lab's own pages; "
+               f"independent scores from Epoch AI, retrieved <span class=\"nw\">{RD_BENCH}</span>; "
+               f"updated <span class=\"nw\">{AS_OF}</span>")
 
 NUMWORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven",
             8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen",
