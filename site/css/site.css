@@ -701,7 +701,7 @@ th[aria-sort="descending"] .sg::after { content: "↓"; }
   .mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n d" "m m" "x s"; gap: 3px 10px; width: 100%; padding: 10px 2px; border: 0; background: none; text-align: left; min-height: 56px; }
   .mrow.is-sel { background: var(--active); }
   .m-name { grid-area: n; font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m-date { grid-area: d; color: var(--muted); font-size: 13px; align-self: center; }
+  .m-date { grid-area: d; color: var(--muted); font-size: 13px; align-self: center; justify-self: end; }
   .m-meta { grid-area: m; color: var(--muted); font-size: 13px; }
   .m-disc { grid-area: x; display: inline-flex; gap: 4px; align-items: center; }
   .m-sc { grid-area: s; display: inline-flex; align-items: center; gap: 2px; color: var(--muted); font-size: 13px; justify-self: end; }
@@ -1177,7 +1177,7 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
   .hm-total { grid-area: 1 / 2 / 2 / 3; align-self: end; justify-self: end; max-width: none; padding: 24px 0 12px; justify-items: end; text-align: right; }
   .hm-n { font-size: clamp(64px, 7.6cqi, 124px); }
   .hm-nl { margin-top: 12px; font-size: 15px; white-space: nowrap; }
-  .hm-total .hm-end { min-height: 18px; white-space: nowrap; }
+  .hm-total .hm-end { min-height: 18px; }
   .hm-end-l { display: block; grid-area: 2 / 1 / 3 / 2; align-self: end; justify-self: start; margin-bottom: 32px; padding-left: var(--edge); pointer-events: none; }
   .hm-years { grid-area: 3 / 1 / 4 / 4; }
   .hm-pulse .hm-src { grid-area: 3 / 1 / 4 / 4; padding: 34px var(--edge) 10px; }
@@ -1200,3 +1200,6 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .pg-data section[aria-labelledby="fields"] .file-table td:first-child { white-space: normal; width: 200px; }
 /* methodology, models kept off the record: a ruling date stays on one line */
 @media (min-width: 1041px) { .pg-method h3 + p + .file-table td:nth-child(3):not(:last-child) { white-space: nowrap; } }
+
+/* room for the longest name on one line, so the opening never moves the chart */
+@media (min-width: 1200px) { .hm-total .hm-end { white-space: nowrap; } }
