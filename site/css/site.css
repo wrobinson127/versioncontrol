@@ -1201,5 +1201,6 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 /* methodology, models kept off the record: a ruling date stays on one line */
 @media (min-width: 1041px) { .pg-method h3 + p + .file-table td:nth-child(3):not(:last-child) { white-space: nowrap; } }
 
-/* room for the longest name on one line, so the opening never moves the chart */
+/* room for the longest name, so the opening never moves the chart */
 @media (min-width: 1000px) { .hm-total .hm-end { white-space: nowrap; } }
+@media (min-width: 721px) and (max-width: 999.98px) { .hm-total .hm-end { min-height: 36px; } }
