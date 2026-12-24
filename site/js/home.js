@@ -20,12 +20,11 @@
   function monthLabel(k, partialTo) { return partialTo ? "1 to " + dayName(partialTo) : monthName(k); }
   function lastDayOf(k) { return new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate(); }
 
-  function setTake(id, value, words, title) {
+  function setTake(id, value, words) {
     var li = $("#" + id);
     if (value === null) { li.classList.add("gone"); return; }
-    li.querySelector(".hm-tn").innerHTML = value;
-    if (words) { li.querySelector(".hm-tw").textContent = words; }
-    if (title) { li.title = title; }
+    li.querySelector(".hm-tn").textContent = value;
+    li.querySelector(".hm-tw").textContent = words;
   }
 
   CR.load().then(function (D) {
@@ -123,7 +122,7 @@
       }
       pic.innerHTML = '<defs><linearGradient id="hm-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hm-g0"/><stop offset="1" class="hm-g1"/></linearGradient></defs>' +
         out + over + '<rect class="hm-veil" id="hm-veil" y="-12" height="' + (H + 12) + '"/><g id="hm-on"></g>' +
-        '<line class="hm-time" id="hm-time"/><circle class="hm-dot" id="hm-dot" r="6"/>';
+        '<line class="hm-time" id="hm-time"/><rect class="hm-dot" id="hm-dot" width="11" height="11"/>';
       $("#hm-years").innerHTML = months.filter(function (m) { return m.k.slice(5) === "01" && X(Date.parse(m.k + "-01")) < W - 44; }).map(function (m) {
         return '<span style="left:' + X(Date.parse(m.k + "-01")).toFixed(1) + 'px">' + m.k.slice(0, 4) + "</span>";
       }).join("");
@@ -170,7 +169,7 @@
       var x = X(at), top = H - sofar.length * unit, veil = $("#hm-veil"), tl = $("#hm-time"), dot = $("#hm-dot");
       veil.setAttribute("x", x.toFixed(1)); veil.setAttribute("width", Math.max(0, edge - x + 1).toFixed(1));
       tl.setAttribute("x1", x); tl.setAttribute("x2", x); tl.setAttribute("y1", top); tl.setAttribute("y2", H + 8);
-      dot.setAttribute("cx", x); dot.setAttribute("cy", top);
+      dot.setAttribute("x", x - 5.5); dot.setAttribute("y", top - 5.5);
       $("#hm-on").innerHTML = cur ? rect(cur.x - 1.5, cur.y, 3, cur.h, "hm-hot") : "";
       fig.classList.toggle("reading", !!cur);
       var l = marks.filter(inLab(held)), said = nEl.textContent + " " + nl.textContent;
@@ -356,28 +355,17 @@
     var sc = CR.discCounts(rel, "system_card");
     console.assert(Math.abs(sc.share - D.views.tiles.share_with_system_card) < 0.005, "system card share matches the derived tile");
     if (sc.researched) {
-      setTake("t-card", Math.round(100 * sc.share) + "%", null,
-        sc.disclosed + " of " + sc.researched + " checked releases.");
+      setTake("t-card", Math.round(100 * sc.share) + "%",
+        "of " + sc.researched + " checked releases came with a system card, the lab's safety report");
     } else { setTake("t-card", null); }
 
-    /* the lab's score and Epoch's score on the same entry and benchmark; a
-       gap where the lab ran a higher reasoning setting is named, as the story
-       names it, so the line cannot read as "labs inflate scores" */
-    var LEVEL = { low: 0, medium: 1, high: 2, xhigh: 3, max: 4 };
-    var P = CR.pairs(D), aboveP = P.filter(function (p) { return p.lab.value > p.ind.value; });
-    var higher = aboveP.filter(function (p) {
-      var l = CR.labSetting(p.lab.configuration).lvl, i = CR.indSetting(p.ind.configuration).lvl;
-      return l !== null && i !== null && LEVEL[l] > LEVEL[i];
-    }).length;
-    if (P.length) {
-      setTake("t-pair", aboveP.length + '<span class="hm-of"> of </span>' + P.length,
-        "times a lab's own score beat the independent score" +
-          (higher ? "; in " + higher + " the lab used a higher setting" : "") + "." +
-          /* the story says the same: this few pairs cannot test the claim */
-          (P.length < 10 ? " " + ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][P.length] +
-            (P.length === 1 ? " pair is" : " pairs are") + " too few to say whether labs overstate." : ""),
-        P.map(function (p) { return p.e.model_name + ", " + CR.BENCH[p.bench] + ": lab " + p.lab.value + ", independent " + p.ind.value; }).join(". ") + ".");
-    } else { setTake("t-pair", null); }
+    /* how often the lab's own number was the higher one is on the
+       overview; here, only that so few pairs cannot test the claim */
+    var nP = CR.pairs(D).length, N = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][nP];
+    if (N) {
+      $("#t-pair .hm-tw").textContent = "A lab's own score can be compared with an independent score only " +
+        (nP === 1 ? "once. One pair is" : N + " times. " + N.charAt(0).toUpperCase() + N.slice(1) + " pairs are") + " too few to say whether labs overstate.";
+    } else { $("#t-pair").classList.add("gone"); }
   }).catch(function (err) {
     $("#hm-fail").textContent = "The record could not be loaded in this session (" + (err && err.message ? err.message : "unknown error") + "). Reloading the page retries.";
     $("#hm-fail").hidden = false;

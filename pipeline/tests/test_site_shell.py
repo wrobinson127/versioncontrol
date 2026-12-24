@@ -40,12 +40,13 @@ def test_theme_follows_the_system_until_the_reader_chooses():
     assert "if (!savedTheme())" in app
 
 
-def test_overview_byline_sits_beside_the_update_stamp():
-    html = (SITE / "overview.html").read_text(encoding="utf-8")
-    stamp = html[html.index('<div class="stamp">'):]
-    stamp = stamp[:stamp.index("</div>")]
-    assert 'id="fresh"' in stamp
-    assert 'Built by <a href="https://walker-robinson.com">Walker Robinson</a>' in stamp
+def test_every_page_names_its_maintainer_and_its_last_update():
+    for name in PAGES:
+        html = (SITE / name).read_text(encoding="utf-8")
+        foot = html[html.index('<footer class="foot">'):]
+        assert 'Maintained by <a href="https://walker-robinson.com">Walker Robinson</a>' in foot, name
+        assert 'id="foot-update"' in foot, name
+        assert "data-theme-toggle" in foot, name
 
 
 def test_navigation_reaches_every_section_and_the_footer_links():

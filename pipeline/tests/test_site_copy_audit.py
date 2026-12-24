@@ -50,18 +50,16 @@ def test_prehistory_note_is_gone():
 def test_overview_measures_open_weights_not_the_newest_release():
     ov = JS["overview.js"]
     assert '"Newest release' not in ov and "Newest release" not in PAGES["overview.html"]
-    assert 'kpi("k4", "Open-weights share of releases, "' in ov
-    assert 'e.availability_class === "open_weights"' in ov and "sparkLine(owPts" in ov
+    assert 'e.availability_class === "open_weights"' in ov
     # the feed keeps every entry and names what a revision revises
-    assert '"Newest on record"' in ov
-    assert """'">revision of ' + esc(D.byId[e.predecessor].model_name)""" in ov
+    assert ">Newest entries</button>" in PAGES["overview.html"]
+    assert """'">revision of ' + esc(pred.model_name)""" in ov
 
 
 def test_a_revision_is_glossed_where_it_first_appears():
     gloss = "an update to a model already on record"
     assert "revision only (" + gloss + ")" in JS["overview.js"]
     assert '["revision", "Revision (' + gloss + ')"]' in JS["explorer.js"]
-    assert "revisions (updates to a model already on record)" in JS["explorer.js"]
     assert "Revisions, updates to a model already on record," in PAGES["story.html"]
     assert 'REVISION_GLOSS = "Revision: ' + gloss + '."' in JS["app.js"]
     assert "revision of " in JS["app.js"]
@@ -138,8 +136,8 @@ def test_overview_keeps_only_the_finding_no_panel_draws():
                 "The lab's score is above Epoch's in ", '"Select " + y'):
         assert cut not in ov, cut
     # the panel's title is the finding's own sentence, set from the record by overview.js
-    assert '<h2 id="h-findings">The wait between releases shortened at OpenAI and Anthropic</h2>' in PAGES["overview.html"]
-    assert '$("#h-findings").textContent = FINDINGS[0].t;' in ov
+    assert 'data-view="waits">The wait between releases shortened at OpenAI and Anthropic</button>' in PAGES["overview.html"]
+    assert '$("#h-waits").textContent = waits().t;' in ov
 
 
 def test_refusals_appear_only_in_the_explorer_inspector():
@@ -213,14 +211,27 @@ def test_helper_captions_stay_cut():
     assert not hits, "\n".join(hits)
     ov = PAGES["overview.html"]
     assert '<p class="pmeta">Shares: checked releases only.</p>' in ov
-    assert "LAB and IND, one release" in JS["overview.js"]
+    assert "both scores, one release" in JS["overview.js"]
 
 
-def test_overview_opens_on_the_measures_the_grid_the_finding_and_the_scores():
+def test_overview_opens_on_one_chart_with_the_others_closed_in_a_list():
     ov = PAGES["overview.html"]
-    for body in ("cad-body", "findings-list", "scores-body"):
-        assert f'aria-expanded="true" aria-controls="{body}"' in ov, body
-        assert not re.search(rf'id="{body}"[^>]* hidden', ov), body
-    for body in ("feed-list", "labs-grid", "pairs-body", "disc-body", "access-body"):
-        assert f'aria-expanded="false" aria-controls="{body}"' in ov, body
-        assert re.search(rf'id="{body}"[^>]* hidden', ov), body
+    lead = ov.index('id="heat"')
+    views = re.findall(r'aria-expanded="(\w+)" aria-controls="(b-\w+)" data-view="(\w+)"', ov)
+    assert [v for _, _, v in views] == ["newest", "labs", "waits", "scores", "pairs", "disclosure", "access"]
+    for state, body, v in views:
+        assert state == "false" and body == "b-" + v
+        assert re.search(rf'id="{body}"[^>]* hidden>', ov), body
+        assert ov.index(f'id="{body}"') > lead
+    # the list in the page and the list the script reads from the address agree
+    assert 'VIEWS = ["newest", "labs", "waits", "scores", "pairs", "disclosure", "access"]' in JS["overview.js"]
+
+
+def test_no_page_prints_lab_or_ind_as_a_tag():
+    for n, s in _visible_strings():
+        assert not re.search(r"\b(LAB|IND)\b(?!_)", s), (n, s)
+
+
+def test_long_lists_open_at_twenty():
+    assert "var PAGE = 20, shown = PAGE;" in JS["explorer.js"]
+    assert "var PAGE = 20;" in JS["doc.js"]

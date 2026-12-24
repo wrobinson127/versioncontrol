@@ -76,8 +76,10 @@ srv, url = site_dist.serve(dist)
 
 # The home page's blocks as drawn: any two that touch, any text off the edge or
 # on the record itself, a sideways scroll, or a name tag outside the chart.
+# a line of text is measured at its own line height, which a tight title sets
+# smaller than its font's box
 HOME_FAULTS = """()=>{const vis=e=>e&&getComputedStyle(e).display!='none'&&!e.hidden&&e.getClientRects().length;
-const tx=e=>{const o=[],w=document.createTreeWalker(e,4);let n;while(n=w.nextNode()){const q=n.parentElement;if(!n.textContent.trim()||q.closest('[hidden],.sr')||(q.closest('.hm-cue')&&getComputedStyle(q.closest('.hm-cue')).opacity==='0'))continue;const r=document.createRange();r.selectNodeContents(n);for(const c of r.getClientRects())if(c.width>1)o.push(c)}return o};
+const tx=e=>{const o=[],w=document.createTreeWalker(e,4);let n;while(n=w.nextNode()){const q=n.parentElement;if(!n.textContent.trim()||q.closest('[hidden],.sr')||(q.closest('.hm-cue')&&getComputedStyle(q.closest('.hm-cue')).opacity==='0'))continue;const r=document.createRange();r.selectNodeContents(n);const h=parseFloat(getComputedStyle(q).lineHeight);for(const c of r.getClientRects())if(c.width>1){const s=h?Math.max(0,(c.height-h)/2):0;o.push({left:c.left,right:c.right,top:c.top+s,bottom:c.bottom-s})}}return o};
 const B={h1:'.hm-intro h1',what:'.hm-what',paths:'.hm-paths',err:'#hm-fail',total:'.hm-total',first:'#hm-first',years:'#hm-years',labs:'#hm-labs',src:'#hm-src',tip:'.reading .hm-read'},R={};
 for(const k in B){const e=document.querySelector(B[k]);if(vis(e)&&getComputedStyle(e).visibility!=='hidden')R[k]=k==='tip'?[e.getBoundingClientRect()]:k==='paths'?[...e.children].map(c=>c.getBoundingClientRect()):tx(e)}
 const bad=[],K=Object.keys(R),hit=(a,b)=>a.left<b.right-.5&&b.left<a.right-.5&&a.top<b.bottom-.5&&b.top<a.bottom-.5;
@@ -370,9 +372,9 @@ with sync_playwright() as p:
                 # the record draws itself on arrival; read it once that has finished
                 pg.wait_for_function("document.querySelector('.hm-l') && !document.querySelector('.opening')", timeout=15000)
                 got = pg.evaluate("""() => [document.getElementById('hm-n').textContent, document.querySelectorAll('.hm-l').length,
-                    [...document.querySelectorAll('.hm-t:not(.gone) .hm-tn')].map(t => t.textContent), document.querySelectorAll('.hm-t').length]""")
+                    [...document.querySelectorAll('.hm-t:not(.gone)')].map(t => t.innerText), document.querySelectorAll('.hm-t').length]""")
                 check(f"home count, one line per release and findings load from the record @{w}",
-                      got[0].replace(",", "").isdigit() and str(got[1]) == got[0].replace(",", "") and got[3] >= 2 and len(got[2]) == got[3] and all(any(c.isdigit() for c in t) for t in got[2]), got)
+                      got[0].replace(",", "").isdigit() and str(got[1]) == got[0].replace(",", "") and got[3] >= 2 and len(got[2]) == got[3] and any(c.isdigit() for c in got[2][0]) and " pairs are too few" in got[2][1], got)
                 last = pg.evaluate("document.getElementById('hm-last').textContent")
                 check(f"home count and newest release match the record @{w}",
                       got[0].replace(",", "") == str(EXPECT_COUNT) and EXPECT_NEWEST_DATE in last

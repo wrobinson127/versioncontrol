@@ -16,7 +16,7 @@
   var SORT = { k: "date", dir: -1 };
 
   var DISC_KEY = { sc: "system_card", mc: "model_card", up: "usage_policy", pa: "paper" };
-  var SCORE_OPTS = [["", "Any"], ["any", "Has a score"], ["INDEPENDENT", "IND score"], ["LAB_REPORTED", "LAB score"], ["none", "No score"]];
+  var SCORE_OPTS = [["", "Any"], ["any", "Has a score"], ["INDEPENDENT", "Independent score"], ["LAB_REPORTED", "Lab-reported score"], ["none", "No score"]];
   /* where a change against the predecessor would appear but the scores do
      not match, one line says why no change is shown */
   var NO_CHANGE = "No change shown: the predecessor's score is from a different source or test version.";
@@ -40,8 +40,8 @@
       { k: "type", label: "Type", w: 104, sort: function (e) { return e.entry_type; }, f: { type: "select", key: "type", aria: "Filter by entry type. A revision is an update to a model already on record.", title: CR.REVISION_GLOSS, o: [["", "All"], ["release", "Release"], ["revision", "Revision (an update to a model already on record)"]] } },
       { k: "avail", label: "Availability", w: 136, sort: function (e) { return e.availability_class; }, f: { type: "select", key: "avail", aria: "Filter by availability", o: [["", "All"], ["open_weights", "Open weights"], ["public_api", "Public API"], ["public_service", "Public service"]] } },
       { k: "country", label: "Country", w: 132, sort: function (e) { return e._country; }, f: { type: "select", key: "country", aria: "Filter by the country of the lab's parent company", o: [["", "All"]].concat(countries.map(function (c) { return [c, c]; })) } },
-      { k: "gpqa", label: "GPQA Diamond", w: 216, num: true, sort: function (e) { return scoreSort(e, "gpqa-diamond"); }, f: { type: "select", key: "gpqa", aria: "Filter by GPQA Diamond score", o: SCORE_OPTS } },
-      { k: "swe", label: "SWE-Bench Verified", w: 216, num: true, sort: function (e) { return scoreSort(e, "swe-bench-verified"); }, f: { type: "select", key: "swe", aria: "Filter by SWE-Bench Verified score", o: SCORE_OPTS } },
+      { k: "gpqa", label: "GPQA Diamond", w: 300, num: true, sort: function (e) { return scoreSort(e, "gpqa-diamond"); }, f: { type: "select", key: "gpqa", aria: "Filter by GPQA Diamond score", o: SCORE_OPTS } },
+      { k: "swe", label: "SWE-Bench Verified", w: 300, num: true, sort: function (e) { return scoreSort(e, "swe-bench-verified"); }, f: { type: "select", key: "swe", aria: "Filter by SWE-Bench Verified score", o: SCORE_OPTS } },
       { k: "params", label: "Parameters", w: 120, num: true, sort: function (e) { return typeof e.parameters === "number" ? e.parameters : -1; }, f: { type: "select", key: "params", aria: "Filter by parameter count", o: [["", "Any"], ["count", "Count on record"], ["none", "No count on record"]] } },
       { k: "origin", label: "Origin", w: 176, sort: function (e) { return e.origin; }, f: { type: "select", key: "origin", aria: "Filter by how the entry reached the record", o: [["", "Any"], ["backfill-epoch", "From Epoch AI data"], ["nightly-pipeline", "Nightly detection"], ["manual", "Recorded by hand"]] } }
     ];
@@ -148,7 +148,7 @@
 
   function provChip(cls, v) {
     var k = cls === "LAB_REPORTED" ? "lab" : "ind";
-    return '<span class="sv sv-' + k + '" title="' + esc(CR.PROV_TITLES[cls]) + '"><span class="num">' + v + "</span>" + CR.provGlyph(cls, 9) + '<span class="sv-t">' + (k === "lab" ? "LAB" : "IND") + "</span></span>";
+    return '<span class="sv sv-' + k + '" title="' + esc(CR.PROV_TITLES[cls]) + '"><span class="num">' + v + "</span>" + CR.provGlyph(cls, 9) + '<span class="sv-t">' + CR.PROV_WORDS[cls] + "</span></span>";
   }
   function scoreCell(e, b) {
     var s = e._score[b];
@@ -187,7 +187,7 @@
 
   var gridW = 0;
   var LOW = { type: 1, avail: 1, country: 1, swe: 1, mc: 1, up: 1, pa: 1, params: 1, origin: 1 };
-  /* a fade at the right edge while more columns sit beyond it */
+  /* a line at the right edge while more columns sit beyond it */
   function edgeCue() {
     var sc = $("#grid-scroll"), g = sc && sc.parentNode;
     if (g) { g.classList.toggle("more-right", sc.scrollWidth - sc.scrollLeft - sc.clientWidth > 4); }
@@ -237,10 +237,19 @@
   }
   function placeControls() {
     var mobile = window.innerWidth <= 720;
+    var dates = $("#x-dates"), acts = $("#x-acts"), bar = $(".ex-toolbar");
+    if (mobile) { $("#fsheet-body").appendChild(dates); $("#mlist-top").appendChild(acts); }
+    else { bar.appendChild(acts); bar.appendChild(dates); }
+    moreFilters(mobile || $("#x-more").getAttribute("aria-expanded") === "true");
     COLS.forEach(function (c) {
       var host = mobile ? $("#fsheet-body") : $('#grid .frow td[data-slot="' + c.f.key + '"]');
       if (host && CTRL[c.f.key].parentNode !== host) { host.appendChild(CTRL[c.f.key]); }
     });
+  }
+  /* the date range: under the bar on a wide screen, in the sheet on a phone */
+  function moreFilters(open) {
+    $("#x-dates").hidden = !open;
+    $("#x-more").setAttribute("aria-expanded", open ? "true" : "false");
   }
   function syncControls() {
     Object.keys(CTRL).forEach(function (k) {
@@ -257,6 +266,7 @@
     });
     if (document.activeElement !== $("#x-q")) { $("#x-q").value = F.q; }
     $("#x-from").value = F.from; $("#x-to").value = F.to;
+    $("#x-more").textContent = F.from || F.to ? "More filters (" + ((F.from ? 1 : 0) + (F.to ? 1 : 0)) + ")" : "More filters";
     $$("#grid .hrow th").forEach(function (th) {
       var k = th.getAttribute("data-k");
       th.setAttribute("aria-sort", k === SORT.k ? (SORT.dir > 0 ? "ascending" : "descending") : "none");
@@ -295,15 +305,25 @@
     $("#grid-body").innerHTML = h;
   }
 
+  /* phones: twenty entries, then twenty more on request */
+  var PAGE = 20, shown = PAGE;
+  function showMore() {
+    var first = shown;
+    shown += PAGE;
+    renderList();
+    var b = $('.mrow[data-i="' + first + '"]'); if (b) { b.focus({ preventScroll: true }); }
+  }
   function renderList() {
     var ml = $("#mlist");
+    var oi = openId ? rowIndex(openId) : -1;
+    if (oi >= shown) { shown = Math.ceil((oi + 1) / PAGE) * PAGE; }
     if (!rows.length) {
       ml.innerHTML = '<li class="g-empty"><p><b>No entries match this view.</b></p><button type="button" class="btn btn-sm" data-clear>Clear filters</button></li>';
       return;
     }
     var legend = '<li class="m-legend" aria-hidden="true"><span>Squares: system card, model card, usage policy, paper.</span>' +
       ["disclosed", "not_disclosed"].concat(rows.some(function (e) { return CR.DISC_SLOTS.some(function (sl) { return e._disc[sl[0]] === "not_researched"; }); }) ? ["not_researched"] : []).map(function (s) { return '<span class="lg-item">' + CR.discGlyph(s, 9) + " " + CR.DISC_WORDS[s] + "</span>"; }).join("") + "</li>";
-    ml.innerHTML = legend + rows.map(function (e, i) {
+    ml.innerHTML = legend + rows.slice(0, shown).map(function (e, i) {
       var s = e._score["gpqa-diamond"] || e._score["swe-bench-verified"];
       var sb = e._score["gpqa-diamond"] ? "GPQA" : "SWE";
       var sc = s ? '<span class="m-sc">' + sb + " " + (s.INDEPENDENT ? provChip("INDEPENDENT", s.INDEPENDENT.value) : "") + (s.LAB_REPORTED ? provChip("LAB_REPORTED", s.LAB_REPORTED.value) : "") + "</span>" : "";
@@ -314,7 +334,7 @@
           (e.entry_type === "revision" && D.byId[e.predecessor] ? '<span class="m-rev" title="' + esc(CR.REVISION_GLOSS) + '">revision of ' + esc(D.byId[e.predecessor].model_name) + "</span>" : "") + "</span>" +
         '<span class="m-disc" aria-label="System card, model card, usage policy, paper: ' + CR.DISC_SLOTS.map(function (sl) { return CR.DISC_WORDS[e._disc[sl[0]]]; }).join(", ") + '">' + CR.DISC_SLOTS.map(function (sl) { return CR.discGlyph(e._disc[sl[0]], 9); }).join("") + "</span>" +
         sc + "</button></li>";
-    }).join("");
+    }).join("") + (rows.length > shown ? '<li class="m-more"><button type="button" class="btn" data-more>Show ' + Math.min(PAGE, rows.length - shown) + " more</button></li>" : "");
   }
 
   function update(resetScroll) {
@@ -326,7 +346,7 @@
     $("#x-filters-btn").textContent = nf ? "Filters (" + nf + ")" : "Filters";
     $("#fs-apply").textContent = "Show " + CR.plural(n, "entry", "entries");
     $("#grid").setAttribute("aria-rowcount", n + 2);
-    if (resetScroll) { $("#grid-scroll").scrollTop = 0; focusI = 0; }
+    if (resetScroll) { $("#grid-scroll").scrollTop = 0; focusI = 0; shown = PAGE; }
     focusI = Math.min(focusI, Math.max(0, n - 1));
     if (window.innerWidth <= 720) { renderList(); } else { renderRows(true); }
     writeUrl(false);
@@ -383,6 +403,7 @@
       }
     });
     $("#mlist").addEventListener("click", function (ev) {
+      if (ev.target.closest("[data-more]")) { showMore(); return; }
       if (ev.target.closest("[data-clear]")) { clearAll(); return; }
       var b = ev.target.closest(".mrow"); if (b) { focusI = +b.getAttribute("data-i"); openEntry(rows[focusI].id); }
     });
@@ -399,7 +420,7 @@
     var outside = !matches(e);
     var h = '<div class="ins-head">' +
       '<button type="button" class="btn btn-sm ins-back" data-close-ins>Back to the list</button>' +
-      '<div class="ins-nav"><button type="button" class="btn btn-sm" data-step="-1" aria-label="Previous entry in the list"' + (rowIndex(e.id) <= 0 ? " disabled" : "") + '>Previous <kbd>k</kbd></button><button type="button" class="btn btn-sm" data-step="1" aria-label="Next entry in the list"' + (rowIndex(e.id) < 0 || rowIndex(e.id) >= rows.length - 1 ? " disabled" : "") + '>Next <kbd>j</kbd></button>' +
+      '<div class="ins-nav"><button type="button" class="btn btn-sm" data-step="-1" aria-label="Previous entry in the list"' + (rowIndex(e.id) <= 0 ? " disabled" : "") + '>Previous</button><button type="button" class="btn btn-sm" data-step="1" aria-label="Next entry in the list"' + (rowIndex(e.id) < 0 || rowIndex(e.id) >= rows.length - 1 ? " disabled" : "") + '>Next</button>' +
       '<button type="button" class="btn btn-sm btn-icon ins-x" data-close-ins aria-label="Close the inspector (Escape)">×</button></div></div>';
     h += '<div class="ins-body">';
     if (outside) { h += '<p class="ins-out">This entry is outside the current filters. <button type="button" class="link-btn" data-clear>Clear filters</button></p>'; }
@@ -532,6 +553,7 @@
     $("#x-to").addEventListener("change", function () { F.to = CR.validDate(this.value) ? this.value : ""; swapDates(); update(true); });
     $("#x-clear").addEventListener("click", clearAll);
     $("#x-copy").addEventListener("click", function () { CR.copyText(location.href, "Link to this view copied"); });
+    $("#x-more").addEventListener("click", function () { moreFilters($("#x-dates").hidden); });
     CR.wireDialog($("#fsheet"));
     $("#x-filters-btn").addEventListener("click", function () { CR.openDialog($("#fsheet"), "select, input"); });
     $("#fs-apply").addEventListener("click", function () { $("#fsheet").close(); });
@@ -571,7 +593,6 @@
     buildControls();
     placeControls();
     wireGrid(); wireInspector(); wireToolbar();
-    $("#ex-sub").textContent = D.meta.releases + " releases and " + D.meta.revisions + " revisions (updates to a model already on record) from twelve tracked labs, " + D.meta.first_date + " to " + D.meta.last_date + ".";
     update(false);
     edgeCue();
     document.documentElement.classList.add("ready");

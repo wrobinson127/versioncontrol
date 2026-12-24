@@ -53,9 +53,12 @@
     not_researched: "We have not looked yet."
   };
   var PROV_TITLES = {
-    LAB_REPORTED: "LAB: reported by the releasing lab.",
-    INDEPENDENT: "IND: measured by an independent evaluator (Epoch AI)."
+    LAB_REPORTED: "Reported by the lab that released the model.",
+    INDEPENDENT: "Measured by an independent evaluator, Epoch AI."
   };
+
+  /* one word each, on every surface that names where a score came from */
+  var PROV_WORDS = { LAB_REPORTED: "Lab-reported", INDEPENDENT: "Independent" };
 
   /* ---------- small utilities ---------- */
 
@@ -128,28 +131,31 @@
     }
     return '<svg class="dg" width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + " " + s + '" aria-hidden="true">' + inner + "</svg>";
   }
-  /* Scores: a filled circle is independent, an open diamond is lab-reported. */
+  /* Scores: a filled square is independent, an open diamond is lab-reported. */
   function provGlyph(cls, size) {
     var s = size || 10, c = s / 2;
     if (cls === "INDEPENDENT") {
-      return '<svg class="pg" width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + " " + s + '" aria-hidden="true"><circle cx="' + c + '" cy="' + c + '" r="' + (c - 1) + '" class="g-ind"/></svg>';
+      return '<svg class="pg" width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + " " + s + '" aria-hidden="true"><rect x="1" y="1" width="' + (s - 2) + '" height="' + (s - 2) + '" class="g-ind"/></svg>';
     }
     var r = c - 1.2;
     return '<svg class="pg" width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + " " + s + '" aria-hidden="true"><path d="M' + c + " " + (c - r) + " L" + (c + r) + " " + c + " L" + c + " " + (c + r) + " L" + (c - r) + " " + c + 'Z" class="g-lab"/></svg>';
   }
   function provTag(cls, url, retrieval) {
-    var short = cls === "LAB_REPORTED" ? "LAB" : "IND";
     var title = (PROV_TITLES[cls] || cls) + (retrieval ? " Retrieved " + retrieval + "." : "") + (url ? " Follow the tag for the source." : "");
     var k = cls === "LAB_REPORTED" ? "lab" : "ind";
-    var inner = provGlyph(cls, 9) + "<span>" + short + "</span>";
+    var inner = provGlyph(cls, 9) + "<span>" + PROV_WORDS[cls] + "</span>";
     if (url) {
-      return '<a class="prov prov-' + k + '" href="' + esc(url) + '" title="' + esc(title) + '" rel="external noopener" target="_blank">' + inner + '<span class="sr"> (' + (k === "lab" ? "lab-reported" : "independent") + ", source)</span></a>";
+      return '<a class="prov prov-' + k + '" href="' + esc(url) + '" title="' + esc(title) + '" rel="external noopener" target="_blank">' + inner + '<span class="sr">, source</span></a>';
     }
     return '<span class="prov prov-' + k + '" title="' + esc(title) + '">' + inner + "</span>";
   }
   /* A revision is read in place: the tag names the model it updates, and
      its title carries the one-line gloss. */
   var REVISION_GLOSS = "Revision: an update to a model already on record.";
+  /* a small square mark on a chart, centred on its value */
+  function sq(cx, cy, r, attrs, inner) {
+    return '<rect x="' + (cx - r).toFixed(1) + '" y="' + (cy - r).toFixed(1) + '" width="' + 2 * r + '" height="' + 2 * r + '" ' + attrs + (inner ? ">" + inner + "</rect>" : "/>");
+  }
   function revisionOf(e, D) {
     var p = D && D.byId[e.predecessor];
     return ' <span class="tag tag-rev" title="' + esc(REVISION_GLOSS) + '">revision of ' + esc(p ? p.model_name : "an earlier entry") + "</span>";
@@ -283,14 +289,6 @@
     c.share = c.researched ? c.disclosed / c.researched : null;
     return c;
   }
-  /* pooled gaps: consecutive releases in date order, same-day = 0. A gap
-     counts only between two releases in the same calendar year. */
-  function pooledGaps(list) {
-    var d = list.filter(function (e) { return e._rel; }).sort(function (a, b) { return a._day - b._day; });
-    var g = [];
-    for (var i = 1; i < d.length; i++) { if (d[i]._year === d[i - 1]._year) { g.push(d[i]._day - d[i - 1]._day); } }
-    return g;
-  }
   /* a lab's own gaps count same-day releases once (the story's rule) */
   function labGaps(list) {
     var seen = {}, d = [];
@@ -352,8 +350,7 @@
       try { localStorage.setItem("vc-theme", t); } catch (err) { /* storage blocked: the choice lasts this page view */ }
     }
     $$("[data-theme-toggle]").forEach(function (b) {
-      b.setAttribute("aria-pressed", t === "light" ? "true" : "false");
-      var l = b.querySelector(".tt-word"); if (l) { l.textContent = t === "light" ? "Light" : "Dark"; }
+      b.title = "Now " + t;
     });
     document.dispatchEvent(new CustomEvent("vc:theme", { detail: t }));
   }
@@ -547,7 +544,7 @@
     var d = $("#help");
     if (!d) { return; }
     var groups = {};
-    var rows = [{ keys: "Ctrl K", label: "Open the command palette (Cmd K on a Mac)", group: "Everywhere" }].concat(shortcuts);
+    var rows = [{ keys: "Ctrl K", label: "Open search (Cmd K on a Mac)", group: "Everywhere" }].concat(shortcuts);
     rows.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
     var html = "";
     Object.keys(groups).forEach(function (g) {
@@ -566,7 +563,7 @@
   /* The sections, in navigation order. One list feeds the palette, the
      go-to shortcuts and the "you are here" marks. */
   var SECTIONS = [
-    { file: "overview.html", title: "Overview", meta: "The overview: cadence, labs, scores, disclosure", key: "o" },
+    { file: "overview.html", title: "Overview", meta: "Release weeks by lab, and the other charts", key: "o" },
     { file: "story.html", title: "Story", meta: "The record in five views, with a text version", key: "s" },
     { file: "explorer.html", title: "Explorer", meta: "Every entry, searchable and filterable", key: "e" },
     { file: "methodology.html", title: "Methodology", meta: "The rules every number follows", key: "m" },
@@ -580,7 +577,7 @@
   /* The dialogs need script to work, so script adds them: one copy of their
      markup for every page instead of one per page. */
   var DIALOGS =
-    '<dialog class="sheet palette" id="palette" aria-label="Command palette">' +
+    '<dialog class="sheet palette" id="palette" aria-label="Search">' +
       '<div class="pal-head"><label for="pal-q" class="sr">Search models, labs, views and actions</label>' +
       '<input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Jump to a model, a lab or a view">' +
       '<button type="button" class="btn btn-sm" data-close>Esc</button></div>' +
@@ -597,7 +594,6 @@
         '<button type="button" class="btn btn-sm" id="cmp-swap" aria-label="Swap the two labs">Swap</button>' +
         '<label class="sel"><span class="sr">Second lab</span><select id="cmp-b" aria-label="Second lab"></select></label></div>' +
         '<button type="button" class="btn btn-sm" data-close>Close</button></div>' +
-      '<p class="cmp-note">Two records side by side, on the same scales.</p>' +
       '<div class="cmp-body" id="cmp-body"></div>' +
     "</dialog>";
 
@@ -616,10 +612,6 @@
     $$("[data-open-palette]").forEach(function (b) { b.addEventListener("click", function () { openPalette(); }); });
     $$("[data-open-help]").forEach(function (b) { b.addEventListener("click", openHelp); });
     $$("[data-open-compare]").forEach(function (b) { b.addEventListener("click", function (ev) { ev.preventDefault(); openCompare(); }); });
-
-    /* the platform's own modifier in the search hint */
-    var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-    $$(".kmod").forEach(function (k) { k.textContent = mac ? "⌘" : "Ctrl"; });
 
     shortcut("/", "Search models, labs and views", function () { openPalette(); });
     shortcut("?", "Show these shortcuts", openHelp);
@@ -738,8 +730,8 @@
       var labs = [cmp.a, cmp.b];
       var y = D.asOf.slice(0, 4);
       var years = ["2022", "2023", "2024", "2025", "2026"].filter(function (yy) { return yy <= y; });
-      /* each column's own width: the body less its 16px padding a side, the
-         gap and the second column's left padding, halved */
+      /* each column's own width: the body less its 16px padding a side and
+         the gap between the columns, halved */
       var bw = body.clientWidth || 900, between = bw < 600 ? 24 : 48;
       var W = Math.max(120, Math.floor((bw - 32 - between) / 2));
       var data = labs.map(function (o) {
@@ -777,7 +769,7 @@
         [0, 60, 120].forEach(function (v) { g += '<line x1="34" x2="' + W + '" y1="' + gy(v).toFixed(1) + '" y2="' + gy(v).toFixed(1) + '" class="ax-grid"/><text x="28" y="' + (gy(v) + 4).toFixed(1) + '" text-anchor="end" class="ax-t">' + v + (v === 120 ? "+" : "") + "</text>"; });
         d.gaps.forEach(function (p) {
           g += p.gap > gapCap ? '<path d="M' + gx(p.day).toFixed(1) + " " + (gy(gapCap) + 4).toFixed(1) + "l-3 4h6Z" + '" class="cmp-over"><title>' + p.gap + " days, above the scale</title></path>"
-            : '<circle cx="' + gx(p.day).toFixed(1) + '" cy="' + gy(p.gap).toFixed(1) + '" r="2.4" class="cmp-gap"><title>' + p.gap + " days, to " + dateOf(p.day) + "</title></circle>";
+            : sq(gx(p.day), gy(p.gap), 2, 'class="cmp-gap"', "<title>" + p.gap + " days, to " + dateOf(p.day) + "</title>");
         });
         for (var yy2 = 2023; yy2 <= +y; yy2++) { g += '<text x="' + gx(dayNum(yy2 + "-01-01")).toFixed(1) + '" y="' + (gh + 14) + '" class="ax-t">' + (W < 260 ? "'" + String(yy2).slice(2) : yy2) + "</text>"; }
         h += g + "</svg>";
@@ -794,8 +786,8 @@
         var t = svgOpen(W, sh, "cmp-sc", ORG_NAMES[d.o] + ": " + (d.ind.length ? d.ind.length + " independent GPQA Diamond scores, first " + d.ind[0].v + ", latest " + d.ind[d.ind.length - 1].v : "no independent GPQA Diamond score") + ".");
         [0, 50, 100].forEach(function (v) { t += '<line x1="26" x2="' + W + '" y1="' + sy(v).toFixed(1) + '" y2="' + sy(v).toFixed(1) + '" class="ax-grid"/><text x="20" y="' + (sy(v) + 4).toFixed(1) + '" text-anchor="end" class="ax-t">' + v + "</text>"; });
         if (d.ind.length) { t += '<path d="' + d.ind.map(function (p, i) { return (i ? "L" : "M") + sx(p.e._day).toFixed(1) + " " + sy(p.v).toFixed(1); }).join("") + '" class="s-line"/>'; }
-        d.ind.forEach(function (p) { t += '<circle cx="' + sx(p.e._day).toFixed(1) + '" cy="' + sy(p.v).toFixed(1) + '" r="3" class="s-ind"><title>' + esc(p.e.model_name) + ": " + p.v + " IND</title></circle>"; });
-        d.lab.forEach(function (p) { var cx = sx(p.e._day), cy = sy(p.v); t += '<path d="M' + cx.toFixed(1) + " " + (cy - 4).toFixed(1) + "l4 4l-4 4l-4 -4Z" + '" class="s-lab"><title>' + esc(p.e.model_name) + ": " + p.v + " LAB</title></path>"; });
+        d.ind.forEach(function (p) { t += sq(sx(p.e._day), sy(p.v), 2.5, 'class="s-ind"', "<title>" + esc(p.e.model_name) + ": " + p.v + ", independent</title>"); });
+        d.lab.forEach(function (p) { var cx = sx(p.e._day), cy = sy(p.v); t += '<path d="M' + cx.toFixed(1) + " " + (cy - 4).toFixed(1) + "l4 4l-4 4l-4 -4Z" + '" class="s-lab"><title>' + esc(p.e.model_name) + ": " + p.v + ", lab-reported</title></path>"; });
         h += t + "</svg>" + (d.ind.length ? '<p class="t-m">First on record: ' + d.ind[0].v + " (" + esc(d.ind[0].e.model_name) + "). Latest: " + d.ind[d.ind.length - 1].v + " (" + esc(d.ind[d.ind.length - 1].e.model_name) + ").</p>" : '<p class="t-m">No independent score on record.</p>');
         var ow = d.rel.filter(function (e) { return e.availability_class === "open_weights"; }).length;
         h += '<h4>Open weights</h4><p class="cmp-big"><span class="num">' + ow + '</span> <span class="unit">of ' + d.rel.length + " releases</span></p>";
@@ -811,9 +803,9 @@
     DISC_WORDS: DISC_WORDS, DISC_TITLES: DISC_TITLES, PROV_TITLES: PROV_TITLES, SECTIONS: SECTIONS,
     esc: esc, $: $, $$: $$, dayNum: dayNum, dateOf: dateOf, validDate: validDate, median: median, fmtNum: fmtNum,
     pct: pct, fmtParams: fmtParams, plural: plural, nword: nword, archiveDate: archiveDate, svgOpen: svgOpen,
-    discGlyph: discGlyph, provGlyph: provGlyph, provTag: provTag, discMark: discMark,
+    PROV_WORDS: PROV_WORDS, sq: sq, discGlyph: discGlyph, provGlyph: provGlyph, provTag: provTag, discMark: discMark,
     REVISION_GLOSS: REVISION_GLOSS, revisionOf: revisionOf,
-    load: load, discCounts: discCounts, pooledGaps: pooledGaps, labGaps: labGaps, firstLately: firstLately,
+    load: load, discCounts: discCounts, labGaps: labGaps, firstLately: firstLately,
     pairs: pairs, labSetting: labSetting, indSetting: indSetting,
     getTheme: getTheme, setTheme: setTheme, toggleTheme: toggleTheme,
     tip: tip, untip: untip, toast: toast, copyText: copyText,

@@ -45,9 +45,7 @@
     <a href="about.html">About</a>
   </nav>
   <div class="topact">
-    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views (Ctrl K)"><span>Search models, labs, views</span><kbd><span class="kmod">Ctrl</span> K</kbd></button>
-    <a class="btn btn-cmp" href="overview.html?compare=openai,anthropic" data-open-compare aria-haspopup="dialog">Compare <kbd>c</kbd></a>
-    <button type="button" class="btn btn-theme" data-theme-toggle aria-pressed="false"><span class="sr">Theme: </span><span class="tt-word">Dark</span></button>
+    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views">Search models, labs, views</button>
     <button type="button" class="btn btn-icon btn-help" data-open-help aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
   </div>
 </header>
@@ -82,7 +80,7 @@
 <section class="hm-takes" aria-label="Findings from the record">
   <ul class="hm-tl">
     <li class="hm-t" id="t-card"><span class="hm-tn num"><span class="sk"></span></span><span class="hm-tw">of checked releases came with a system card, the lab's safety report</span></li>
-    <li class="hm-t" id="t-pair"><span class="hm-tn num"><span class="sk"></span></span><span class="hm-tw">times a lab's own score beat the independent score</span></li>
+    <li class="hm-t hm-t-text" id="t-pair"><span class="hm-tw">Few releases have both a lab's own score and an independent one: too few to say whether labs overstate.</span></li>
   </ul>
 </section>
 </main>
@@ -95,6 +93,7 @@
       <a href="changes.html">Changes and corrections</a>
       <a href="https://github.com/wrobinson127/versioncontrol/issues/new" rel="external">Report an error</a>
       <a href="https://github.com/wrobinson127/versioncontrol" rel="external">Source on GitHub</a>
+      <button type="button" class="foot-theme" data-theme-toggle>Switch theme</button>
     </nav>
     <p class="foot-stamp" id="foot-update">Last successful update loads with the dataset.</p>
   </div>

@@ -87,6 +87,7 @@
     settle();
     document.documentElement.classList.add("ready");
   }).catch(function () {
+    document.documentElement.classList.add("ready");
     $$(".spec").forEach(function (n) { n.hidden = true; });
     ["changes-corrections", "changes-retractions", "changes-added"].forEach(function (id) {
       var el = document.getElementById(id); if (el) { el.innerHTML = "<p>The dataset could not be loaded in this session.</p>"; }
@@ -155,10 +156,6 @@
     if (has("csv")) { fill("csv", csvHtml(D)); }
     if (has("json")) { fill("json", jsonHtml(D)); }
     if (has("epoch")) { fill("epoch", epochHtml(D, origins, scores)); }
-    if (has("corr")) { fill("corr", corrHtml(D)); }
-    if (has("red")) { fill("red", redHtml(D)); }
-    if (has("added")) { fill("added", addedHtml(D)); }
-    if (has("origin")) { fill("origin", originHtml(origins)); }
     if (has("newest")) { fill("newest", newestHtml(D)); }
   }
 
@@ -179,7 +176,7 @@
           if (b.benchmark !== k) { return; }
           n++;
           var cx = sx(x._day), ind = b.provenance.source_class === "INDEPENDENT";
-          s += ind ? '<circle cx="' + cx.toFixed(1) + '" cy="' + (y + 12) + '" r="2.4" class="g-ind"/>'
+          s += ind ? CR.sq(cx, y + 12, 2, 'class="g-ind"')
             : '<path d="M' + cx.toFixed(1) + " " + (y + 8.6) + "l3.4 3.4l-3.4 3.4l-3.4 -3.4Z" + '" class="g-lab"/>';
         });
       });
@@ -247,40 +244,10 @@
       "<li>Epoch AI's models data last read " + num(esc(rd)) + "</li></ul>";
   }
 
-  function corrHtml(D) {
-    var list = D.entries.filter(function (e) { return e.correction_note; });
-    if (!list.length) { return '<p class="rn-big">' + num(0) + "</p><p class=\"rn-s\">No corrections on record.</p>"; }
-    return '<p class="rn-big">' + num(list.length) + " entries</p><ul class=\"rn-list rn-ref\">" +
-      list.map(function (e) { return '<li><a href="' + entryHref(e) + '">' + esc(e.model_name) + '</a><span class="t-m">' + esc(e._orgName) + ", " + esc(e.date) + "</span></li>"; }).join("") +
-      '</ul>';
-  }
-
-  function redHtml(D) {
-    var n = (D.meta.removed || []).length;
-    return '<p class="rn-big">' + num(n) + '</p><p class="rn-s">' + (n === 1 ? "model has" : "models have") + " been taken off the record. The counts on this site no longer include " + (n === 1 ? "it" : "them") + ".</p>" +
-      '<p class="rn-s" style="margin-top:10px">Red marks a correction or a retraction, and nothing else.</p>';
-  }
-
   function firstRead(e) {
     var dates = (e.sources || []).map(function (s) { return s.retrieval_date; }).filter(Boolean).sort();
     return dates[0] || e.date;
   }
-  function addedHtml(D) {
-    var byDate = {};
-    D.entries.forEach(function (e) { if (e.origin === "backfill-epoch") { return; } var d = firstRead(e); byDate[d] = (byDate[d] || 0) + 1; });
-    var ds = Object.keys(byDate).sort();
-    var shown = ds.slice(-8);
-    return bars(shown.map(function (d) { return d.slice(5); }), shown.map(function (d) { return byDate[d]; }),
-      "Entries added after the initial build, by the date their source was first read: " + shown.map(function (d) { return byDate[d] + " on " + d; }).join(", ") + ".") +
-      '<p class="rn-s">The ' + (shown.length < ds.length ? "latest " + shown.length + " of " + ds.length + " dates" : ds.length + " dates") + ", month and day, " + esc(shown[0].slice(0, 4)) + (shown[0].slice(0, 4) !== shown[shown.length - 1].slice(0, 4) ? " to " + esc(shown[shown.length - 1].slice(0, 4)) : "") + ".</p>";
-  }
-
-  function originHtml(origins) {
-    return bars(["Epoch AI data", "Nightly", "By hand"], [origins["backfill-epoch"], origins["nightly-pipeline"], origins.manual],
-      "Entries by origin: " + origins["backfill-epoch"] + " from Epoch AI data, " + origins["nightly-pipeline"] + " found by nightly detection, " + origins.manual + " recorded by hand.") +
-      '<p class="rn-s">Every entry added after the initial build from Epoch AI\'s data was approved by a person.</p>';
-  }
-
   function newestHtml(D) {
     return '<ul class="rn-list rn-ref">' + D.entries.slice(0, 6).map(function (e) {
       return '<li><a href="' + entryHref(e) + '">' + esc(e.model_name) + '</a><span class="t-m">' + esc(e._orgName) + ", " + esc(e.date) + "</span></li>";
@@ -289,37 +256,59 @@
 
   /* ---------- changes: corrections, retractions, additions ---------- */
 
-  function changesLists(D) {
-    var corrEl = $("#changes-corrections");
-    if (!corrEl) { return; }
-    var all = D.entries;
-    var corrected = all.filter(function (e) { return e.correction_note; });
-    corrEl.innerHTML = corrected.length ? corrected.map(function (e) {
-      return '<div class="corr-item"><p class="corr-h"><span class="corr-tag">Correction</span>' + entryLink(e) + "</p><p>" + esc(e.correction_note) + "</p></div>";
-    }).join("") : "<p>No corrections on record.</p>";
+  /* a long list shows its latest twenty, then twenty more on request */
+  var PAGE = 20;
+  function longList(el, items, none) {
+    if (!items.length) { el.innerHTML = "<p>" + none + "</p>"; return; }
+    el.innerHTML = '<ul class="chg-list">' + items.map(function (h, i) { return "<li" + (i >= PAGE ? " hidden" : "") + ">" + h + "</li>"; }).join("") + "</ul>";
+    var lis = $$("li", el), shown = PAGE;
+    if (lis.length <= shown) { return; }
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn chg-more";
+    function label() { b.textContent = "Show " + Math.min(PAGE, lis.length - shown) + " more"; }
+    label();
+    b.addEventListener("click", function () {
+      var first = lis[shown];
+      lis.slice(shown, shown + PAGE).forEach(function (li) { li.hidden = false; });
+      shown += PAGE;
+      if (shown >= lis.length) { b.remove(); } else { label(); }
+      var a = $("a", first); if (a) { a.focus({ preventScroll: true }); }
+    });
+    el.appendChild(b);
+  }
 
-    var removed = D.meta.removed || [], retracted = all.filter(function (e) { return e._retracted; });
-    $("#changes-retractions").innerHTML = removed.length + retracted.length ? removed.map(function (x) {
-      return '<div class="corr-item"><p class="corr-h"><span class="corr-tag">Retracted</span><a href="' + esc(x.source_url) + '" rel="external">' + esc(x.model_name) + '</a> <span class="num">' + esc(x.removed_on) + "</span></p><p>" + esc(x.reason) + "</p></div>";
-    }).concat(retracted.map(function (e) {
-      return '<div class="corr-item"><p class="corr-h"><span class="corr-tag">Retracted</span>' + entryLink(e) + "</p><p>" + esc(e.retraction_note || "") + "</p></div>";
-    })).join("") : "<p>No entry has been retracted.</p>";
+  function changesLists(D) {
+    if (!$("#changes-corrections")) { return; }
+    var all = D.entries;
+    longList($("#changes-corrections"), all.filter(function (e) { return e.correction_note; }).map(function (e) {
+      return '<p class="chg-h">' + entryLink(e) + "</p><p>" + esc(e.correction_note) + "</p>";
+    }), "No corrections on record.");
+
+    longList($("#changes-retractions"), (D.meta.removed || []).map(function (x) {
+      return '<p class="chg-h"><a href="' + esc(x.source_url) + '" rel="external">' + esc(x.model_name) + "</a>, retracted " + esc(x.removed_on) + "</p><p>" + esc(x.reason) + "</p>";
+    }).concat(all.filter(function (e) { return e._retracted; }).map(function (e) {
+      return '<p class="chg-h">' + entryLink(e) + "</p><p>" + esc(e.retraction_note || "") + "</p>";
+    })), "No entry has been retracted.");
 
     var backfill = all.filter(function (e) { return e.origin === "backfill-epoch"; });
-    var byDate = {};
-    all.forEach(function (e) {
-      if (e.origin === "backfill-epoch") { return; }
-      var d = firstRead(e);
-      (byDate[d] = byDate[d] || []).push(e);
-    });
-    var html = '<ul class="doc-list">';
+    var added = all.filter(function (e) { return e.origin !== "backfill-epoch"; }).map(function (e) { return { e: e, d: firstRead(e) }; });
+    added.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : a.e.date < b.e.date ? 1 : a.e.date > b.e.date ? -1 : 0; });
+    longList($("#changes-added"), added.map(function (x) {
+      return '<p class="chg-add"><span>' + entryLink(x.e) + "</span><span>source first read " + esc(x.d) + "</span></p>";
+    }), "No entry has been added since the initial build.");
     if (backfill.length) {
-      html += "<li><b>Initial build</b>: " + backfill.length + " entries from Epoch AI's dataset, read " + esc(firstRead(backfill[0])) + ".</li>";
+      $("#changes-build").textContent = "The initial build added " + backfill.length + " entries from Epoch AI's dataset, read " + firstRead(backfill[0]) + ".";
     }
-    Object.keys(byDate).sort().reverse().forEach(function (d) {
-      var list = byDate[d].sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-      html += '<li><b class="num">' + esc(d) + "</b>: " + list.map(entryLink).join("; ") + ".</li>";
-    });
-    $("#changes-added").innerHTML = html + "</ul>";
   }
+
+  /* ---------- folded tables ---------- */
+
+  /* a link to a heading inside a closed table opens it */
+  function openFold() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var d = t && t.closest("details.fold");
+    if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+  }
+  openFold();
+  window.addEventListener("hashchange", openFold);
 })();
