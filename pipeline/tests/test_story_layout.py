@@ -163,7 +163,7 @@ def test_text_version_holds_every_view_in_words():
     titles = [h for h, _ in heads]
     # four years of releases, four labs' waits, four years of scores, four
     # labs' climbs, a second benchmark, the pairs, two disclosure notes, the close
-    assert len([t for t in titles if re.match(r"\d{4} &#183; \d+ (releases|so far)$", t)]) == 4
+    assert len([t for t in titles if re.match(r"\d{4}: \d+ (releases|so far)$", t)]) == 4
     assert len([t for t in titles if t.endswith("the wait between releases")]) == 4
     assert len([t for t in titles if t.endswith(": independent GPQA Diamond scores")]) == 4
     assert "A second benchmark" in titles
@@ -187,7 +187,7 @@ def test_every_pair_shows_both_settings():
         cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r)
         assert len(cells) == 6 and cells[4].strip() and cells[5].strip(), cells
     # the chart's pair rows print both settings, flag a difference, and label the gap
-    assert '"Lab: " + p.labSet.words + " / Epoch: " + p.indSet.words + (differ ? " (settings differ)" : "")' in JS
+    assert '"Lab: " + p.labSet.words + ". Epoch: " + p.indSet.words + "." + (differ ? " (settings differ)" : "")' in JS
     assert "var gapT = (gap > 0 ? \"+\" : gap < 0 ? \"\u2212\" : \"\") + Math.abs(gap).toFixed(1);" in JS
     assert '"c-gap"' in JS
 

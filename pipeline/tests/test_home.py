@@ -23,11 +23,10 @@ def test_home_loads_its_script():
 
 
 def test_no_count_is_typed_into_the_page():
-    for id_ in ("hm-n", "hm-labs", "hm-first", "hm-last"):
+    for id_ in ("hm-n", "hm-labs", "hm-first", "hm-day"):
         assert not re.search(r"\d", re.sub(r"<[^>]+>", "", _el(id_))), id_
     for id_ in ("t-card", "t-pair"):
-        num = re.search(r'<span class="hm-tn num">(.*?)</span></span>', _el(id_), re.S).group(1)
-        assert not re.search(r"\d", re.sub(r"<[^>]+>", "", num)), id_
+        assert not re.search(r"\d", re.sub(r"<[^>]+>", "", _el(id_))), id_
 
 
 def test_the_findings_are_counted_from_the_record():
@@ -37,22 +36,26 @@ def test_the_findings_are_counted_from_the_record():
     assert "D.views.tiles.releases_recorded" in JS
 
 
-def test_the_score_line_names_the_setting_difference():
-    """5 of 6 alone reads as "labs inflate scores", which the story declines
-    to claim; the line names how many gaps ran at a higher lab setting."""
-    assert "CR.labSetting(" in JS and "CR.indSetting(" in JS
-    assert "the lab used a higher setting" in JS
+def test_the_score_line_says_only_that_the_sample_is_too_small():
+    """How many times a lab's own score was higher reads as "labs inflate
+    scores", which the story declines to claim. The home page gives the
+    warning without that number, with the count of pairs read from the record."""
+    assert "too few to say whether labs overstate" in JS and "too few to say whether labs overstate" in HTML
+    assert "CR.pairs(D).length" in JS
+    assert "score beat the independent" not in JS and "score beat the independent" not in HTML
 
 
-def test_the_score_line_says_the_sample_is_too_small():
-    """The story says six pairs cannot test whether labs overstate; the home
-    line carries the same warning, with the count read from the record."""
-    assert "too few to say whether labs overstate" in JS
-    assert "P.length < 10" in JS
+def test_a_share_shows_how_many_were_checked():
+    assert '"of " + sc.researched + " checked releases came with a system card' in JS
 
 
 def test_the_home_line_claims_no_more_than_the_scope():
     """Image, video, speech and preview models are out of scope, and entries
-    wait for review, so the page cannot say "every new AI model"."""
+    wait for review, so the page cannot say "every new AI model". The title's
+    pace is true only of twelve labs over the last 365 days, so the line under
+    it says that, at every size."""
     assert "Every new AI model" not in HTML
-    assert "Language and multimodal models from twelve major labs" in HTML
+    assert "The pace at twelve major labs over the past year." in HTML
+    css = (SITE / "css" / "site.css").read_text(encoding="utf-8")
+    assert not re.search(r"\.hm-what \{ display: none", css)
+    assert "Pace on the home page" in (SITE / "methodology.html").read_text(encoding="utf-8")

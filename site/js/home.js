@@ -20,12 +20,11 @@
   function monthLabel(k, partialTo) { return partialTo ? "1 to " + dayName(partialTo) : monthName(k); }
   function lastDayOf(k) { return new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate(); }
 
-  function setTake(id, value, words, title) {
+  function setTake(id, value, words) {
     var li = $("#" + id);
     if (value === null) { li.classList.add("gone"); return; }
-    li.querySelector(".hm-tn").innerHTML = value;
-    if (words) { li.querySelector(".hm-tw").textContent = words; }
-    if (title) { li.title = title; }
+    li.querySelector(".hm-tn").textContent = value;
+    li.querySelector(".hm-tw").textContent = words;
   }
 
   CR.load().then(function (D) {
@@ -51,8 +50,7 @@
 
     var oldest = rel[rel.length - 1];
     $("#hm-first").innerHTML = "<b>" + esc(oldest.model_name) + "</b>, <i>" + dayName(oldest.date) + "</i>";
-    $("#hm-src").textContent = "One line per release. Each band is a lab; its height is that lab's releases so far." +
-      " Source: the Version Control record, updated " + D.asOf + ".";
+    $("#hm-src").textContent = "One line per release. The height of a band is that lab's releases so far. Updated " + D.asOf + ".";
 
     /* ---------- the picture: the running total split into one band per lab ---------- */
     var DAY = 864e5, t0 = Date.parse(months[0].k + "-01"), tNow = Date.parse(D.asOf) + DAY;
@@ -60,7 +58,7 @@
     var marks = rel.slice().reverse().map(function (e) { return { e: e, t: Date.parse(e.date) + DAY / 2 }; });
     var labs = CR.ORG_ORDER.filter(function (o) { return marks.some(function (m) { return m.e.org === o; }); });
     var fig = $("#hm-pulse"), plot = $("#hm-plot"), pic = $("#hm-pic"), read = $("#hm-read"), names = $("#hm-labs");
-    var nEl = $("#hm-n"), nl = $("#hm-nl"), last = $("#hm-last"), intro = document.querySelector(".hm-intro"), open = $("#hm-open");
+    var nEl = $("#hm-n"), nl = $("#hm-nl"), when = $("#hm-when"), intro = document.querySelector(".hm-intro"), open = $("#hm-open");
 
     /* a button per lab, beside its band or in a row under the chart: pointing at
        one lifts it, a press holds it and a second press lets it go. While a lab
@@ -123,7 +121,7 @@
       }
       pic.innerHTML = '<defs><linearGradient id="hm-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hm-g0"/><stop offset="1" class="hm-g1"/></linearGradient></defs>' +
         out + over + '<rect class="hm-veil" id="hm-veil" y="-12" height="' + (H + 12) + '"/><g id="hm-on"></g>' +
-        '<line class="hm-time" id="hm-time"/><circle class="hm-dot" id="hm-dot" r="6"/>';
+        '<line class="hm-time" id="hm-time"/><rect class="hm-dot" id="hm-dot" width="11" height="11"/>';
       $("#hm-years").innerHTML = months.filter(function (m) { return m.k.slice(5) === "01" && X(Date.parse(m.k + "-01")) < W - 44; }).map(function (m) {
         return '<span style="left:' + X(Date.parse(m.k + "-01")).toFixed(1) + 'px">' + m.k.slice(0, 4) + "</span>";
       }).join("");
@@ -150,15 +148,11 @@
       sofar.forEach(function (m) { by[m.e.org]++; });
       nEl.textContent = mine.length.toLocaleString("en-GB");
       nl.textContent = (lab ? CR.ORG_NAMES[lab] + " " : "") + (mine.length === 1 ? "release" : "releases") + (today ? " on record" : " by " + dayName(day(at)));
-      var nw = mine[mine.length - 1];
-      last.innerHTML = nw ? "Newest: <b>" + esc(nw.e.model_name) + "</b>, <i>" + dayName(nw.e.date) + "</i>" : "&nbsp;";
       labs.forEach(function (o) {
         btn[o].lastElementChild.textContent = by[o];
         btn[o].classList.toggle("up", o === up);
         btn[o].setAttribute("aria-pressed", o === held);
       });
-      /* the cue has done its work once someone has moved, or held a lab */
-      if (cur || held) { fig.classList.add("used"); }
       open.hidden = !held;
       if (held) { open.href = "explorer.html?lab=" + held + "&type=release"; open.textContent = "Open in the explorer"; open.setAttribute("aria-label", "Open " + CR.ORG_NAMES[held] + " in the explorer"); }
       /* in the row under the chart, the lifted lab comes into view */
@@ -170,7 +164,13 @@
       var x = X(at), top = H - sofar.length * unit, veil = $("#hm-veil"), tl = $("#hm-time"), dot = $("#hm-dot");
       veil.setAttribute("x", x.toFixed(1)); veil.setAttribute("width", Math.max(0, edge - x + 1).toFixed(1));
       tl.setAttribute("x1", x); tl.setAttribute("x2", x); tl.setAttribute("y1", top); tl.setAttribute("y2", H + 8);
-      dot.setAttribute("cx", x); dot.setAttribute("cy", top);
+      dot.setAttribute("x", x - 5.5); dot.setAttribute("y", top - 5.5);
+      /* the handle at the foot of the line: the day being read. A year it
+         covers gives way, as the day names the year. */
+      $("#hm-day").textContent = dayName(day(at));
+      var ww = when.offsetWidth, wl = Math.max(4, Math.min(W - ww - 4, x - ww / 2));
+      when.style.left = wl.toFixed(1) + "px";
+      Array.prototype.forEach.call($("#hm-years").children, function (s) { var l = s.offsetLeft; s.style.visibility = l < wl + ww + 6 && l + s.offsetWidth > wl - 6 ? "hidden" : ""; });
       $("#hm-on").innerHTML = cur ? rect(cur.x - 1.5, cur.y, 3, cur.h, "hm-hot") : "";
       fig.classList.toggle("reading", !!cur);
       var l = marks.filter(inLab(held)), said = nEl.textContent + " " + nl.textContent;
@@ -201,7 +201,7 @@
       var w = read.offsetWidth, h = read.offsetHeight, best = null, cost = 1e9, max = (wide ? edge : W) - w - 12;
       var tries = [[x - w - 14, 0], [x + 14, 30], [x - w / 2, 60]];
       for (var s = 12; across && s <= max; s += 8) { tries.push([s, 90 + Math.abs(s + w / 2 - x)]); }
-      var off = words.concat(firstAt, [{ l: x - 8, t: top - 8, r: x + 8, b: top + 8 }], wide ? [] : textBoxes([nEl, nl, last].concat(held ? [open] : [])));
+      var off = words.concat(firstAt, [{ l: x - 8, t: top - 8, r: x + 8, b: top + 8 }], wide ? [] : textBoxes([nEl, nl].concat(held ? [open] : [])));
       tries.forEach(function (c) {
         var l = Math.max(12, Math.min(max, c[0]));
         for (var y = 4; y <= H - h - 4; y += 6) {
@@ -240,7 +240,7 @@
     function rest() {
       if (resting) { return; }
       unsettle();
-      fig.classList.remove("opening"); cur = null; over = null; resting = true;
+      fig.classList.remove("opening"); cur = null; over = null; resting = true; parked = false;
       glide(tNow, 350, function () { resting = false; });
     }
     /* back to today where a moment or a lab is being read */
@@ -301,7 +301,25 @@
       if (touch) { if (v.hit && v.hit === cur) { go(v.hit); } else { set(v.t, v.m, v.o); } return; }
       if (v.hit) { go(v.hit); } else { hold(v.band === held ? null : v.band); }
     });
-    document.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse" && !plot.contains(ev.target) && reading()) { rest(); } });
+    document.addEventListener("pointerdown", function (ev) { if ((parked || ev.pointerType !== "mouse") && !plot.contains(ev.target) && !when.contains(ev.target) && reading()) { rest(); } });
+
+    /* the handle: a drag moves the line and leaves it where it is let go,
+       until something else on the page is pressed or the pointer enters the chart */
+    var grip = null, parked = false;
+    when.addEventListener("pointerdown", function (ev) {
+      if (ev.button) { return; }
+      grip = ev.clientX - plot.getBoundingClientRect().left - X(at);
+      when.setPointerCapture(ev.pointerId); ev.preventDefault();
+    });
+    when.addEventListener("pointermove", function (ev) {
+      if (grip === null) { return; }
+      var x = ev.clientX - plot.getBoundingClientRect().left - grip, m = null;
+      var t = Math.max(marks[0].t, Math.min(tNow, t0 + (tNow - t0) * x / edge));
+      marks.filter(inLab(held)).forEach(function (k) { if (k.t <= t) { m = k; } });
+      parked = t < tNow;
+      set(t, parked ? m : null, null);
+    });
+    ["pointerup", "pointercancel"].forEach(function (n) { when.addEventListener(n, function () { grip = null; }); });
 
     /* labs */
     /* letting go of a lab lets go of its count too, though the pointer is still there */
@@ -356,28 +374,17 @@
     var sc = CR.discCounts(rel, "system_card");
     console.assert(Math.abs(sc.share - D.views.tiles.share_with_system_card) < 0.005, "system card share matches the derived tile");
     if (sc.researched) {
-      setTake("t-card", Math.round(100 * sc.share) + "%", null,
-        sc.disclosed + " of " + sc.researched + " checked releases.");
+      setTake("t-card", Math.round(100 * sc.share) + "%",
+        "of " + sc.researched + " checked releases came with a system card, the lab's safety report");
     } else { setTake("t-card", null); }
 
-    /* the lab's score and Epoch's score on the same entry and benchmark; a
-       gap where the lab ran a higher reasoning setting is named, as the story
-       names it, so the line cannot read as "labs inflate scores" */
-    var LEVEL = { low: 0, medium: 1, high: 2, xhigh: 3, max: 4 };
-    var P = CR.pairs(D), aboveP = P.filter(function (p) { return p.lab.value > p.ind.value; });
-    var higher = aboveP.filter(function (p) {
-      var l = CR.labSetting(p.lab.configuration).lvl, i = CR.indSetting(p.ind.configuration).lvl;
-      return l !== null && i !== null && LEVEL[l] > LEVEL[i];
-    }).length;
-    if (P.length) {
-      setTake("t-pair", aboveP.length + '<span class="hm-of"> of </span>' + P.length,
-        "times a lab's own score beat the independent score" +
-          (higher ? "; in " + higher + " the lab used a higher setting" : "") + "." +
-          /* the story says the same: this few pairs cannot test the claim */
-          (P.length < 10 ? " " + ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][P.length] +
-            (P.length === 1 ? " pair is" : " pairs are") + " too few to say whether labs overstate." : ""),
-        P.map(function (p) { return p.e.model_name + ", " + CR.BENCH[p.bench] + ": lab " + p.lab.value + ", independent " + p.ind.value; }).join(". ") + ".");
-    } else { setTake("t-pair", null); }
+    /* how often the lab's own number was the higher one is on the
+       overview; here, only that so few pairs cannot test the claim */
+    var nP = CR.pairs(D).length, N = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][nP];
+    if (N) {
+      $("#t-pair .hm-tw").textContent = "A lab's own score can be compared with an independent score only " +
+        (nP === 1 ? "once. One pair is" : N + " times. " + N.charAt(0).toUpperCase() + N.slice(1) + " pairs are") + " too few to say whether labs overstate.";
+    } else { $("#t-pair").classList.add("gone"); }
   }).catch(function (err) {
     $("#hm-fail").textContent = "The record could not be loaded in this session (" + (err && err.message ? err.message : "unknown error") + "). Reloading the page retries.";
     $("#hm-fail").hidden = false;

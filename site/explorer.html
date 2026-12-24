@@ -33,6 +33,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="Version Control, home"><svg class="mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="4" height="4" rx="1" class="m0"/><rect x="7" y="1" width="4" height="4" rx="1" class="m2"/><rect x="13" y="1" width="4" height="4" rx="1" class="m0"/><rect x="1" y="7" width="4" height="4" rx="1" class="m1"/><rect x="7" y="7" width="4" height="4" rx="1" class="m3"/><rect x="13" y="7" width="4" height="4" rx="1" class="m2"/><rect x="1" y="13" width="4" height="4" rx="1" class="m0"/><rect x="7" y="13" width="4" height="4" rx="1" class="m1"/><rect x="13" y="13" width="4" height="4" rx="1" class="m4"/></svg><span class="brand-name">Version Control</span></a>
+  <a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>
   <nav class="topnav" aria-label="Sections">
     <a href="overview.html">Overview</a>
     <a href="story.html">Story</a>
@@ -42,9 +43,7 @@
     <a href="about.html">About</a>
   </nav>
   <div class="topact">
-    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views (Ctrl K)"><span>Search models, labs, views</span><kbd><span class="kmod">Ctrl</span> K</kbd></button>
-    <a class="btn btn-cmp" href="overview.html?compare=openai,anthropic" data-open-compare aria-haspopup="dialog">Compare <kbd>c</kbd></a>
-    <button type="button" class="btn btn-theme" data-theme-toggle aria-pressed="false"><span class="sr">Theme: </span><span class="tt-word">Dark</span></button>
+    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views">Search<span class="search-more">&nbsp;models, labs, views</span></button>
     <button type="button" class="btn btn-icon btn-help" data-open-help aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
   </div>
 </header>
@@ -53,7 +52,7 @@
   <div class="titlerow">
     <div class="title-text">
       <h1>Explorer</h1>
-      <p class="subline" id="ex-sub">Every entry in the record, with its sources.</p>
+      <p class="subline">Every release and revision on record, with its sources.</p>
     </div>
     <div class="ex-right">
       <p class="fresh" id="ex-count" aria-live="polite"><span class="sk sk-line" style="width:160px"></span></p>
@@ -61,13 +60,17 @@
     </div>
   </div>
 
-  <div class="ex-toolbar filterbar" role="group" aria-label="Search and date range">
-    <label class="ex-search"><span class="sr">Search all entries by name, variant or lab</span><input type="search" id="x-q" placeholder="Search names, variants, labs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">f</kbd></label>
-    <div class="range-in"><label for="x-from">From</label><input type="date" id="x-from" min="2022-11-30"><label for="x-to">to</label><input type="date" id="x-to" min="2022-11-30"></div>
+  <div class="ex-toolbar filterbar" role="group" aria-label="Search and filters">
+    <label class="ex-search"><span class="sr">Search all entries by name, variant or lab</span><input type="search" id="x-q" placeholder="Search names, variants, labs" autocomplete="off" spellcheck="false"></label>
     <button type="button" class="btn x-filters" id="x-filters-btn" aria-haspopup="dialog">Filters</button>
-    <div class="fb-end">
+    <button type="button" class="btn x-more" id="x-more" aria-expanded="false" aria-controls="x-dates">More filters</button>
+    <div class="fb-end" id="x-acts">
       <button type="button" class="btn btn-quiet" id="x-clear" hidden>Clear filters</button>
       <button type="button" class="btn" id="x-copy">Copy link to this view</button>
+    </div>
+    <div class="filters-2" id="x-dates" hidden>
+      <label class="fl" for="x-from">From</label><input type="date" id="x-from" min="2022-11-30">
+      <label class="fl" for="x-to">To</label><input type="date" id="x-to" min="2022-11-30">
     </div>
   </div>
 
@@ -76,6 +79,7 @@
       <div class="grid-scroll" id="grid-scroll">
         <table class="grid" id="grid" aria-label="Every entry in the record. Each column header sorts; the row under it filters."></table>
       </div>
+      <div id="mlist-top"></div>
       <ul class="mlist" id="mlist" aria-label="Entries"></ul>
     </section>
     <aside class="inspector panel" id="inspector" aria-label="Entry inspector" hidden></aside>
@@ -96,6 +100,7 @@
       <a href="changes.html">Changes and corrections</a>
       <a href="https://github.com/wrobinson127/versioncontrol/issues/new" rel="external">Report an error</a>
       <a href="https://github.com/wrobinson127/versioncontrol" rel="external">Source on GitHub</a>
+      <button type="button" class="foot-theme" data-theme-toggle>Switch theme</button>
     </nav>
     <p class="foot-stamp" id="foot-update">Last successful update loads with the dataset.</p>
   </div>

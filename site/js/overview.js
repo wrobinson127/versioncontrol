@@ -1,14 +1,14 @@
-/* The overview. Every panel reads one shared selection (a date
-   range, labs, a country) and redraws from the record when it changes:
-   brush the release grid and the measures, the feed, the lab panels, the
-   scores, the pairs, the disclosure squares and the availability bars all
-   follow. */
+/* The overview: one chart, release weeks by lab, with the other charts in a
+   list under it, one open at a time. Every chart reads one shared selection
+   (a date range, labs, a country) and redraws from the record when it
+   changes. The selection and the open chart live in the address. */
 
 (function () {
   "use strict";
   var CR = window.CR, esc = CR.esc, $ = CR.$, $$ = CR.$$;
   var D = null;
-  var S = { from: null, to: null, labs: [], country: "", bench: "gpqa-diamond" };
+  var S = { from: null, to: null, labs: [], country: "", bench: "gpqa-diamond", view: "" };
+  var VIEWS = ["newest", "labs", "waits", "scores", "pairs", "disclosure", "access"];
 
   /* ---------- state and URL ---------- */
 
@@ -21,21 +21,24 @@
     var c = p.get("country") || "";
     S.country = Object.keys(CR.ORG_COUNTRY).some(function (k) { return CR.ORG_COUNTRY[k] === c; }) ? c : "";
     S.bench = p.get("bench") === "swe-bench-verified" ? "swe-bench-verified" : "gpqa-diamond";
+    /* a link that names a benchmark was made while reading the scores */
+    var v = p.get("view") || (p.get("bench") ? "scores" : "");
+    S.view = VIEWS.indexOf(v) >= 0 ? v : "";
   }
-  function query(extra) {
+  function query() {
     var p = new URLSearchParams();
     if (S.from) { p.set("from", S.from); }
     if (S.to) { p.set("to", S.to); }
     if (S.labs.length) { p.set("labs", S.labs.join(",")); }
     if (S.country) { p.set("country", S.country); }
     if (S.bench !== "gpqa-diamond") { p.set("bench", S.bench); }
-    if (extra) { Object.keys(extra).forEach(function (k) { p.set(k, extra[k]); }); }
+    if (S.view) { p.set("view", S.view); }
     var cmpOpen = CR.compareParam();
     if (cmpOpen) { p.set("compare", cmpOpen); }
     return p.toString();
   }
-  function writeUrl(extra) {
-    var q = query(extra);
+  function writeUrl() {
+    var q = query();
     history.replaceState(null, "", location.pathname + (q ? "?" + q : ""));
   }
   function filtered() { return !!(S.from || S.to || S.labs.length || S.country); }
@@ -80,32 +83,40 @@
   /* ---------- svg helpers ---------- */
 
   var svgOpen = CR.svgOpen;
-  function ticks(max, n) {
-    var steps = [1, 2, 5, 10, 20, 25, 50, 100, 200];
-    for (var i = 0; i < steps.length; i++) { if (max / steps[i] <= n) { var s = steps[i]; var out = []; for (var v = 0; v <= max + s * 0.999; v += s) { out.push(v); } return out; } }
-    return [0, max];
-  }
-
-  /* ---------- title row and filter bar ---------- */
-
-  function renderTitle() {
-    var m = D.meta;
-    $("#scope-line").innerHTML = m.entry_count + " entries from twelve tracked labs, <span class=\"nw\">" + m.first_date + "</span> to <span class=\"nw\">" + m.last_date +
-      "</span>: " + m.releases + " releases and " + m.revisions + " revisions.";
-    $("#fresh").innerHTML = 'Record updated <time datetime="' + esc(m.last_successful_update) + '">' + esc(m.last_successful_update) + "</time>";
-  }
+  /* ---------- filter bar ---------- */
 
   var PRESETS = [];
-  function buildPresets() {
-    var y = +D.asOf.slice(0, 4);
+  /* The year buttons need only today's year, so they stand before the data
+     arrives and nothing beside them moves. In early January the record's own
+     year can still be last year's: they are drawn once more if it is. */
+  function drawPresets(asOf) {
+    var y = +asOf.slice(0, 4);
     PRESETS = [{ k: "all", label: "All", from: null, to: null }];
     for (var yr = 2023; yr <= y; yr++) {
       PRESETS.push({ k: String(yr), label: yr === y ? yr + " so far" : String(yr), from: yr + "-01-01", to: yr === y ? null : yr + "-12-31" });
     }
-    PRESETS.push({ k: "90", label: "Last 90 days", from: CR.dateOf(D.asOfDay - 89), to: null });
-    $("#presets").innerHTML = PRESETS.map(function (p) {
+    PRESETS.push({ k: "90", label: "Last 90 days", from: CR.dateOf(CR.dayNum(asOf) - 89), to: null });
+    var h = PRESETS.map(function (p) {
       return '<button type="button" role="radio" aria-checked="false" data-k="' + p.k + '">' + esc(p.label) + "</button>";
     }).join("");
+    if ($("#presets").innerHTML !== h) { $("#presets").innerHTML = h; }
+    markPreset();
+  }
+  function markPreset() {
+    var active = null;
+    PRESETS.forEach(function (p) { if (p.from === S.from && p.to === S.to) { active = p.k; } });
+    $$("button", $("#presets")).forEach(function (b) {
+      var on = b.getAttribute("data-k") === active;
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.tabIndex = on || (!active && b.getAttribute("data-k") === "all") ? 0 : -1;
+    });
+    return active;
+  }
+  function moreFilters(open) {
+    $("#filters-2").hidden = !open;
+    $("#more-filters").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function wireFilters() {
     $("#presets").addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) { return; }
       var p = PRESETS.filter(function (x) { return x.k === b.getAttribute("data-k"); })[0];
@@ -127,28 +138,17 @@
     fi.addEventListener("change", function () { set({ from: CR.validDate(fi.value) ? fi.value : null }); });
     ti.addEventListener("change", function () { set({ to: CR.validDate(ti.value) ? ti.value : null }); });
     $("#clear-all").addEventListener("click", clearAll);
-    $("#more-filters").addEventListener("click", function () {
-      var fb = $(".filterbar"), open = !fb.classList.contains("open");
-      fb.classList.toggle("open", open);
-      this.setAttribute("aria-expanded", open ? "true" : "false");
-      this.textContent = open ? "Fewer filters" : "More filters";
-    });
+    $("#more-filters").addEventListener("click", function () { moreFilters($("#filters-2").hidden); });
   }
 
   function renderFilterbar() {
-    var active = null;
-    PRESETS.forEach(function (p) { if (p.from === S.from && p.to === S.to) { active = p.k; } });
-    $$("button", $("#presets")).forEach(function (b) {
-      var on = b.getAttribute("data-k") === active;
-      b.setAttribute("aria-checked", on ? "true" : "false");
-      b.tabIndex = on || (!active && b.getAttribute("data-k") === "all") ? 0 : -1;
-    });
+    /* the button counts the filters set behind it; opening the row by itself
+       would push the chart down under the pointer that just selected a range */
+    var set2 = (markPreset() === null ? 1 : 0) + (S.country ? 1 : 0);
+    $("#more-filters").textContent = "More filters" + (set2 ? " (" + set2 + ")" : "");
     $("#f-from").value = S.from || "";
     $("#f-to").value = S.to || "";
     $("#f-country").value = S.country;
-    $("#labchips").innerHTML = S.labs.map(function (o) {
-      return '<button type="button" class="chip" data-org="' + o + '" aria-label="Remove ' + esc(CR.ORG_NAMES[o]) + ' from the filter">' + esc(CR.ORG_NAMES[o]) + '<span aria-hidden="true">×</span></button>';
-    }).join("");
     $("#clear-all").hidden = !filtered();
     var p = new URLSearchParams();
     if (S.from) { p.set("from", S.from); }
@@ -159,138 +159,6 @@
     $("#to-explorer").href = "explorer.html" + (q ? "?" + q : "");
     var n = D.entries.filter(inView).length;
     $("#to-explorer").textContent = filtered() ? "Open " + n + " in explorer" : "Open in explorer";
-  }
-
-  /* ---------- measures ---------- */
-
-  function sparkBars(vals, hi, w, h) {
-    var n = vals.length, max = Math.max.apply(null, vals) || 1, bw = w / n;
-    var s = svgOpen(w, h, "spark");
-    vals.forEach(function (v, i) {
-      if (!v) { return; }
-      var bh = Math.max(1.5, (h - 2) * v / max);
-      s += '<rect x="' + (i * bw + 0.5).toFixed(1) + '" y="' + (h - bh).toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + bh.toFixed(1) + '" class="' + (hi[i] ? "sp-on" : "sp-off") + '"/>';
-    });
-    s += '<line x1="0" x2="' + w + '" y1="' + (h - 0.5) + '" y2="' + (h - 0.5) + '" class="sp-base"/>';
-    return s + "</svg>";
-  }
-  function sparkLine(pts, x0, x1, ymax, w, h, hiFrom, hiTo) {
-    if (!pts.length) { return ""; }
-    var sx = function (d) { return 2 + (w - 4) * (d - x0) / ((x1 - x0) || 1); };
-    var sy = function (v) { return 3 + (h - 6) * (1 - Math.min(v, ymax) / ymax); };
-    var dAll = "", dOn = "";
-    pts.forEach(function (p, i) {
-      dAll += (i ? "L" : "M") + sx(p.x).toFixed(1) + " " + sy(p.y).toFixed(1);
-    });
-    var on = pts.filter(function (p) { return (hiFrom == null || p.x >= hiFrom) && (hiTo == null || p.x <= hiTo); });
-    on.forEach(function (p, i) { dOn += (i ? "L" : "M") + sx(p.x).toFixed(1) + " " + sy(p.y).toFixed(1); });
-    var last = on.length ? on[on.length - 1] : pts[pts.length - 1];
-    return svgOpen(w, h, "spark") + '<path d="' + dAll + '" class="sp-line-off"/>' + (dOn ? '<path d="' + dOn + '" class="sp-line"/>' : "") +
-      '<circle cx="' + sx(last.x).toFixed(1) + '" cy="' + sy(last.y).toFixed(1) + '" r="2.5" class="sp-dot"/></svg>';
-  }
-
-  function kpi(id, label, valueHtml, sub, spark) {
-    var el = $("#" + id);
-    $(".k-l", el).textContent = label;
-    $(".k-v", el).innerHTML = valueHtml;
-    $(".k-s", el).innerHTML = sub;
-    $(".k-spark", el).innerHTML = spark || "";
-  }
-
-  function renderKpis() {
-    var view = D.entries.filter(inView), rel = view.filter(function (e) { return e._rel; });
-    var y = D.asOf.slice(0, 4), py = String(+y - 1);
-    var f = filtered();
-    var w = Math.max(120, Math.min(260, ($("#k1 .k-spark").clientWidth || 220)));
-    var sh = 28;
-
-    /* monthly releases across the record */
-    var m0 = D.meta.first_date.slice(0, 7), months = [], mi = {};
-    for (var yy = +m0.slice(0, 4), mm = +m0.slice(5, 7); ; mm++) {
-      if (mm > 12) { mm = 1; yy++; }
-      var key = yy + "-" + (mm < 10 ? "0" : "") + mm;
-      if (key > D.asOf.slice(0, 7)) { break; }
-      mi[key] = months.length; months.push(key);
-    }
-    var mv = months.map(function () { return 0; });
-    D.releases.forEach(function (e) { if (labIn(e.org)) { mv[mi[e.date.slice(0, 7)]]++; } });
-    var hi = months.map(function (k) {
-      if (!f) { return k.slice(0, 4) === y; }
-      var a = k + "-01", b = k + "-31";
-      return !(S.from && b < S.from) && !(S.to && a > S.to);
-    });
-
-    if (!f) {
-      var cut = py + D.asOf.slice(4);
-      var nY = D.releases.filter(function (e) { return e._year === y && e.date <= D.asOf; }).length;
-      var nP = D.releases.filter(function (e) { return e._year === py && e.date <= cut; }).length;
-      kpi("k1", "Releases in " + y + " so far", '<span class="num">' + nY + "</span>",
-        '<span class="num">' + nP + "</span> by the same date in " + py + ". Revisions are counted apart.", sparkBars(mv, hi, w, sh));
-    } else {
-      var nrev = view.length - rel.length;
-      kpi("k1", "Releases in view", '<span class="num">' + rel.length + "</span>",
-        "of " + D.releases.length + " releases on record" + (nrev ? ", plus " + CR.plural(nrev, "revision") : "") + ".", sparkBars(mv, hi, w, sh));
-    }
-
-    /* median gap */
-    if (!f) {
-      var yr = D.releases.filter(function (e) { return e._year === y; });
-      var g = CR.median(CR.pooledGaps(yr));
-      console.assert(g === D.views.tiles.median_gap_days_this_year, "median gap this year matches the derived tile");
-      var mg = D.views.cadence.median_gap.map(function (p) { return { x: CR.dayNum(p.date), y: p.days }; });
-      kpi("k2", "Median days between releases, " + y, '<span class="num">' + days(g) + '</span><span class="unit">days</span>',
-        "All twelve labs pooled; same-day releases count as 0. Line: the 365-day median since 2023.",
-        sparkLine(mg, mg[0].x, D.asOfDay, Math.max.apply(null, mg.map(function (p) { return p.y; })), w, sh));
-    } else {
-      var gv = CR.median(CR.pooledGaps(rel));
-      /* the same rule as the published series, applied to the releases in view */
-      var sorted = D.releases.filter(function (e) { return labIn(e.org); }).sort(function (a, b) { return a._day - b._day; });
-      var roll = [];
-      for (var i = 1; i < sorted.length; i++) {
-        var gaps = [];
-        for (var j = i; j >= 1 && sorted[i]._day - sorted[j]._day <= 365; j--) {
-          if (sorted[j]._year === sorted[j - 1]._year) { gaps.push(sorted[j]._day - sorted[j - 1]._day); }
-        }
-        if (gaps.length) { roll.push({ x: sorted[i]._day, y: CR.median(gaps) }); }
-      }
-      var fromD = S.from ? CR.dayNum(S.from) : null, toD = S.to ? CR.dayNum(S.to) : null;
-      kpi("k2", "Median days between releases in view", gv == null ? '<span class="num dash">-</span>' : '<span class="num">' + days(gv) + '</span><span class="unit">days</span>',
-        gv == null ? "Fewer than two releases in view." : "Pooled across " + CR.plural(rel.length, "release") + "; same-day releases count as 0.",
-        roll.length ? sparkLine(roll, roll[0].x, D.asOfDay, Math.max.apply(null, roll.map(function (p) { return p.y; })), w, sh, fromD, toD) : "");
-    }
-
-    /* system card share, researched only */
-    var sc = CR.discCounts(f ? rel : D.releases, "system_card");
-    var years = ["2022", "2023", "2024", "2025", "2026"].filter(function (yy) { return yy <= y; });
-    var pts = [];
-    years.forEach(function (yy) {
-      var c = CR.discCounts(D.releases.filter(function (e) { return e._year === yy && labIn(e.org); }), "system_card");
-      if (c.researched) { pts.push({ x: +yy, y: 100 * c.share }); }
-    });
-    var label3 = f ? "Checked releases in view with a system card" : "Checked releases with a system card";
-    if (!f) { console.assert(Math.abs(sc.share - D.views.tiles.share_with_system_card) < 0.001, "system card share matches the derived tile"); }
-    kpi("k3", label3, sc.researched ? '<span class="num">' + Math.round(100 * sc.share) + '</span><span class="unit">%</span>' : '<span class="num dash">-</span>',
-      sc.researched ? '<span class="num">' + sc.disclosed + "</span> of " + sc.researched + " checked" + (sc.not_researched ? "; " + sc.not_researched + " not yet checked." : ".")
-        : "None of the " + CR.plural(sc.not_researched, "release") + " in view has been checked for a system card.",
-      pts.length > 1 ? sparkLine(pts, pts[0].x, pts[pts.length - 1].x, 100, w, sh) : "");
-
-    /* open weights: this year's share of releases against last year's, for
-       the labs in view; the line is the share year by year */
-    var owYears = ["2023", "2024", "2025", "2026"].filter(function (yy) { return yy <= y; }), owPts = [], ow = {};
-    owYears.forEach(function (yy) {
-      var list = D.releases.filter(function (e) { return e._year === yy && labIn(e.org); });
-      var k = list.filter(function (e) { return e.availability_class === "open_weights"; }).length;
-      ow[yy] = { k: k, n: list.length };
-      if (list.length) { owPts.push({ x: +yy, y: 100 * k / list.length }); }
-    });
-    var cur = ow[y] || { k: 0, n: 0 }, prev = ow[py] || { k: 0, n: 0 };
-    var labs4 = S.labs.length ? (S.labs.length === 1 ? CR.ORG_NAMES[S.labs[0]] : CR.plural(S.labs.length, "lab")) + ", " : (S.country ? S.country + ", " : "");
-    kpi("k4", "Open-weights share of releases, " + labs4 + y,
-      cur.n ? '<span class="num">' + CR.pct(cur.k, cur.n) + '</span><span class="unit">%</span>' : '<span class="num dash">-</span>',
-      (cur.n ? '<span class="num">' + cur.k + "</span> of " + cur.n + " so far. " : "No release this year. ") +
-        (prev.n ? py + ": " + CR.pct(prev.k, prev.n) + "% (" + prev.k + " of " + prev.n + ")." : py + ": no releases."),
-      owPts.length > 1 ? sparkLine(owPts, owPts[0].x, owPts[owPts.length - 1].x, 100, w, sh) + '<span class="sr">Open-weights share by year: ' +
-        owYears.filter(function (yy) { return ow[yy].n; }).map(function (yy) { return yy + " " + CR.pct(ow[yy].k, ow[yy].n) + "%"; }).join(", ") + ".</span>" : "");
   }
 
   /* ---------- the release grid ---------- */
@@ -337,7 +205,7 @@
     var labW = mobile ? 92 : 128, cntW = mobile ? 30 : 44;
     var plotW = Math.max(200, total - labW - cntW);
     var B = heatBins(plotW);
-    var RH = 24, TH = mobile ? 34 : 48, GAP = 8, AX = 22;
+    var RH = mobile ? 26 : 32, TH = mobile ? 40 : 64, GAP = 8, AX = 22; /* .heat in site.css keeps this height free */
     var rows = CR.ORG_ORDER;
     var bw = plotW / B.bins.length;
     H = { bins: B.bins, unit: B.unit, bw: bw, RH: RH, TH: TH, GAP: GAP, plotW: plotW, rows: rows, y0: TH + GAP, height: TH + GAP + rows.length * RH + AX };
@@ -372,7 +240,7 @@
       s += '<rect x="' + (i * bw).toFixed(2) + '" y="' + (TH - bh).toFixed(1) + '" width="' + cw.toFixed(2) + '" height="' + bh.toFixed(1) + '"/>';
     });
     s += '</g><line x1="0" x2="' + plotW + '" y1="' + (TH + 0.5) + '" y2="' + (TH + 0.5) + '" class="h-base"/>';
-    s += '<text x="' + (plotW - 2) + '" y="10" text-anchor="end" class="h-axis h-max">' + aggMax + " a " + B.unit + "</text>";
+    s += '<text x="' + (plotW - 2) + '" y="10" text-anchor="end" class="h-axis h-max">Tallest bar: ' + CR.plural(aggMax, "release") + " in a " + B.unit + "</text>";
     /* one row per lab */
     rows.forEach(function (o, r) {
       var y = H.y0 + r * RH;
@@ -411,7 +279,6 @@
       '<div class="heat-counts" aria-hidden="true">' + counts + "</div></div>";
     /* the title names the grid's own unit: weeks on a wide screen, months where the grid shows months */
     $("#h-cadence").textContent = "Release " + B.unit + "s by lab";
-    $("#cad-meta").textContent = "";
     $("#cad-legend").innerHTML = heatLegend();
     wireHeat();
     paintSelection();
@@ -505,12 +372,8 @@
   }
   function hideCursor() {
     var svg = $("#heat .heat-svg"); if (svg) { svg.classList.remove("cur-on"); }
-    linkFeed([]);
     $$(".lab.hl-on").forEach(function (c) { c.classList.remove("hl-on"); });
     $$(".hl.hover").forEach(function (c) { c.classList.remove("hover"); });
-  }
-  function linkFeed(ids) {
-    $$("#feed-list .fr").forEach(function (a) { a.classList.toggle("hl-on", ids.indexOf(a.getAttribute("data-id")) >= 0); });
   }
   function linkLab(org) {
     $$(".lab").forEach(function (c) { c.classList.toggle("hl-on", c.getAttribute("data-org") === org); });
@@ -585,8 +448,6 @@
       p = snap(p);
       showCursor(p.row, p.bi);
       var org = p.row >= 0 ? H.rows[p.row] : null;
-      var list = cellEntries(org, p.bi);
-      linkFeed(list.map(function (e) { return e.id; }));
       linkLab(org);
       CR.tip(tipForCell(org, p.bi), ev.clientX, ev.clientY);
     });
@@ -637,8 +498,6 @@
     showCursor(cursor.r, cursor.i);
     var svg = $("#heat .heat-svg"), r = svg.getBoundingClientRect();
     var org = cursor.r >= 0 ? H.rows[cursor.r] : null;
-    var list = cellEntries(org, cursor.i);
-    linkFeed(list.map(function (e) { return e.id; }));
     linkLab(org);
     var x = r.left + (cursor.i + 0.5) * H.bw, y = r.top + (cursor.r < 0 ? H.TH / 2 : H.y0 + (cursor.r + 0.5) * H.RH);
     CR.tip(tipForCell(org, cursor.i), x, y);
@@ -679,75 +538,21 @@
     $("#cad-table").innerHTML = h + "</tbody></table>";
   }
 
-  /* ---------- feed ---------- */
+  /* ---------- newest entries ---------- */
 
+  var NEWEST = 10;
   function renderFeed() {
     var list = D.entries.filter(inView);
-    $("#h-feed").textContent = filtered() ? "In view, newest first" : "Newest on record";
-    $("#feed-meta").textContent = filtered() ? CR.plural(list.length, "entry", "entries") + " match." : "";
-    var shown = list.slice(0, 80);
-    var h = shown.map(function (e) {
-      var tags = "";
-      var sc = e._score[S.bench] || e._score["gpqa-diamond"] || e._score["swe-bench-verified"];
-      if (sc) {
-        var b = sc.INDEPENDENT || sc.LAB_REPORTED;
-        tags += '<span class="fr-sc">' + CR.provGlyph(b.provenance.source_class, 8) + '<span class="num">' + b.value + "</span></span>";
-      }
-      return '<li><a class="fr" href="explorer.html?id=' + encodeURIComponent(e.id) + '" data-id="' + esc(e.id) + '" data-org="' + e.org + '">' +
-        '<time class="num" datetime="' + e.date + '">' + e.date + "</time>" +
-        '<span class="fr-name">' + esc(e.model_name) + "</span>" +
-        '<span class="fr-lab">' + esc(e._orgName) + "</span>" + (e._rel || !D.byId[e.predecessor] ? "" : '<span class="fr-rev" title="' + esc(CR.REVISION_GLOSS) + '">revision of ' + esc(D.byId[e.predecessor].model_name) + "</span>") + (tags ? '<span class="fr-tags">' + tags + "</span>" : "") + "</a></li>";
+    var h = list.slice(0, NEWEST).map(function (e) {
+      var pred = !e._rel && D.byId[e.predecessor];
+      return '<li><a class="fr" href="explorer.html?id=' + encodeURIComponent(e.id) + '">' +
+        '<span class="fr-name">' + esc(e.model_name) + (pred ? '<span class="fr-rev" title="' + esc(CR.REVISION_GLOSS) + '">revision of ' + esc(pred.model_name) + "</span>" : "") + "</span>" +
+        '<span class="fr-lab">' + esc(e._orgName) + "</span>" +
+        '<time datetime="' + e.date + '">' + e.date + "</time></a></li>";
     }).join("");
-    if (list.length > shown.length) {
-      h += '<li class="fr-more"><a href="' + esc($("#to-explorer").getAttribute("href")) + '">' + (list.length - shown.length) + " more in the explorer</a></li>";
-    }
+    if (list.length > NEWEST) { h += '<li class="fr-more"><a href="' + esc($("#to-explorer").getAttribute("href")) + '">See all ' + list.length + " in the explorer</a></li>"; }
     if (!list.length) { h = '<li class="empty">No entries match this view. <button type="button" class="link-btn" data-clear>Clear filters</button></li>'; }
     $("#feed-list").innerHTML = h;
-    rovingFeed(null);
-    feedCue();
-  }
-  function feedCue() {
-    var fl = $("#feed-list");
-    fl.classList.toggle("more-below", fl.scrollHeight - fl.scrollTop - fl.clientHeight > 4);
-  }
-  /* The feed is one tab stop: the arrow keys move inside it (a roving
-     tabindex), so the keyboard path from the grid to the lab panels stays
-     short. */
-  var feedAt = null;
-  function feedItems() { return $$("#feed-list .fr, #feed-list .fr-more a"); }
-  function rovingFeed(focusIt) {
-    var items = feedItems();
-    if (!items.length) { return; }
-    var i = 0;
-    items.forEach(function (a, k) { if (feedAt && a.getAttribute("data-id") === feedAt) { i = k; } });
-    if (focusIt != null) { i = Math.max(0, Math.min(items.length - 1, focusIt)); }
-    items.forEach(function (a, k) { a.tabIndex = k === i ? 0 : -1; });
-    feedAt = items[i].getAttribute("data-id");
-    if (focusIt != null) { items[i].focus(); items[i].scrollIntoView({ block: "nearest" }); }
-  }
-  function wireFeed() {
-    var fl = $("#feed-list");
-    fl.addEventListener("mouseover", function (ev) {
-      var a = ev.target.closest(".fr"); if (!a || !H) { return; }
-      var e = D.byId[a.getAttribute("data-id")];
-      var r = H.rows.indexOf(e.org), bi = binIndex(e._day);
-      showCursor(r, bi); linkLab(e.org);
-      $$(".fr", fl).forEach(function (x) { x.classList.toggle("hl-on", x === a); });
-    });
-    fl.addEventListener("focusin", function (ev) { var a = ev.target.closest(".fr"); if (a) { a.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); } });
-    fl.addEventListener("mouseleave", hideCursor);
-    fl.addEventListener("scroll", feedCue, { passive: true });
-    window.addEventListener("resize", feedCue);
-    fl.addEventListener("focusout", hideCursor);
-    fl.addEventListener("click", function (ev) { if (ev.target.closest("[data-clear]")) { clearAll(); } });
-    fl.addEventListener("keydown", function (ev) {
-      var items = feedItems(), i = items.indexOf(document.activeElement);
-      if (i < 0) { return; }
-      var to = { ArrowDown: i + 1, ArrowUp: i - 1, PageDown: i + 10, PageUp: i - 10, Home: 0, End: items.length - 1 }[ev.key];
-      if (to == null) { return; }
-      ev.preventDefault();
-      rovingFeed(to);
-    });
   }
 
   /* ---------- lab panels ---------- */
@@ -815,7 +620,7 @@
       html += '<div class="lab-cad">' + s + "</div>";
 
       /* disclosure: the latest releases in view, oldest to newest */
-      var pitch = 9, labelW = cols === 1 ? 76 : 72, cntW = cols === 1 ? 48 : 44;
+      var pitch = 9, labelW = 80, cntW = 60; /* the columns of .ld-row */
       /* k squares of 8px with 1px between take k * 9 - 1 px: every square fits whole */
       var k = Math.max(6, Math.floor((cardW - labelW - cntW + 1) / pitch));
       var recent = view.slice(0, k).reverse();
@@ -827,7 +632,7 @@
           html += '<span class="ld-c" data-id="' + esc(e.id) + '" data-slot="' + sl[0] + '">' + CR.discGlyph(e._disc[sl[0]], 8) + "</span>";
         });
         html += '<span class="sr">' + c.disclosed + " with a link, " + c.not_disclosed + " not disclosed" + (c.not_researched ? ", " + c.not_researched + " not yet checked" : "") + "</span></span>" +
-          '<span class="ld-n" role="cell">' + (c.researched ? '<span class="num">' + c.disclosed + "</span>/" + c.researched : '<span class="nr-w">none checked</span>') + "</span></div>";
+          '<span class="ld-n" role="cell">' + (c.researched ? '<span class="num">' + c.disclosed + "</span> of " + c.researched : '<span class="nr-w">none checked</span>') + "</span></div>";
       });
       html += "</div>";
       if (view.length > recent.length) { html += '<p class="lab-note">Squares: the latest ' + recent.length + " of " + view.length + " releases. Counts: all " + view.length + ", checked releases only.</p>"; }
@@ -852,7 +657,7 @@
         t += '<path d="' + ind.map(function (p, i) { return (i ? "L" : "M") + sx(p.e._day).toFixed(1) + " " + sy(p.v).toFixed(1); }).join("") + '" class="s-line"/>';
         pts.forEach(function (p) {
           var on = dateIn(p.e.date) ? "" : " off";
-          if (p.c === "INDEPENDENT") { t += '<circle cx="' + sx(p.e._day).toFixed(1) + '" cy="' + sy(p.v).toFixed(1) + '" r="2.4" class="s-ind' + on + '"/>'; }
+          if (p.c === "INDEPENDENT") { t += CR.sq(sx(p.e._day), sy(p.v), 2, 'class="s-ind' + on + '"'); }
           else { var cx = sx(p.e._day), cy = sy(p.v); t += '<path d="M' + cx.toFixed(1) + " " + (cy - 3.2).toFixed(1) + "l3.2 3.2l-3.2 3.2l-3.2 -3.2Z" + '" class="s-lab' + on + '"/>'; }
         });
         t += '<text x="' + (cardW - 32) + '" y="' + (sy(last.v) + 4).toFixed(1) + '" class="s-v">' + last.v + "</text></svg>";
@@ -864,7 +669,7 @@
     });
     grid.style.setProperty("--cols", cols);
     grid.innerHTML = html;
-    $("#labs-legend").innerHTML = discLegend(D.releases.filter(inView)) + '<span class="lg-item">' + CR.provGlyph("INDEPENDENT", 9) + " IND</span>";
+    $("#labs-legend").innerHTML = discLegend(D.releases.filter(inView)) + '<span class="lg-item">' + CR.provGlyph("INDEPENDENT", 9) + " independent score</span>";
   }
   /* "not yet checked" appears only when the releases in view hold one */
   function discLegend(list) {
@@ -892,39 +697,25 @@
     grid.addEventListener("mouseleave", function () { $$(".hl.hover").forEach(function (x) { x.classList.remove("hover"); }); });
   }
 
-  /* ---------- finding ---------- */
+  /* ---------- the wait between releases ---------- */
 
-  /* The one finding no panel draws: how the wait between releases changed
-     at the two labs with the longest records. Its title states its point. */
-  function findings() {
-    var rel = D.releases, fl = {}, waitLabs = ["openai", "anthropic"];
-    waitLabs.forEach(function (o) { fl[o] = CR.firstLately(rel.filter(function (e) { return e.org === o; })); });
+  /* The row's title states the finding, so it is read from the record: it
+     falls back to a neutral title if the wait stops being shorter. */
+  function waits() {
+    var fl = {}, waitLabs = ["openai", "anthropic"];
+    waitLabs.forEach(function (o) { fl[o] = CR.firstLately(D.releases.filter(function (e) { return e.org === o; })); });
     var shorter = waitLabs.filter(function (o) { return fl[o] && fl[o].lately < fl[o].first; });
-    return [{
+    return {
       t: shorter.length === 2 ? "The wait between releases shortened at OpenAI and Anthropic" : "The wait between releases at OpenAI and Anthropic",
       p: "Median days between releases, at first and lately (the median of a lab's first third of gaps on record, and of its last third): OpenAI <span class=\"num\">" + fl.openai.first + "</span> to <span class=\"num\">" + fl.openai.lately +
-        "</span>, Anthropic <span class=\"num\">" + fl.anthropic.first + "</span> to <span class=\"num\">" + fl.anthropic.lately + "</span>.",
-      a: "Compare the two", run: function () { CR.openCompare("openai", "anthropic"); }
-    }];
+        "</span>, Anthropic <span class=\"num\">" + fl.anthropic.first + "</span> to <span class=\"num\">" + fl.anthropic.lately + "</span>."
+    };
   }
-  var FINDINGS = [];
-  function renderFindings() {
-    FINDINGS = findings();
-    /* the panel's title is the finding's own sentence */
-    $("#h-findings").textContent = FINDINGS[0].t;
-    $("#findings-list").innerHTML = FINDINGS.map(function (f, i) {
-      return '<li class="fd"><p>' + f.p + '</p><button type="button" class="link-btn" data-f="' + i + '">' + esc(f.a) + "</button></li>";
-    }).join("");
-  }
-  function scrollTo(sel) {
-    var el = $(sel); if (!el) { return; }
-    el.scrollIntoView({ behavior: CR.reducedMotion() ? "auto" : "smooth", block: "start" });
-    var h = el.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
-  }
+  function renderWaits() { $("#waits-body").innerHTML = waits().p; }
 
   /* ---------- scores over time ---------- */
 
-  var SC = null, SC_H = 0, WF_P = 8;
+  var SC = null;
   function scorePoints() {
     var pts = [];
     D.views.trajectory.series.forEach(function (s) {
@@ -940,14 +731,13 @@
     var host = $("#scores-chart");
     var W = host.clientWidth, mobile = W < 560;
     if (!W) { return; }
-    var Hh = mobile ? 220 : (SC_H || 300);
+    var Hh = mobile ? 240 : 380;
     var m = { l: 34, r: mobile ? 10 : 120, t: 12, b: 26 };
     var pw = W - m.l - m.r, ph = Hh - m.t - m.b;
     var pts = scorePoints();
     var x0 = D.startDay, x1 = D.asOfDay;
     var sx = function (d) { return m.l + pw * (d - x0) / (x1 - x0); };
     var sy = function (v) { return m.t + ph * (1 - v / 100); };
-    var nIn = pts.filter(function (p) { return inView(p.e); });
     var label = CR.BENCH[S.bench] + " scores over time: " + pts.filter(function (p) { return p.c === "INDEPENDENT"; }).length + " independent and " +
       pts.filter(function (p) { return p.c === "LAB_REPORTED"; }).length + " lab-reported scores. The table view lists every score in view.";
     var s = svgOpen(W, Hh, "sc-svg", label);
@@ -993,18 +783,17 @@
     pts.forEach(function (p, i) {
       var on = inView(p.e) ? "" : " off";
       var cx = sx(p.day), cy = sy(p.v);
-      if (p.c === "INDEPENDENT") { s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" class="sc-ind' + on + '" data-i="' + i + '"/>'; }
+      if (p.c === "INDEPENDENT") { s += CR.sq(cx, cy, 3.5, 'class="sc-ind' + on + '" data-i="' + i + '"'); }
       else { s += '<path d="M' + cx.toFixed(1) + " " + (cy - 5).toFixed(1) + "l5 5l-5 5l-5 -5Z" + '" class="sc-lab' + on + '" data-i="' + i + '"/>'; }
     });
-    s += '<circle class="sc-ring" r="8" cx="-20" cy="-20"/></svg>';
+    s += '<rect class="sc-ring" x="-8" y="-8" width="16" height="16"/></svg>';
     host.innerHTML = '<div class="sc-plot" tabindex="0" role="application" aria-roledescription="scatter chart" aria-label="' + esc(label) + ' Arrow keys step through the scores in date order; Enter opens the release.">' + s + "</div>";
     SC = { pts: pts, sx: sx, sy: sy, host: host, k: -1 };
     var rdInd = indPts.reduce(function (a, p) { return p.rd && p.rd > a ? p.rd : a; }, "");
-    $("#scores-src").textContent = (rdInd ? "IND scores retrieved from Epoch AI (Capabilities & benchmarking) on " + rdInd + "; " : "") +
-      "LAB scores from each lab's own announcement, linked on the entry in the explorer.";
-    $("#scores-legend").innerHTML = '<span class="lg-item">' + CR.provGlyph("INDEPENDENT", 10) + ' <b>IND</b> measured by Epoch AI</span><span class="lg-item">' + CR.provGlyph("LAB_REPORTED", 10) +
-      ' <b>LAB</b> reported by the lab</span><span class="lg-item"><svg width="6" height="14" aria-hidden="true"><line x1="3" x2="3" y1="1" y2="13" class="sc-pair"/></svg> LAB and IND, one release</span><span class="lg-item"><svg width="16" height="10" aria-hidden="true"><line x1="0" x2="16" y1="5" y2="5" class="sc-best"/></svg> highest independent score so far</span>' +
-      '<span class="lg-item lg-n">' + CR.plural(nIn.length, "score") + " in view</span>";
+    $("#scores-src").textContent = (rdInd ? "Independent scores retrieved from Epoch AI (Capabilities & benchmarking) on " + rdInd + "; " : "") +
+      "lab-reported scores from each lab's own announcement, linked on the entry in the explorer.";
+    $("#scores-legend").innerHTML = '<span class="lg-item">' + CR.provGlyph("INDEPENDENT", 10) + ' independent, measured by Epoch AI</span><span class="lg-item">' + CR.provGlyph("LAB_REPORTED", 10) +
+      ' lab-reported</span><span class="lg-item"><svg width="6" height="14" aria-hidden="true"><line x1="3" x2="3" y1="1" y2="13" class="sc-pair"/></svg> both scores, one release</span><span class="lg-item"><svg width="16" height="10" aria-hidden="true"><line x1="0" x2="16" y1="5" y2="5" class="sc-best"/></svg> highest independent score so far</span>';
     $$("#bench-seg button").forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-b") === S.bench ? "true" : "false"); b.tabIndex = b.getAttribute("data-b") === S.bench ? 0 : -1; });
     wireScores();
   }
@@ -1025,7 +814,7 @@
       var rg = $(".sc-ring", svg);
       if (i == null) { rg.classList.remove("on"); return; }
       rg.classList.add("on");
-      var p = SC.pts[i]; rg.setAttribute("cx", SC.sx(p.day).toFixed(1)); rg.setAttribute("cy", SC.sy(p.v).toFixed(1));
+      var p = SC.pts[i]; rg.setAttribute("transform", "translate(" + SC.sx(p.day).toFixed(1) + "," + SC.sy(p.v).toFixed(1) + ")");
     }
     svg.addEventListener("pointermove", function (ev) {
       var i = nearest(ev);
@@ -1052,7 +841,7 @@
   }
   function renderScoresTable() {
     var pts = scorePoints().filter(function (p) { return inView(p.e); }).reverse();
-    $("#scores-table").innerHTML = '<table class="dt"><caption>' + CR.BENCH[S.bench] + " scores in view, newest first. LAB is the lab's own report; IND is Epoch AI's measurement.</caption>" +
+    $("#scores-table").innerHTML = '<table class="dt"><caption>' + CR.BENCH[S.bench] + " scores in view, newest first.</caption>" +
       '<thead><tr><th scope="col">Release</th><th scope="col">Lab</th><th scope="col" class="n">Date</th><th scope="col" class="n">Score</th><th scope="col">Source</th><th scope="col">Settings</th></tr></thead><tbody>' +
       pts.map(function (p) {
         return '<tr><th scope="row"><a href="explorer.html?id=' + encodeURIComponent(p.e.id) + '">' + esc(p.e.model_name) + "</a></th><td>" + esc(p.e._orgName) + '</td><td class="n num">' + p.e.date + '</td><td class="n num">' + p.v + "</td><td>" + CR.provTag(p.c, p.url, p.rd) + '</td><td class="cfg">' + esc(p.cfg || "not stated") + "</td></tr>";
@@ -1063,15 +852,15 @@
 
   function renderPairs() {
     var P = CR.pairs(D);
-    var h = '<table class="dt pairs"><thead><tr><th scope="col">Release</th><th scope="col" class="n">' + CR.provGlyph("LAB_REPORTED", 9) + ' LAB</th><th scope="col" class="n">' + CR.provGlyph("INDEPENDENT", 9) + ' IND</th><th scope="col" class="n">Gap</th></tr></thead><tbody>';
+    var h = '<table class="dt pairs"><thead><tr><th scope="col">Release</th><th scope="col" class="n">' + CR.provGlyph("LAB_REPORTED", 9) + ' Lab</th><th scope="col" class="n">' + CR.provGlyph("INDEPENDENT", 9) + ' Epoch</th><th scope="col" class="n">Gap</th></tr></thead><tbody>';
     P.forEach(function (p) {
       var gap = Math.round((p.lab.value - p.ind.value) * 10) / 10;
       var ls = CR.labSetting(p.lab.configuration), is = CR.indSetting(p.ind.configuration);
       var differ = ls.lvl && is.lvl && ls.lvl !== is.lvl;
       var on = inView(p.e) ? "" : ' class="off"';
       h += "<tr" + on + '><th scope="row"><a href="explorer.html?id=' + encodeURIComponent(p.e.id) + '">' + esc(p.e.model_name) + '</a><span class="pr-sub">' + CR.BENCH[p.bench] + "</span>" + '<span class="pr-sub">Lab ' + esc(ls.words) + ", Epoch " + esc(is.words) + (differ ? ' <span class="pr-diff">(differ)</span>' : "") + "</span></th>" +
-        '<td class="n"><a class="num" href="' + esc(p.lab.provenance.source_url) + '" rel="external noopener" target="_blank" title="LAB: reported by the releasing lab. Retrieved ' + esc(p.lab.provenance.retrieval_date) + '.">' + p.lab.value + "</a></td>" +
-        '<td class="n"><a class="num" href="' + esc(p.ind.provenance.source_url) + '" rel="external noopener" target="_blank" title="IND: measured by Epoch AI. Retrieved ' + esc(p.ind.provenance.retrieval_date) + '.">' + p.ind.value + "</a></td>" +
+        '<td class="n"><a class="num" href="' + esc(p.lab.provenance.source_url) + '" rel="external noopener" target="_blank" title="Reported by the releasing lab. Retrieved ' + esc(p.lab.provenance.retrieval_date) + '.">' + p.lab.value + "</a></td>" +
+        '<td class="n"><a class="num" href="' + esc(p.ind.provenance.source_url) + '" rel="external noopener" target="_blank" title="Measured by Epoch AI. Retrieved ' + esc(p.ind.provenance.retrieval_date) + '.">' + p.ind.value + "</a></td>" +
         '<td class="n num">' + (gap > 0 ? "+" : gap < 0 ? "−" : "") + Math.abs(gap).toFixed(1) + "</td></tr>";
     });
     h += '</tbody></table><p class="pr-note">Gap: the lab\'s number minus Epoch\'s.</p>';
@@ -1088,7 +877,7 @@
     var years = ["2023", "2024", "2025", "2026"].filter(function (yy) { return yy <= y; });
     var labelW = mobile ? 0 : 108;
     var colW = Math.floor((W - labelW) / years.length) - 10;
-    var pitch = mobile ? 6 : WF_P, sq = pitch - (pitch > 9 ? 2.5 : 1.5);
+    var pitch = mobile ? 6 : 10, sq = pitch - (mobile ? 1.5 : 2.5);
     var perRow = Math.max(4, Math.floor(colW / pitch));
     var byYear = {};
     years.forEach(function (yy) { byYear[yy] = D.releases.filter(function (e) { return e._year === yy && inView(e); }); });
@@ -1197,20 +986,20 @@
         renderTables();
       });
     });
-    $$(".pcollapse").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var open = b.getAttribute("aria-expanded") !== "true";
-        b.setAttribute("aria-expanded", open ? "true" : "false");
-        document.getElementById(b.getAttribute("aria-controls")).hidden = !open;
-        if (open) { render(); }
-      });
+    $(".more").addEventListener("click", function (ev) {
+      var b = ev.target.closest(".acc-b"); if (!b) { return; }
+      var v = b.getAttribute("data-view"), top = b.getBoundingClientRect().top;
+      S.view = S.view === v ? "" : v;
+      openView(); writeUrl(); renderView();
+      /* a chart that closes above must not move the row just pressed */
+      window.scrollBy(0, b.getBoundingClientRect().top - top);
     });
+    $("#waits-compare").addEventListener("click", function () { CR.openCompare("openai", "anthropic"); });
+    $("#feed-list").addEventListener("click", function (ev) { if (ev.target.closest("[data-clear]")) { clearAll(); } });
     $("#bench-seg").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) { set({ bench: b.getAttribute("data-b") }); } });
     $("#bench-seg").addEventListener("keydown", function (ev) {
       if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); set({ bench: S.bench === "gpqa-diamond" ? "swe-bench-verified" : "gpqa-diamond" }); $('#bench-seg [aria-checked="true"]').focus(); }
     });
-    $("#findings-list").addEventListener("click", function (ev) { var b = ev.target.closest("[data-f]"); if (b) { FINDINGS[+b.getAttribute("data-f")].run(); } });
-    $("#labchips").addEventListener("click", function (ev) { var b = ev.target.closest(".chip"); if (b) { toggleLab(b.getAttribute("data-org"), true); } });
     var lastW = window.innerWidth, t = null;
     window.addEventListener("resize", function () {
       clearTimeout(t);
@@ -1225,71 +1014,58 @@
 
   /* ---------- render ---------- */
 
-  function render() {
-    renderFilterbar();
-    renderKpis();
-    paintSelection();
-    renderFeed();
-    renderLabs();
-    renderScores();
-    renderPairs();
-    renderDisc();
-    renderAccess();
-    renderTables();
-    balance();
+  function openView() {
+    VIEWS.forEach(function (v) {
+      $("#h-" + v).setAttribute("aria-expanded", v === S.view ? "true" : "false");
+      $("#b-" + v).hidden = v !== S.view;
+    });
   }
-  /* The scores chart takes the height the right column needs, so the two
-     columns of the lower row end on one line. */
-  function balance() {
-    var sp = $("#p-scores"), pp = $("#p-pairs");
-    if (window.innerWidth <= 1040 || $("#scores-chart").hidden || $("#scores-body").hidden) { if (SC_H) { SC_H = 0; renderScores(); } return; }
-    var h = function (el) { var kids = $(".pbody", el) || el; return kids.getBoundingClientRect().bottom - el.getBoundingClientRect().top; };
-    var diff = h(pp) - h(sp);
-    var cur = SC_H || 300;
-    var next = Math.max(300, Math.min(560, Math.round(cur + diff)));
-    if (Math.abs(next - cur) > 1) { SC_H = next; renderScores(); }
-    /* the disclosure squares grow until their panel meets the right column */
-    var dp = $("#p-disc"), col = $(".row-d .col");
-    if (!dp || !col || $("#waffles").hidden || $("#disc-body").hidden) { return; }
-    var right = col.lastElementChild.getBoundingClientRect().bottom - col.getBoundingClientRect().top;
-    WF_P = 8; renderDisc();
-    while (WF_P < 14 && h(dp) < right - 6) { WF_P++; renderDisc(); }
-    if (h(dp) > right + 6 && WF_P > 8) { WF_P--; renderDisc(); }
+  function showView(v) { S.view = v; openView(); writeUrl(); renderView(); scrollTo("#p-" + v); }
+  function scrollTo(sel) {
+    $(sel).scrollIntoView({ behavior: CR.reducedMotion() ? "auto" : "smooth", block: "start" });
+    var b = $(sel + " .acc-b"); if (b) { b.focus({ preventScroll: true }); }
   }
+  var DRAW = { newest: renderFeed, labs: renderLabs, waits: renderWaits, scores: renderScores, pairs: renderPairs, disclosure: renderDisc, access: renderAccess };
+  function renderView() { if (S.view) { DRAW[S.view](); } renderTables(); }
+  function render() { renderFilterbar(); paintSelection(); renderView(); }
 
   /* ---------- boot ---------- */
 
   CR.initShell();
   CR.shortcut("Escape", "Clear the selection and filters", function () { if (filtered()) { clearAll(); } }, "Overview");
-  CR.shortcut("b", "Switch the scores benchmark", function () { set({ bench: S.bench === "gpqa-diamond" ? "swe-bench-verified" : "gpqa-diamond" }); }, "Overview");
+  function otherBench() { S.bench = S.bench === "gpqa-diamond" ? "swe-bench-verified" : "gpqa-diamond"; showView("scores"); }
+  CR.shortcut("b", "Switch the scores benchmark", otherBench, "Overview");
   CR.shortcut("x", "Open the current view in the explorer", function () { location.href = $("#to-explorer").href; }, "Overview");
   CR.shortcut("←", "In the release grid: move one cell (Alt moves four)", null, "Release grid");
   CR.shortcut("Enter", "In the release grid: select the cell's week", null, "Release grid");
   CR.shortcut("Shift →", "In the release grid: extend the selection", null, "Release grid");
 
+  /* what the address asks for is laid out before the record arrives */
+  readUrl();
+  drawPresets(new Date().toISOString().slice(0, 10));
+  $("#clear-all").hidden = !filtered();
+  if (markPreset() === null || S.country) { moreFilters(true); }
+  openView();
+
   CR.load().then(function (data) {
     D = data;
-    readUrl();
     CR.compareDefault = function () { return [S.labs[0], S.labs[1]]; };
     CR.addRecordToPalette(D, function (o) { set({ labs: [o] }); scrollTo("#p-cadence"); }, function (e) { location.href = "explorer.html?id=" + encodeURIComponent(e.id); });
     CR.paletteSource(function () {
       var a = [
         { title: "Clear filters", meta: filtered() ? "Now: " + viewWords() : "No filter is set", hint: "Esc", run: clearAll },
-        { title: "Switch the scores benchmark", meta: "GPQA Diamond or SWE-Bench Verified", hint: "b", run: function () { set({ bench: S.bench === "gpqa-diamond" ? "swe-bench-verified" : "gpqa-diamond" }); scrollTo("#p-scores"); } }
+        { title: "Switch the scores benchmark", meta: "GPQA Diamond or SWE-Bench Verified", hint: "b", run: otherBench }
       ];
       PRESETS.forEach(function (p) { if (p.k !== "all") { a.push({ title: "Select " + p.label, meta: "Set the overview's date range", run: function () { set({ from: p.from, to: p.to }); } }); } });
       a.forEach(function (x, i) { x.group = "Actions"; x.rank = 20 + i; });
       return a;
     });
-    renderTitle();
-    buildPresets();
-    wireFeed(); wireLabs(); wireDisc(); wirePanels();
-    renderFindings();
+    drawPresets(D.asOf);
+    wireFilters(); wireLabs(); wireDisc(); wirePanels();
     drawHeat();
-    /* the first screen paints first; the panels below follow a moment later */
-    renderFilterbar(); renderKpis(); paintSelection(); renderFeed();
+    $("#h-waits").textContent = waits().t;
+    render();
     document.documentElement.classList.add("ready");
-    setTimeout(render, 30);
   }).catch(function (err) {
     console.error(err);
     var msg = '<div class="load-error"><p>The record could not be loaded in this session (' + esc(err && err.message ? err.message : "unknown error") + ").</p><p>The dataset itself is unaffected; it is versioned with the site. Reloading the page retries the fetch.</p></div>";

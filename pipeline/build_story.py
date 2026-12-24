@@ -321,10 +321,10 @@ _prev_n = sum(1 for d in _dates_all if d[:4] == _prev_y and d <= _prev_cut)
 _PARTIAL_NOTE = (f"A partial year: {_cur_n} releases by {AS_OF}. By the same date in {_prev_y} "
                  f"there were {_prev_n}.")
 PULSE_NOTES = [
-    ("2023", f'2023 &#183; {yearly["2023"]} releases', "The first full year after ChatGPT. " + _pulse_note("2023")),
-    ("2024", f'2024 &#183; {yearly["2024"]} releases', _pulse_note("2024")),
-    ("2025", f'2025 &#183; {yearly["2025"]} releases', _pulse_note("2025")),
-    ("2026", f'2026 &#183; {yearly["2026"]} so far', _PARTIAL_NOTE + " " + _pulse_note("2026")),
+    ("2023", f'2023: {yearly["2023"]} releases', "The first full year after ChatGPT. " + _pulse_note("2023")),
+    ("2024", f'2024: {yearly["2024"]} releases', _pulse_note("2024")),
+    ("2025", f'2025: {yearly["2025"]} releases', _pulse_note("2025")),
+    ("2026", f'2026: {yearly["2026"]} so far', _PARTIAL_NOTE + " " + _pulse_note("2026")),
 ]
 TRAJ_NOTES = [
     ("2023", "2023", f"The first {_tn('2023')} independent scores on record; the highest is {_tmax('2023')} on GPQA Diamond."),
@@ -529,12 +529,12 @@ def _fig_disclosure():
         lo, hi = (a, b) if a <= b else (b, a)
         s += (f'<text x="0" y="{y + 4:.1f}" class="f-name">{name}</text>'
               f'<line x1="{sx(lo):.1f}" x2="{sx(hi):.1f}" y1="{y:.1f}" y2="{y:.1f}" class="f-link"/>'
-              f'<circle cx="{sx(a):.1f}" cy="{y:.1f}" r="4.5" class="f-dot-0"/>'
-              f'<circle cx="{sx(b):.1f}" cy="{y:.1f}" r="4.5" class="f-dot-1"/>'
+              f'<rect x="{sx(a) - 4:.1f}" y="{y - 4:.1f}" width="8" height="8" class="f-dot-0"/>'
+              f'<rect x="{sx(b) - 4:.1f}" y="{y - 4:.1f}" width="8" height="8" class="f-dot-1"/>'
               f'<text x="{sx(lo) - 8:.1f}" y="{y + 4:.1f}" text-anchor="end" class="f-v">{lo}%</text>'
               f'<text x="{sx(hi) + 8:.1f}" y="{y + 4:.1f}" class="f-v">{hi}%</text>')
-    s += (f'<circle cx="{l + 4}" cy="{h - 6}" r="4" class="f-dot-0"/><text x="{l + 12}" y="{h - 2}" class="f-ax">{_D0}</text>'
-          f'<circle cx="{l + 64}" cy="{h - 6}" r="4" class="f-dot-1"/><text x="{l + 72}" y="{h - 2}" class="f-ax">{_D1} so far</text>')
+    s += (f'<rect x="{l + 4 - 4:.1f}" y="{h - 6 - 4:.1f}" width="8" height="8" class="f-dot-0"/><text x="{l + 12}" y="{h - 2}" class="f-ax">{_D0}</text>'
+          f'<rect x="{l + 64 - 4:.1f}" y="{h - 6 - 4:.1f}" width="8" height="8" class="f-dot-1"/><text x="{l + 72}" y="{h - 2}" class="f-ax">{_D1} so far</text>')
     label = (f"Shares in {_D0} and {_D1}: paper {_paperpct(_D0)}% then {_paperpct(_D1)}% of checked releases; "
              f"parameter count {_parampct(_D0)}% then {_parampct(_D1)}% of all releases; "
              f"system card {_scpct(_D0)}% then {_scpct(_D1)}% of checked releases.")
@@ -591,22 +591,23 @@ for o in REG:
             if st == "disclosed": d += 1
             elif st == "not_disclosed": nd += 1
             else: nr += 1
-        row.append(f"{d} / {nd} / {nr}")
+        row += [str(d), str(nd), str(nr)]
     _lab_disc_rows.append(row)
 _pair_rows = [[esc(p["model"]), p["benchlabel"], str(p["lab"]), str(p["ind"]), esc(p["lab_set"]), esc(p["ind_set"])] for p in PAIRS]
 
 FALLBACK = ("".join(_nfb(h, b) for (_, h, b) in PULSE_NOTES)
             + _table("Releases and revisions per year. Revisions are counted apart.", ["Year", "Releases", "Revisions"], _yearly_rows)
             + "".join(_nfb(f"{ACCEL_COPY[o][0]}: the wait between releases", ACCEL_COPY[o][1]) for o in CASE_ORDER)
-            + _table("Releases per lab, by document: on record / not disclosed / not yet checked.",
-                     ["Lab"] + [s[1] for s in _DISC_SLOTS], _lab_disc_rows, num_cols=())
+            + "".join(_table(f"Releases per lab, by document: {name.lower()}.", ["Lab", "On record", "Not disclosed", "Not yet checked"],
+                             [[row[0]] + row[1 + 3 * i:4 + 3 * i] for row in _lab_disc_rows])
+                      for i, (_, name) in enumerate(_DISC_SLOTS))
             + "".join(_nfb(h, b) for (_, h, b) in TRAJ_NOTES)
             + "".join(_nfb(f"{TRAJ_COPY[o][0]}: independent GPQA Diamond scores", TRAJ_COPY[o][1]) for o in CASE_ORDER)
             + _nfb("A second benchmark", SWE_NOTE)
             + "".join(_nfb(f"{SWE_CLIMB_COPY[o][0]}: on SWE-bench Verified", SWE_CLIMB_COPY[o][1]) for o in SWE_CASE_ORDER)
             + _nfb("What the lab said, beside what Epoch measured", PAIRS_LEAD + DIV_NOTE)
             + _table("Lab-reported and independent scores on the same release and benchmark, with settings as written.",
-                     ["Release", "Benchmark", "LAB", "IND", "Lab setting", "Epoch setting"], _pair_rows, num_cols=(2, 3))
+                     ["Release", "Benchmark", "Lab score", "Epoch score", "Lab setting", "Epoch setting"], _pair_rows, num_cols=(2, 3))
             + _nfb(_DPAPER_T, DPAPER_NOTE) + _nfb(_DPARAM_T, DPARAM_NOTE)
             + _nfb(f"What changed, {_D0} to {_D1}", CLOSE_NOTE))
 
@@ -618,7 +619,11 @@ _steps_html = "".join(
     f'<article class="step" data-step="{i}" aria-labelledby="s{i}h"><h2 id="s{i}h">{t}</h2><div class="sb">{b}</div></article>\n'
     for i, (t, b) in enumerate(STEPS, 1))
 
-MAIN = f"""<main id="main" class="story" tabindex="-1">
+# The chart takes its room before the first paint, and gives it back if a script does not load.
+ROOM = ('<script>(function(){var c=document.documentElement.classList;c.add("story-js");'
+        'addEventListener("error",function(e){if(e.target.src&&/js\\/(app|story)\\.js/.test(e.target.src)){c.remove("story-js");}},true);})();</script>\n')
+
+MAIN = ROOM + f"""<main id="main" class="story" tabindex="-1">
 <section class="scrolly" aria-labelledby="hed">
 <div class="graphic" id="graphic" data-ui>
 <svg class="ov ovb" id="ovb" aria-hidden="true" focusable="false"></svg>
@@ -633,7 +638,7 @@ MAIN = f"""<main id="main" class="story" tabindex="-1">
 <div class="hero-text" id="hero-text">
 <h1 class="hero-head" id="hed">{HERO_HEAD}</h1>
 <p class="hero-count">From ChatGPT to now: {_n_total} releases from {nword(N_LABS)} tracked labs, one mark each.</p>
-<p class="hero-act"><a class="btn btn-primary" href="#findings">Skip the charts</a></p>
+<p class="hero-act"><a href="#findings">Skip the charts</a></p>
 </div>
 </header>
 {_steps_html}</div>

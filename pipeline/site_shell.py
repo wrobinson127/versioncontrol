@@ -115,13 +115,12 @@ def topbar(current: str, base: str = "") -> str:
     return (
         '<header class="topbar">\n'
         f'  <a class="brand" href="{base}index.html" aria-label="Version Control, home">{MARK}<span class="brand-name">Version Control</span></a>\n'
+        '  <a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>\n'
         '  <nav class="topnav" aria-label="Sections">\n'
         f"{links}\n"
         "  </nav>\n"
         '  <div class="topact">\n'
-        '    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views (Ctrl K)"><span>Search models, labs, views</span><kbd><span class="kmod">Ctrl</span> K</kbd></button>\n'
-        f'    <a class="btn btn-cmp" href="{base}overview.html?compare=openai,anthropic" data-open-compare aria-haspopup="dialog">Compare <kbd>c</kbd></a>\n'
-        '    <button type="button" class="btn btn-theme" data-theme-toggle aria-pressed="false"><span class="sr">Theme: </span><span class="tt-word">Dark</span></button>\n'
+        '    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views">Search<span class="search-more">&nbsp;models, labs, views</span></button>\n'
         '    <button type="button" class="btn btn-icon btn-help" data-open-help aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>\n'
         "  </div>\n"
         "</header>\n")
@@ -138,6 +137,7 @@ def footer(base: str = "") -> str:
         f'      <a href="{base}changes.html">Changes and corrections</a>\n'
         f'      <a href="{REPORT_URL}" rel="external">Report an error</a>\n'
         f'      <a href="{SOURCE_URL}" rel="external">Source on GitHub</a>\n'
+        '      <button type="button" class="foot-theme" data-theme-toggle>Switch theme</button>\n'
         "    </nav>\n"
         '    <p class="foot-stamp" id="foot-update">Last successful update loads with the dataset.</p>\n'
         "  </div>\n"

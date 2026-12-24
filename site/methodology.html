@@ -33,6 +33,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="Version Control, home"><svg class="mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="4" height="4" rx="1" class="m0"/><rect x="7" y="1" width="4" height="4" rx="1" class="m2"/><rect x="13" y="1" width="4" height="4" rx="1" class="m0"/><rect x="1" y="7" width="4" height="4" rx="1" class="m1"/><rect x="7" y="7" width="4" height="4" rx="1" class="m3"/><rect x="13" y="7" width="4" height="4" rx="1" class="m2"/><rect x="1" y="13" width="4" height="4" rx="1" class="m0"/><rect x="7" y="13" width="4" height="4" rx="1" class="m1"/><rect x="13" y="13" width="4" height="4" rx="1" class="m4"/></svg><span class="brand-name">Version Control</span></a>
+  <a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>
   <nav class="topnav" aria-label="Sections">
     <a href="overview.html">Overview</a>
     <a href="story.html">Story</a>
@@ -42,33 +43,38 @@
     <a href="about.html">About</a>
   </nav>
   <div class="topact">
-    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views (Ctrl K)"><span>Search models, labs, views</span><kbd><span class="kmod">Ctrl</span> K</kbd></button>
-    <a class="btn btn-cmp" href="overview.html?compare=openai,anthropic" data-open-compare aria-haspopup="dialog">Compare <kbd>c</kbd></a>
-    <button type="button" class="btn btn-theme" data-theme-toggle aria-pressed="false"><span class="sr">Theme: </span><span class="tt-word">Dark</span></button>
+    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views">Search<span class="search-more">&nbsp;models, labs, views</span></button>
     <button type="button" class="btn btn-icon btn-help" data-open-help aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
   </div>
 </header>
 <main id="main" class="canvas doc" tabindex="-1">
 <div class="doc-grid">
-<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#r1">1. Every score names its source</a></li><li><a href="#r2">2. We record what a lab did not publish</a></li><li><a href="#r3">3. We do not compare scores that are not comparable</a></li><li><a href="#r4">4. Benchmark versions are fixed</a></li><li><a href="#scope">Scope</a></li><li><a href="#detection">How releases are detected</a></li><li><a href="#who-decides">Who decides, and how</a></li><li><a href="#benchmarks">The two benchmarks</a></li><li><a href="#calculations">How each number is calculated</a></li><li><a href="#sources">Sources</a></li><li><a href="#pricing">Pricing and context length</a></li><li><a href="#corrections">Corrections</a></li><li><a href="#limits">Known limits</a></li></ol></details></nav>
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#r1">Every score names its source</a></li><li><a href="#r2">We record what a lab did not publish</a></li><li><a href="#r3">We do not compare scores that are not comparable</a></li><li><a href="#r4">Benchmark versions are fixed</a></li><li><a href="#scope">Scope</a></li><li><a href="#detection">How releases are detected</a></li><li><a href="#who-decides">Who decides, and how</a></li><li><a href="#benchmarks">The two benchmarks</a></li><li><a href="#calculations">How each number is calculated</a></li><li><a href="#sources">Sources</a></li><li><a href="#pricing">Pricing and context length</a></li><li><a href="#corrections">Corrections</a></li><li><a href="#limits">Known limits</a></li></ol></details></nav>
+<script>if (innerWidth <= 1040) { document.querySelector(".toc details").open = false; }</script>
 <article class="doc-body">
 <header class="doc-head"><h1>Methodology</h1>
 
   <p class="lede">Version Control is a public release record of AI models from twelve tracked AI labs. For each release we track when it shipped, how the public can use it, what it scored on independent evaluations, and whether the lab published a paper, a system card, a model card, and a usage policy.</p>
 
-  <p class="lede-2">Four rules apply to every number on this site.</p></header>
+  <p class="lede-2">Four rules apply to every number on this site:</p>
+  <ul class="rules">
+    <li><a href="#r1">Every score names its source</a></li>
+    <li><a href="#r2">We record what a lab did not publish</a></li>
+    <li><a href="#r3">We do not compare scores that are not comparable</a></li>
+    <li><a href="#r4">Benchmark versions are fixed</a></li>
+  </ul></header>
 <noscript><p class="noscript">The figures beside the text are counted from the dataset with JavaScript. Without it, every number is in the <a href="data.html">dataset files</a>.</p></noscript>
-<section class="doc-sec rule" aria-labelledby="r1"><div class="rule-text"><h2 id="r1">1. Every score names its source</h2>
-  <p>Each benchmark score carries a tag. <span class="prov prov-lab" title="LAB: reported by the releasing lab."><svg class="pg" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1.3 L7.7 4.5 L4.5 7.7 L1.3 4.5Z" class="g-lab"/></svg><span>LAB</span></span> means the lab reported the score. <span class="prov prov-ind" title="IND: measured by an independent evaluator."><svg class="pg" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><circle cx="4.5" cy="4.5" r="3.5" class="g-ind"/></svg><span>IND</span></span> means an independent evaluator measured it. The tag links to the source, and the record stores the source URL, the benchmark name and version, and the date we retrieved it. Our checks reject any score that has no source, so an untagged number cannot get onto the site.</p></div><div class="specs"><aside class="spec" id="sp-r1" aria-label="In the record today"><p class="rn-h">In the record today</p><div class="rn-b"><span class="sk sk-line" style="width:80%"></span></div></aside></div></section>
-<section class="doc-sec rule" aria-labelledby="r2"><div class="rule-text"><h2 id="r2">2. We record what a lab did not publish</h2>
+<section class="doc-sec rule" aria-labelledby="r1"><div class="rule-text"><h2 id="r1">Every score names its source</h2>
+  <p>Each benchmark score carries a tag. <span class="prov prov-lab" title="Reported by the lab that released the model."><svg class="pg" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1.3 L7.7 4.5 L4.5 7.7 L1.3 4.5Z" class="g-lab"/></svg><span>Lab-reported</span></span> means the lab reported the score. <span class="prov prov-ind" title="Measured by an independent evaluator, Epoch AI."><svg class="pg" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><rect x="1" y="1" width="7" height="7" class="g-ind"/></svg><span>Independent</span></span> means an independent evaluator measured it. The tag links to the source, and the record stores the source URL, the benchmark name and version, and the date we retrieved it. Our checks reject any score that has no source, so an untagged number cannot get onto the site.</p></div><div class="specs"><aside class="spec" id="sp-r1" aria-label="In the record today"><p class="rn-h">In the record today</p><div class="rn-b"><span class="sk sk-line" style="width:80%"></span></div></aside></div></section>
+<section class="doc-sec rule" aria-labelledby="r2"><div class="rule-text"><h2 id="r2">We record what a lab did not publish</h2>
   <p>A release is recorded even when the lab publishes no system card, model card, usage policy or paper. Each missing item is marked <span class="dmark dm-not_disclosed"><svg class="dg" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1" class="g-dn"/></svg><span>not disclosed (we checked)</span></span>.</p>
   <p>That mark means we looked on the lab's own sites and found nothing. <span class="dmark dm-not_researched"><svg class="dg" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="2.2" y1="5" x2="7.8" y2="5" class="g-dr"/></svg><span>not yet checked</span></span> means we have not looked yet: work we have not done, not a fact about the lab. Only checked releases count toward a percentage.</p>
   <p>For releases before July 2026, we checked in mid-2026, and again in October 2026 for 161 releases, so a document the lab published after launch still counts. A link on record means the document exists; we do not grade what it says.</p>
   <p>Parameter counts work differently. They come from Epoch AI's data, and we have not checked the labs' pages for them. Where Epoch has no count, the entry says <span class="nc">no count on record</span>. Parameter percentages divide by all releases and say so.</p></div><div class="specs"><aside class="spec" id="sp-r2" aria-label="In the record today"><p class="rn-h">In the record today</p><div class="rn-b"><span class="sk sk-line" style="width:80%"></span></div></aside></div></section>
-<section class="doc-sec rule" aria-labelledby="r3"><div class="rule-text"><h2 id="r3">3. We do not compare scores that are not comparable</h2>
+<section class="doc-sec rule" aria-labelledby="r3"><div class="rule-text"><h2 id="r3">We do not compare scores that are not comparable</h2>
   <p>A change against the previous model appears only when both scores are on the same benchmark, the same version of it, and from the same kind of source. If the previous model was scored but the pair does not match, the entry says <em>no change shown</em>, and why. If the previous model was never scored, the entry says nothing: a missing score and a mismatched one are different things.</p>
   <p>Comparisons between models are calculated before publishing. The site also works out counts, shares and medians for whatever view you filter to, using the rules on this page.</p></div><div class="specs"><aside class="spec" id="sp-r3" aria-label="In the record today"><p class="rn-h">In the record today</p><div class="rn-b"><span class="sk sk-line" style="width:80%"></span></div></aside></div></section>
-<section class="doc-sec rule" aria-labelledby="r4"><div class="rule-text"><h2 id="r4">4. Benchmark versions are fixed</h2>
+<section class="doc-sec rule" aria-labelledby="r4"><div class="rule-text"><h2 id="r4">Benchmark versions are fixed</h2>
   <p>Every benchmark label carries its version: <strong>GPQA Diamond</strong> (graduate-level science questions), never "GPQA"; <strong>SWE-bench Verified</strong>, never "SWE-bench". A revised benchmark is a different test. We never draw a line, a delta, or a chart across two versions. Where a lab published its evaluation settings, they appear under the score as written.</p></div><div class="specs"><aside class="spec" id="sp-r4" aria-label="In the record today"><p class="rn-h">In the record today</p><div class="rn-b"><span class="sk sk-line" style="width:80%"></span></div></aside></div></section>
 <section class="doc-sec" aria-labelledby="scope"><h2 id="scope">Scope</h2>
   <p>We track twelve labs: OpenAI, Anthropic, Google DeepMind, Meta, xAI, Mistral, DeepSeek, Alibaba (Qwen), Moonshot AI, Z.ai (Zhipu), Cohere, and Amazon. The record starts on 2022-11-30, the day ChatGPT launched.</p>
@@ -79,7 +85,7 @@
   <p>A release date is the date in Epoch AI's dataset, which is usually the announcement or paper date. For some open-weight models the paper came weeks after the weights, so Epoch dates them late. Where we found the date the weights went public, the record uses it and the entry shows a correction note with the old value and the evidence: DeepSeek's first models are one case (November 2023, where Epoch has January 2024). Other open-weight entries may still carry a paper date. For entries found by the nightly check or recorded by hand, the date is the day the lab announced the release.</p>
   <p>We record the country where each lab's parent company is based (Google DeepMind counts as the United States, through Alphabet), and the overview and the explorer can filter by it. No page ranks or groups labs by country.</p>
 
-  <h3>Rulings on what counts</h3>
+  <details class="fold"><summary><h3>Rulings on what counts</h3></summary>
   <p>Each ruling has a date and a reason, quoted here from our rulings log.</p>
   <table class="file-table">
     <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Ruling</th><th scope="col">Reason</th></tr></thead>
@@ -92,8 +98,9 @@
       <tr><td>2026-12-23</td><td>Decision models are in scope.</td><td>A decision model reads a question and a set of possible answers, and returns how likely each answer is instead of writing text. It still has to understand language, which is also why we count embedding models. A general model used this way, like GPT-6 Luna in OpenAI's Decisions API, doesn't get a second entry.</td></tr>
     </tbody>
   </table>
+  </details>
 
-  <h3>Models kept off the record</h3>
+  <details class="fold"><summary><h3>Models kept off the record</h3></summary>
   <p>When Epoch AI lists a model that we leave out, the exclusion is recorded with its reason, quoted here. Two partner-only models, Claude Mythos 5 and Gemini 3.5 Flash Cyber, are also kept off the record under the no-access rule.</p>
   <table class="file-table">
     <thead><tr><th scope="col">Model</th><th scope="col">Lab</th><th scope="col">Ruled on</th><th scope="col">Reason</th></tr></thead>
@@ -109,20 +116,22 @@
       <tr><td><a href="https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/" rel="external">Gemma 3 QAT 27B</a></td><td>Google DeepMind</td><td>2026-12-23</td><td>This is Gemma 3 compressed (quantized) to run on home computers. Gemma 3 already has its own entry, and we don't count quantized copies.</td></tr>
     </tbody>
   </table>
+  </details>
 
-  <h3 id="registry-log">Changes to the list of labs</h3>
+  <details class="fold"><summary><h3 id="registry-log">Changes to the list of labs</h3></summary>
   <table class="file-table">
     <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Change</th><th scope="col">Reason</th></tr></thead>
     <tbody>
       <tr><td>2026-07-16</td><td>Initial registry: OpenAI, Anthropic, Google (DeepMind), Meta, xAI, Mistral, DeepSeek, Alibaba (Qwen), Moonshot AI, Z.ai (Zhipu), Cohere, Amazon (Nova)</td><td>v1 scope set at project planning; twelve organizations with sustained major-model release records</td></tr>
     </tbody>
-  </table></section>
+  </table>
+  </details></section>
 <section class="doc-sec" aria-labelledby="detection"><h2 id="detection">How releases are detected</h2>
   <p>Each night a script watches four independent sources: Epoch AI's models dataset, lab announcement feeds and page changes, model repository activity, and API catalog listings. Signals about the same model are grouped into one candidate, and a candidate that passes our checks is drafted as an entry. Candidates wait on a review branch in the public repository and do not appear on the site until approved.</p></section>
 <section class="doc-sec" aria-labelledby="who-decides"><h2 id="who-decides">Who decides, and how</h2>
   <p>Entries reach the record by three paths. We used AI tools on all three, and this is where.</p>
   <ul>
-    <li><strong>The nightly check.</strong> When the script finds a new release, a language model (Claude Haiku) drafts the entry's summary and pulls the lab's stated benchmark numbers from its announcement. Code checks every draft: a number with no source, or with a benchmark name that is not tied to a version, is rejected. Walker Robinson reads and approves every entry before it appears.</li>
+    <li><strong>The nightly check.</strong> When the script finds a new release, a language model (Claude Haiku) drafts the entry's summary and pulls the lab's stated benchmark numbers from its announcement. Code checks every draft: a number with no source, or with a benchmark name that is not tied to a version, is rejected. Walker Robinson reads and approves every entry found this way before it appears.</li>
     <li><strong>The October 2026 catch-up.</strong> Releases from September and October 2026 waited in the review queue while it was stalled. Their entries were drafted with AI tools from the labs' own pages. Every URL was fetched, and Walker Robinson approved each entry.</li>
     <li><strong>The record built from Epoch AI's data</strong> (up to its 2026-08-24 release). A script generated these entries from Epoch AI's data. No language model wrote them. Their disclosure links were researched with AI tools, every URL was fetched, and Walker Robinson approved the links. The lab-reported scores on older entries were also found with AI tools from the labs' own pages; each number and its URL was checked and approved the same way.</li>
   </ul>
@@ -147,7 +156,8 @@
   <ul>
     <li><strong>Gap rule</strong>: when releases from all twelve labs are pooled, a gap counts only between two releases in the same calendar year.</li>
     <li><strong>Median gap between releases (in the published views file)</strong>: the median number of days between one release and the next, across all twelve labs, over the 365 days before each release. Because it pools twelve labs, it drops to a few days once the record is well populated. Releases on the same day count as a gap of zero. The window runs across year boundaries, but the gap from one year's last release to the next year's first is left out. The story's per-lab gaps count a lab's same-day releases once and do run across years.</li>
-    <li><strong>Median gap this year (a measure on the overview)</strong>: the median number of days between one release and the next, limited to releases in the current calendar year. A different window, stated where it appears. The story's median for each year uses the same rule.</li>
+    <li><strong>Median gap this year (in the published views file)</strong>: the median number of days between one release and the next, limited to releases in the current calendar year. A different window, stated where it appears. The story's median for each year uses the same rule.</li>
+    <li><strong>Pace on the home page</strong>: 365 divided by the number of releases in the 365 days up to the last update, across all twelve labs, rounded to a whole number of days.</li>
     <li><strong>Releases per year and per month</strong>: raw counts by date. Revisions are counted separately and left out of release counts.</li>
     <li><strong>Open-weights share</strong>: releases with open weights in a calendar year, divided by all releases that year. Availability is on record for every release.</li>
     <li><strong>Releases with a paper link, or a system card link</strong>: the number of releases with a link on record for that item.</li>
@@ -191,6 +201,7 @@
       <a href="changes.html">Changes and corrections</a>
       <a href="https://github.com/wrobinson127/versioncontrol/issues/new" rel="external">Report an error</a>
       <a href="https://github.com/wrobinson127/versioncontrol" rel="external">Source on GitHub</a>
+      <button type="button" class="foot-theme" data-theme-toggle>Switch theme</button>
     </nav>
     <p class="foot-stamp" id="foot-update">Last successful update loads with the dataset.</p>
   </div>

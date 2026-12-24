@@ -256,8 +256,8 @@
         var over = 0;
         S.pairs.forEach(function (p) {
           var a = Math.min(xs(p.ind.value), xs(p.lab.value)), b = Math.max(xs(p.ind.value), xs(p.lab.value));
-          var hiT = p.lab.value < p.ind.value ? "IND " + p.ind.value : "LAB " + p.lab.value;
-          if (b - a < 4) { hiT = "LAB " + p.lab.value + ", IND " + p.ind.value; }
+          var hiT = p.lab.value < p.ind.value ? "Epoch " + p.ind.value : "lab " + p.lab.value;
+          if (b - a < 4) { hiT = "lab " + p.lab.value + ", Epoch " + p.ind.value; }
           var gap = Math.round((p.lab.value - p.ind.value) * 10) / 10;
           var end = b + 11 + measure(hiT, FONT_B);
           if (b - a < 40) { end += 8 + measure("gap +" + Math.abs(gap).toFixed(1), FONT_H); }
@@ -330,9 +330,9 @@
     ctx.globalAlpha = al;
     ctx.beginPath();
     switch (sty) {
-      case "rel": ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = C.accent; ctx.fill(); break;
-      case "off": ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = C["mark-off"]; ctx.fill(); break;
-      case "ind": ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = C.ind; ctx.fill(); break;
+      case "rel": mark(x, y, r); ctx.fillStyle = C.accent; ctx.fill(); break;
+      case "off": mark(x, y, r); ctx.fillStyle = C["mark-off"]; ctx.fill(); break;
+      case "ind": mark(x, y, r); ctx.fillStyle = C.ind; ctx.fill(); break;
       case "lab":
         ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
         ctx.fillStyle = C.surface; ctx.fill(); ctx.lineWidth = 1.8; ctx.strokeStyle = C.lab; ctx.stroke(); break;
@@ -341,6 +341,8 @@
       default: ctx.moveTo(x - r * 0.6, y); ctx.lineTo(x + r * 0.6, y); ctx.lineWidth = 1.6; ctx.lineCap = "round"; ctx.strokeStyle = C["disc-nr"]; ctx.stroke();
     }
   }
+  /* a square with about the area of a circle of radius r */
+  function mark(x, y, r) { var h = r * 0.89; ctx.rect(x - h, y - h, 2 * h, 2 * h); }
   function roundSq(x, y, r) {
     if (ctx.roundRect) { ctx.roundRect(x - r, y - r, 2 * r, 2 * r, Math.min(1.5, r * 0.25)); } else { ctx.rect(x - r, y - r, 2 * r, 2 * r); }
   }
@@ -378,7 +380,7 @@
       paint(x, y, r, sty, al);
     }
     if (tipMark && tipMark.ca > 0.4) {
-      ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(tipMark.cx, tipMark.cy, tipMark.cr + 4, 0, TAU);
+      ctx.globalAlpha = 1; ctx.beginPath(); mark(tipMark.cx, tipMark.cy, tipMark.cr + 5);
       ctx.lineWidth = 2; ctx.strokeStyle = C.text; ctx.stroke();
     }
     ctx.globalAlpha = 1;
@@ -428,7 +430,7 @@
       var pts = Math.abs(lx - c.tx) < 1 ? [[lx, yl], [c.tx, ye]] : [[lx, yl], [lx, Math.max(yl, ye - 6)], [c.tx, ye]];
       if (c.ty != null) { pts.push([c.tx, c.ty - c.r - 4]); }
       g += '<polyline class="lead" points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>';
-      if (c.ty != null) { g += '<circle class="ring" cx="' + c.tx.toFixed(1) + '" cy="' + c.ty.toFixed(1) + '" r="' + (c.r + 3.5).toFixed(1) + '"/>'; }
+      if (c.ty != null) { g += CR.sq(c.tx, c.ty, c.r + 3, 'class="ring"'); }
       s += g + "</g>";
     });
     return s;
@@ -533,7 +535,7 @@
     /* the decode: shape and tag carry provenance, the colour repeats it */
     var lx0 = narrow ? r.x0 : g.px0, lx = lx0, ly = g.top - (narrow ? 34 : 46);
     var gapW = narrow ? "gap: lab minus Epoch" : "Gap: the lab's number minus Epoch's";
-    var items = [["lab", narrow ? "LAB: the lab" : "LAB: reported by the lab"], ["ind", narrow ? "IND: Epoch" : "IND: measured by Epoch AI"]];
+    var items = [["lab", narrow ? "the lab" : "reported by the lab"], ["ind", narrow ? "Epoch AI" : "measured by Epoch AI"]];
     var tot = measure(gapW, FONT_B);
     items.forEach(function (it) { tot += 15 + measure(it[1], FONT_B) + (narrow ? 12 : 22); });
     /* a legend wider than the region wraps, starting one line higher */
@@ -541,7 +543,7 @@
     if (wrap) { ly -= 17; }
     items.forEach(function (it) {
       s += '<g class="lg" transform="translate(' + (lx + 5).toFixed(1) + "," + (ly - 4).toFixed(1) + ')">' +
-        (it[0] === "ind" ? '<circle r="5" class="lg-ind"/>' : '<path d="M0 -5.5L5.5 0L0 5.5L-5.5 0Z" class="lg-lab"/>') + "</g>" + T(lx + 15, ly, it[1], "ax-t");
+        (it[0] === "ind" ? '<rect x="-4.5" y="-4.5" width="9" height="9" class="lg-ind"/>' : '<path d="M0 -5.5L5.5 0L0 5.5L-5.5 0Z" class="lg-lab"/>') + "</g>" + T(lx + 15, ly, it[1], "ax-t");
       lx += 15 + measure(it[1], FONT_B) + (narrow ? 12 : 22);
     });
     if (wrap && lx + measure(gapW, FONT_B) > r.x1) { lx = lx0; ly += 17; }
@@ -560,8 +562,8 @@
       if (narrow) { s += T(r.x0, rw.y - 15, p.e.model_name + ", " + bn, "c-h"); }
       else { s += T(r.x0 + g.lw, rw.y - 3, p.e.model_name, "c-h", "end") + T(r.x0 + g.lw, rw.y + 13, bn, "c-b", "end"); }
       var labLow = p.lab.value < p.ind.value;
-      var loT = labLow ? "LAB " + p.lab.value : "IND " + p.ind.value, hiT = labLow ? "IND " + p.ind.value : "LAB " + p.lab.value;
-      if (b - a < 4) { hiT = "LAB " + p.lab.value + ", IND " + p.ind.value; loT = ""; }
+      var loT = labLow ? "lab " + p.lab.value : "Epoch " + p.ind.value, hiT = labLow ? "Epoch " + p.ind.value : "lab " + p.lab.value;
+      if (b - a < 4) { hiT = "lab " + p.lab.value + ", Epoch " + p.ind.value; loT = ""; }
       if (loT) { s += T(a - 11, rw.y + 4, loT, "c-b", "end"); }
       s += T(b + 11, rw.y + 4, hiT, "c-b");
       /* the gap sits over its line; a line too short to carry it gets it after the values */
@@ -569,7 +571,7 @@
       else if (b - a >= 40) { s += T((a + b) / 2, rw.y - 8, gapT, "c-gap", "middle"); }
       else { s += T(b + 11 + measure(hiT, FONT_B) + 8, rw.y + 4, "gap " + gapT, "c-gap"); }
       var differ = p.labSet.lvl && p.indSet.lvl && p.labSet.lvl !== p.indSet.lvl;
-      s += T(narrow ? r.x0 : g.px0, rw.y + (narrow ? 20 : 25), "Lab: " + p.labSet.words + " / Epoch: " + p.indSet.words + (differ ? " (settings differ)" : ""), differ ? "ax-t ax-em" : "ax-t") + "</g>";
+      s += T(narrow ? r.x0 : g.px0, rw.y + (narrow ? 20 : 25), "Lab: " + p.labSet.words + ". Epoch: " + p.indSet.words + "." + (differ ? " (settings differ)" : ""), differ ? "ax-t ax-em" : "ax-t") + "</g>";
     });
     return s;
   }
@@ -622,7 +624,7 @@
 
   /* ======================= tooltips and keyboard ======================= */
   /* every mark reads its record: name, lab, date, then the value the view
-     draws, then each score on record with its LAB or IND tag and setting */
+     draws, then each score on record with who measured it and at what setting */
   function scoreRows(e, first) {
     var rows = [], benches = Object.keys(e._score || {}).sort(function (a, b) { return a === first ? -1 : b === first ? 1 : a < b ? -1 : 1; });
     benches.forEach(function (bk) {

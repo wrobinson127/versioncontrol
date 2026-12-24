@@ -36,6 +36,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="Version Control, home"><svg class="mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="4" height="4" rx="1" class="m0"/><rect x="7" y="1" width="4" height="4" rx="1" class="m2"/><rect x="13" y="1" width="4" height="4" rx="1" class="m0"/><rect x="1" y="7" width="4" height="4" rx="1" class="m1"/><rect x="7" y="7" width="4" height="4" rx="1" class="m3"/><rect x="13" y="7" width="4" height="4" rx="1" class="m2"/><rect x="1" y="13" width="4" height="4" rx="1" class="m0"/><rect x="7" y="13" width="4" height="4" rx="1" class="m1"/><rect x="13" y="13" width="4" height="4" rx="1" class="m4"/></svg><span class="brand-name">Version Control</span></a>
+  <a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>
   <nav class="topnav" aria-label="Sections">
     <a href="overview.html">Overview</a>
     <a href="story.html">Story</a>
@@ -45,9 +46,7 @@
     <a href="about.html">About</a>
   </nav>
   <div class="topact">
-    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views (Ctrl K)"><span>Search models, labs, views</span><kbd><span class="kmod">Ctrl</span> K</kbd></button>
-    <a class="btn btn-cmp" href="overview.html?compare=openai,anthropic" data-open-compare aria-haspopup="dialog">Compare <kbd>c</kbd></a>
-    <button type="button" class="btn btn-theme" data-theme-toggle aria-pressed="false"><span class="sr">Theme: </span><span class="tt-word">Dark</span></button>
+    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views">Search<span class="search-more">&nbsp;models, labs, views</span></button>
     <button type="button" class="btn btn-icon btn-help" data-open-help aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
   </div>
 </header>
@@ -55,8 +54,8 @@
 <div class="hm-stage" id="hm-stage">
 <section class="hm-hero" aria-labelledby="hm-h">
   <div class="hm-intro">
-    <h1 id="hm-h">The twelve labs we track now release a new AI model about <span id="hm-every">every three days</span>.</h1>
-    <p class="hm-what">Language and multimodal models from twelve major labs, added after review.</p>
+    <h1 id="hm-h">A new AI model about <span id="hm-every">every three days</span>.</h1>
+    <p class="hm-what">The pace at twelve major labs over the past year.</p>
     <nav class="hm-paths" aria-label="Start here">
       <a class="hm-go" href="story.html">Read the story</a>
       <a class="hm-also" href="overview.html">Explore the record</a>
@@ -65,15 +64,17 @@
     <p class="load-error" id="hm-fail" role="alert" hidden>The record could not be loaded in this session. Reloading the page retries.</p>
   </div>
   <figure class="hm-pulse" id="hm-pulse">
-    <div class="hm-plot" id="hm-plot" tabindex="0" role="slider" aria-label="Releases over time. Enter opens the release.">
+    <div class="hm-plot" id="hm-plot" tabindex="0" role="slider" aria-label="Releases over time. The arrow keys go back in time, one release at a time. Enter opens the release.">
       <svg class="hm-pic" id="hm-pic" aria-hidden="true"></svg>
       <p class="hm-read" id="hm-read"></p>
     </div>
     <div class="hm-labs" id="hm-labs" role="group" aria-label="Labs"></div>
-    <p class="hm-total"><span class="hm-n num" id="hm-n"><span class="sk"></span></span><span class="hm-nl" id="hm-nl">releases on record</span><span class="hm-end" id="hm-last"></span>
-      <span class="hm-slot"><span class="hm-cue" aria-hidden="true"><span class="hm-cue-m">Move across the chart to go back in time</span><span class="hm-cue-t">Drag to go back in time</span></span><a class="hm-open" id="hm-open" hidden></a></span></p>
+    <p class="hm-total"><span class="hm-n num" id="hm-n"><span class="sk"></span></span><span class="hm-nl" id="hm-nl">releases on record</span>
+      <span class="hm-slot"><a class="hm-open" id="hm-open" hidden></a></span></p>
     <p class="hm-end hm-end-l" id="hm-first"></p>
-    <div class="hm-years" id="hm-years" aria-hidden="true"></div>
+    <div class="hm-years" aria-hidden="true"><div id="hm-years"></div>
+      <div class="hm-when" id="hm-when"><svg viewBox="0 0 6 10" width="6" height="10"><path d="M5 1L1 5l4 4"/></svg><span id="hm-day"></span><svg viewBox="0 0 6 10" width="6" height="10"><path d="M1 1l4 4-4 4"/></svg></div>
+    </div>
     <p class="hm-src" id="hm-src"></p>
     <figcaption class="sr" id="hm-cap">Releases per month on the record.</figcaption>
   </figure>
@@ -82,7 +83,7 @@
 <section class="hm-takes" aria-label="Findings from the record">
   <ul class="hm-tl">
     <li class="hm-t" id="t-card"><span class="hm-tn num"><span class="sk"></span></span><span class="hm-tw">of checked releases came with a system card, the lab's safety report</span></li>
-    <li class="hm-t" id="t-pair"><span class="hm-tn num"><span class="sk"></span></span><span class="hm-tw">times a lab's own score beat the independent score</span></li>
+    <li class="hm-t hm-t-text" id="t-pair"><span class="hm-tw">Few releases have both a lab's own score and an independent one: too few to say whether labs overstate.</span></li>
   </ul>
 </section>
 </main>
@@ -95,6 +96,7 @@
       <a href="changes.html">Changes and corrections</a>
       <a href="https://github.com/wrobinson127/versioncontrol/issues/new" rel="external">Report an error</a>
       <a href="https://github.com/wrobinson127/versioncontrol" rel="external">Source on GitHub</a>
+      <button type="button" class="foot-theme" data-theme-toggle>Switch theme</button>
     </nav>
     <p class="foot-stamp" id="foot-update">Last successful update loads with the dataset.</p>
   </div>

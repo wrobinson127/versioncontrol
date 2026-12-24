@@ -103,6 +103,10 @@ with sync_playwright() as p:
             rows = pg.evaluate("""() => { const rs = [...document.querySelectorAll('.mrow')].slice(0, 40);
                 return [rs.length, rs.every(r => { const b = r.getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth; })]; }""")
             check(f"F5 list rows inside the viewport @{w}", rows[0] > 0 and rows[1], rows)
+            check(f"F5 the list stops at twenty @{w}", rows[0] == 20, rows[0])
+            pg.click("[data-more]"); pg.wait_for_timeout(200)
+            more = pg.evaluate("[document.querySelectorAll('.mrow').length, document.activeElement.dataset.i]")
+            check(f"F5 'Show 20 more' adds twenty and moves the focus to the first @{w}", more == [40, "20"], more)
             pg.click(".mrow"); pg.wait_for_timeout(300)
             sheet = pg.evaluate("""() => { const b = document.getElementById('inspector').getBoundingClientRect();
                 return [Math.round(b.left), Math.round(b.right), innerWidth, document.documentElement.scrollWidth]; }""")
@@ -120,14 +124,17 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1440, "height": 900})
     pg.goto(url + "explorer.html", wait_until="networkidle"); ready(pg)
     errs = site_dist.watch(pg)
+    pg.click("#x-more")
     pg.fill("#x-from", "2025-01-01"); pg.fill("#x-to", "2025-03-31")
     pg.wait_for_timeout(400)
     vals = pg.evaluate("[document.getElementById('x-from').value, document.getElementById('x-to').value, document.querySelector('#ex-count b').textContent, location.search]")
     check("F3 range holds", vals[0] == "2025-01-01" and vals[1] == "2025-03-31" and int(vals[2]) > 0
           and "from=2025-01-01" in vals[3] and "to=2025-03-31" in vals[3], vals)
     pg.reload(wait_until="networkidle"); ready(pg)
+    check("F3 the closed button counts the dates set", pg.inner_text("#x-more") == "More filters (2)", pg.inner_text("#x-more"))
     vals2 = pg.evaluate("[document.getElementById('x-from').value, document.getElementById('x-to').value]")
     check("F3 range survives a reload", vals2 == ["2025-01-01", "2025-03-31"], vals2)
+    pg.click("#x-more")
     # a reversed range is swapped, with a note saying so
     pg.fill("#x-to", "2025-01-01"); pg.wait_for_timeout(200)
     pg.fill("#x-from", "2025-06-30"); pg.wait_for_timeout(400)

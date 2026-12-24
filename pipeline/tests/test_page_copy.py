@@ -116,3 +116,18 @@ def test_every_page_links_error_reports():
     url = "https://github.com/wrobinson127/versioncontrol/issues/new"
     for p in PAGES:
         assert url in p.read_text(encoding="utf-8"), f"{p.name} has no Report an error link"
+
+
+def test_no_page_says_every_entry_was_approved():
+    """A script generated the entries built from Epoch AI's data; a person
+    approved their disclosure links, not the entries. The count of those
+    entries comes from the record, never from the text."""
+    root = pathlib.Path(__file__).resolve().parents[2]
+    pages = [*sorted((root / "site").glob("*.html")), root / "README.md", root / "docs" / "METHODOLOGY.md"]
+    for p in pages:
+        text = p.read_text(encoding="utf-8")
+        assert "Nothing appears until" not in text, p.name
+        assert "approves every entry before" not in text, p.name
+    about = (root / "site" / "about.html").read_text(encoding="utf-8")
+    assert "A script generated the older entries from Epoch AI's data" in about
+    assert "he approved their disclosure links" in about
