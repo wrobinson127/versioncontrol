@@ -220,6 +220,8 @@ def build_tiles(entries: list, run_date: str, pending: dict = None) -> dict:
         "last_release_date": last.isoformat(),
         "median_gap_days_this_year":
             round(statistics.median(year_gaps), 1) if year_gaps else None,
+        "average_gap_days_this_year":
+            round(sum(year_gaps) / len(year_gaps), 1) if year_gaps else None,
         "share_with_system_card": (round(with_link("system_card")
                                          / sc_researched, 3)
                                    if sc_researched else None),
