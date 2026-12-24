@@ -40,7 +40,7 @@ def _story_medians():
     """Year -> the median printed in the story's text version."""
     found = {}
     for y, body in re.findall(r"<h3>(\d{4}): [^<]*</h3><p>(.*?)</p>", STORY):
-        m = re.search(r"Median time between one release and the next: ([\d.]+) days", body)
+        m = re.search(r"Median time between one release and the next: ([\d.]+) days?", body)
         if m:
             found[y] = float(m.group(1))
     return found

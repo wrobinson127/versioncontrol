@@ -599,6 +599,405 @@
     "from": "Google DeepMind released Gemini 2.0 Pro, available as a public service without an API.",
     "to": "Google DeepMind released Gemini 2.0 Pro as an experimental model, available by public API."
    }
+  },
+  {
+   "id": "zai--glm-4.5v",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://github.com/zai-org/GLM-V"
+   ],
+   "set": {
+    "date": {
+     "from": "2025-08-15",
+     "to": "2025-08-11"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://github.com/zai-org/GLM-V",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2025-08-15. Z.ai's GitHub page says it released GLM-4.5V on 2025-08-11."
+  },
+  {
+   "id": "google-deepmind--gemma-2-27b",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://gemma.ai/models/releases/",
+    "https://blog.google/technology/developers/google-gemma-2/"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-06-24",
+     "to": "2024-06-27"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://gemma.ai/models/releases/",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-06-24. Google's list of Gemma releases gives 2024-06-27 for the 9B and 27B models."
+  },
+  {
+   "id": "zai--glm-4.5",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://z.ai/blog/glm-4.5"
+   ],
+   "set": {
+    "date": {
+     "from": "2025-08-05",
+     "to": "2025-07-28"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://z.ai/blog/glm-4.5",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2025-08-05. Z.ai's announcement is dated 2025-07-28."
+  },
+  {
+   "id": "alibaba-qwen--marco-o1",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://github.com/AIDC-AI/Marco-o1"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-10-16",
+     "to": "2024-11-13"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://github.com/AIDC-AI/Marco-o1",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-10-16. Alibaba's GitHub page for the model says it was released on 2024-11-13."
+  },
+  {
+   "id": "alibaba-qwen--ovis-7b",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://github.com/AIDC-AI/Ovis",
+    "https://arxiv.org/abs/2405.20797"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-06-17",
+     "to": "2024-06-14"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://github.com/AIDC-AI/Ovis",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-06-17. That is when the second version of the paper came out. Alibaba's GitHub page dates the launch of the first Ovis models 2024-06-14."
+  },
+  {
+   "id": "alibaba-qwen--ovis1.6-gemma2-9b",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://github.com/AIDC-AI/Ovis"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-09-16",
+     "to": "2024-09-19"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://github.com/AIDC-AI/Ovis",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-09-16. Alibaba's GitHub page for Ovis announced this model on 2024-09-19."
+  },
+  {
+   "id": "alibaba-qwen--qwen1.5-32b",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://qwenlm.github.io/blog/qwen1.5-32b/"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-02-05",
+     "to": "2024-04-02"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://qwenlm.github.io/blog/qwen1.5-32b/",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-02-05. Qwen announced the 32B size in its own post on 2024-04-02, two months after the first Qwen1.5 models."
+  },
+  {
+   "id": "alibaba-qwen--qwen2.5-32b",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://qwenlm.github.io/blog/qwen2.5/"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-09-17",
+     "to": "2024-09-19"
+    }
+   },
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-09-17. Qwen's announcement is dated 2024-09-19."
+  },
+  {
+   "id": "alibaba-qwen--qwen3.5-397b-a17b",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://github.com/QwenLM/Qwen3.8"
+   ],
+   "set": {
+    "date": {
+     "from": "2026-02-13",
+     "to": "2026-02-16"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://github.com/QwenLM/Qwen3.8",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2026-02-13. Qwen's GitHub page says the model was released on 2026-02-16."
+  },
+  {
+   "id": "alibaba-qwen--qwen3.8-2.4t-a95b",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://github.com/QwenLM/Qwen3.8"
+   ],
+   "set": {
+    "date": {
+     "from": "2026-08-08",
+     "to": "2026-08-12"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://github.com/QwenLM/Qwen3.8",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2026-08-08. Qwen's GitHub page says the weights became available on 2026-08-12."
+  },
+  {
+   "id": "alibaba-qwen--qwq-plus",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+   ],
+   "set": {
+    "date": {
+     "from": "2025-04-08",
+     "to": "2025-03-05"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2025-04-08. Alibaba Cloud's release notes list QwQ-Plus on 2025-03-05."
+  },
+  {
+   "id": "alibaba-qwen--seallm-7b-v2.5",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://github.com/DAMO-NLP-SG/SeaLLMs"
+   ],
+   "set": {
+    "date": {
+     "from": "2023-12-01",
+     "to": "2024-04-12"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://github.com/DAMO-NLP-SG/SeaLLMs",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2023-12-01. That is when the first SeaLLM models came out. Alibaba's GitHub page dates version 2.5 2024-04-12."
+  },
+  {
+   "id": "google-deepmind--c2s-scale",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://blog.google/technology/ai/google-gemma-ai-cancer-therapy-discovery/",
+    "https://github.com/vandijklab/cell2sentence"
+   ],
+   "set": {
+    "date": {
+     "from": "2025-10-11",
+     "to": "2025-10-15"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://blog.google/technology/ai/google-gemma-ai-cancer-therapy-discovery/",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2025-10-11. Google's announcement is dated 2025-10-15."
+  },
+  {
+   "id": "google-deepmind--gemini-1.0-pro-vision",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://aistudio.google.com/docs/changelog"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-02-15",
+     "to": "2023-12-13"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://aistudio.google.com/docs/changelog",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-02-15. Google's API change log lists the model, then called gemini-pro-vision, on 2023-12-13."
+  },
+  {
+   "id": "google-deepmind--gemini-2.5-flash-lite",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://aistudio.google.com/docs/changelog",
+    "https://blog.google/products/gemini/gemini-2-5-model-family-expands/"
+   ],
+   "set": {
+    "date": {
+     "from": "2025-06-15",
+     "to": "2025-06-17"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://aistudio.google.com/docs/changelog",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2025-06-15. Google announced the model, as a preview, on 2025-06-17."
+  },
+  {
+   "id": "google-deepmind--gemma-1.1-7b-instruct",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://gemma.ai/models/releases/"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-02-24",
+     "to": "2024-04-05"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://gemma.ai/models/releases/",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-02-24. Google's list of Gemma releases gives 2024-04-05 for Gemma 1.1."
+  },
+  {
+   "id": "deepseek--deepseek-v3",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://api-docs.deepseek.com/news/news1226"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-12-24",
+     "to": "2024-12-26"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://api-docs.deepseek.com/news/news1226",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-12-24. DeepSeek's announcement is dated 2024-12-26."
+  },
+  {
+   "id": "mistral--mistral-large-2.1",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://docs.mistral.ai/getting-started/changelog",
+    "https://mistral.ai/news/pixtral-large"
+   ],
+   "set": {
+    "date": {
+     "from": "2024-11-15",
+     "to": "2024-11-18"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://docs.mistral.ai/getting-started/changelog",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2024-11-15. Mistral's change log lists the release on 2024-11-18."
+  },
+  {
+   "id": "mistral--mistral-small-3.2",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://docs.mistral.ai/getting-started/changelog"
+   ],
+   "set": {
+    "date": {
+     "from": "2025-06-15",
+     "to": "2025-06-20"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://docs.mistral.ai/getting-started/changelog",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2025-06-15. Mistral's change log lists the release on 2025-06-20."
+  },
+  {
+   "id": "meta--code-llama-34b",
+   "checked_on": "2026-12-24",
+   "evidence": [
+    "https://ai.meta.com/blog/code-llama-large-language-model-coding/"
+   ],
+   "set": {
+    "date": {
+     "from": "2023-08-14",
+     "to": "2023-08-24"
+    }
+   },
+   "add_sources": [
+    {
+     "url": "https://ai.meta.com/blog/code-llama-large-language-model-coding/",
+     "retrieval_date": "2026-12-24"
+    }
+   ],
+   "correction_note": "The date was corrected on 2026-12-24. The entry said 2023-08-14. Meta's announcement is dated 2023-08-24."
   }
  ]
 }
