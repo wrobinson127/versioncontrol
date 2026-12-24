@@ -41,18 +41,6 @@
    "researched": true
   },
   {
-   "entry_id": "meta--incoder-6.7b",
-   "model_name": "Incoder-6.7B",
-   "date": "2023-04-09",
-   "system_card": "NOT_DISCLOSED",
-   "model_card": "https://huggingface.co/facebook/incoder-6B",
-   "usage_policy": "NOT_DISCLOSED",
-   "paper": "https://arxiv.org/abs/2204.05999",
-   "status": "APPROVED",
-   "notes": "Researched 2026-10-19 (system_card, model_card, usage_policy). model_card: HF facebook/incoder-6B card fetched 200 (InCoder 6B is the 6.7B model of arXiv 2204.05999, which the card links). system_card: not found: checked the HF card, the dpfried/incoder GitHub and the project site link. usage_policy: not found: released under CC-BY-NC-4.0, with no acceptable use policy. Evidence: docs/evidence/disclosure_research_2026-10-19/meta.md. Approved by Walker Robinson, 2026-10.",
-   "researched": true
-  },
-  {
    "entry_id": "meta--imagebind",
    "model_name": "ImageBind",
    "date": "2023-05-09",

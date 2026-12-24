@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "4324d95d2c2f9ae68ce71ded7d6324ca9f70c0dc674da79a795307827c8f625b"
+      "sha256": "ae9aba29723bfb5eb1c1519f32a2a77584d2a75b7127844d65e7c056c26857fe"
     },
     "data/derived/views.json.gz": {
-      "sha256": "55c5bf3ec986aa5e42cb501ec14eb1543f4530e8c8820ca10f1422dd5faa11da"
+      "sha256": "5a2c132f922f6dee792a002136d91daee97d495fb66b344d4f9341955bb24eed"
     }
   },
-  "entry_count": 409,
+  "entry_count": 408,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -21,7 +21,7 @@
       "sha256": "49f59cea7405285a11e2deae9a4c2508fdf090ece1caaeb29ba85df3371d0a7a"
     },
     "data/entries/2023.json.gz": {
-      "count": 44,
+      "count": 43,
       "ids": [
         "meta--llama-65b",
         "meta--llama-33b",
@@ -29,7 +29,6 @@
         "google-deepmind--flan-ul2",
         "anthropic--claude",
         "openai--gpt-4",
-        "meta--incoder-6.7b",
         "anthropic--claude-1.3",
         "meta--imagebind",
         "google-deepmind--palm-2",
@@ -68,7 +67,7 @@
         "google-deepmind--gemini-1.0-pro-vision",
         "google-deepmind--gemini-nano-1"
       ],
-      "sha256": "9e4be2d4a68789e5bd5decccddf7cfe1043cc4302478dbc39639d80b37a93cbd"
+      "sha256": "19f9a6645273c189dd69b860e64a1228835dd8abc4300e64cad0fd6e930f7f5d"
     },
     "data/entries/2024.json.gz": {
       "count": 97,
@@ -263,7 +262,6 @@
         "cohere--command-a-translate",
         "openai--gpt-realtime",
         "xai--grok-code-fast-1",
-        "alibaba-qwen--qwen3-max",
         "google-deepmind--embeddinggemma",
         "alibaba-qwen--qwen3-next-80b-a3b",
         "openai--gpt-5-codex",
@@ -275,6 +273,7 @@
         "alibaba-qwen--qwen3-omni-30b-a3b",
         "deepseek--deepseek-v3.1-terminus",
         "alibaba-qwen--qwen3-vl-235b-a22b",
+        "alibaba-qwen--qwen3-max",
         "google-deepmind--gemini-robotics-er-1.5",
         "anthropic--claude-sonnet-4.5",
         "deepseek--deepseek-v3.2-exp",
@@ -308,7 +307,7 @@
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "78431c839c6d80ed8fd17ff6759779dc9a11dc49c452048e08706bb15e45916a"
+      "sha256": "0e585f5cbb030cbfa9b4198f75c7017eb7e69705793df340f2999b982e078704"
     },
     "data/entries/2026.json.gz": {
       "count": 135,
@@ -371,13 +370,13 @@
         "alibaba-qwen--qwen3.7-text-embedding",
         "moonshot--kimi-k3",
         "xai--grok-4.5",
-        "alibaba-qwen--qwen-3.8-max",
         "google-deepmind--gemini-3.5-flash-lite",
         "google-deepmind--gemini-3.6-flash",
         "anthropic--claude-opus-5",
         "alibaba-qwen--qwen3.7-flash",
         "google-deepmind--gemini-robotics-er-2",
         "deepseek--deepseek-v4-flash-0731",
+        "alibaba-qwen--qwen-3.8-max",
         "meta--muse-spark-1.2",
         "cohere--north-micro-vision-instruct",
         "meta--muse-glimmer",
@@ -449,7 +448,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "74b340b9536e7636211f2c56d111747a41b1b904f814c24805e72ce27dcadaa3"
+      "sha256": "dfb1dd2202dfeba620181deb2b323c1b791d2273a972b09b51769287ebb74fd9"
     }
   },
   "schema_version": 1

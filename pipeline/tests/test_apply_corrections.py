@@ -77,3 +77,13 @@ def test_a_moved_date_or_an_unlisted_field_is_reported(tmp_path, entry):
         entries = [dict(entry)]
         assert ac.apply_rows(entries, str(tmp_path))["problems"]
         assert entries[0] == entry
+
+
+def test_a_source_about_another_version_is_taken_off(tmp_path, entry):
+    gone = {"kind": "lab_link", "url": "https://example.com/preview", "retrieval_date": "2026-08-24"}
+    row = {"id": entry["id"], "evidence": [], "remove_sources": [gone["url"]]}
+    _table(tmp_path, [row])
+    entries = [{**entry, "sources": entry["sources"] + [gone]}]
+    assert ac.apply_rows(entries, str(tmp_path))["applied"] == [entry["id"]]
+    assert entries[0]["sources"] == entry["sources"]
+    assert ac.apply_rows(entries, str(tmp_path)) == {"applied": [], "problems": []}

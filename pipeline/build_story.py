@@ -437,7 +437,7 @@ def _growth(a, b):
     """How a count changed, in words a reader can check against the chart."""
     r = b / a if a else 0
     if r >= 3.05: return "more than tripled"
-    if r >= 2.95: return "tripled"
+    if r >= 3: return "tripled"
     if r >= 2.5: return "nearly tripled"
     if r >= 2.05: return "more than doubled"
     if r >= 1.95: return "doubled"

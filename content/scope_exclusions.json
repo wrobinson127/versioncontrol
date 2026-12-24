@@ -87,5 +87,15 @@
     "source_url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/",
     "ruled_on": "2026-12-23",
     "removed_on": "2026-12-23"
+  },
+  {
+    "id": "meta--incoder-6.7b",
+    "model_name": "InCoder-6.7B",
+    "org": "meta",
+    "epoch_says": "Open weights (non-commercial)",
+    "reason": "Meta's paper on InCoder came out on 2022-04-12, before the record starts on 2022-11-30. We listed the model because Epoch AI dates it 2023-04-09, which is when the third version of the paper came out.",
+    "source_url": "https://arxiv.org/abs/2204.05999",
+    "ruled_on": "2026-12-24",
+    "removed_on": "2026-12-24"
   }
 ]

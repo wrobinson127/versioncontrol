@@ -82,9 +82,9 @@ def test_the_system_card_share_stands_beside_the_share_with_either_card():
         assert "safety report" not in page
     readme = (SITE.parent / "README.md").read_text(encoding="utf-8")
     assert "a system card or a model card. " + graded in readme and "safety report" not in readme
-    if "holds 393 releases" in readme and sn == 354:  # the README names its date; its figures hold for that record
-        assert (sk, sn, ek, en) == (85, 354, 277, 346)
-        assert either in readme and "Of 354 releases that were checked, 24% came with a document called a system card." in readme
+    if "holds 392 releases" in readme and sn == 353:  # the README names its date; its figures hold for that record
+        assert (sk, sn, ek, en) == (85, 353, 276, 345)
+        assert either in readme and "Of 353 releases that were checked, 24% came with a document called a system card." in readme
 
 
 def test_the_story_says_when_the_labs_were_chosen():

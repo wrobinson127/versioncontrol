@@ -1,12 +1,12 @@
 {
   "delta_chips": 74,
   "entries_with_numbers": 139,
-  "entry_count": 409,
+  "entry_count": 408,
   "first_date": "2022-11-30",
   "last_date": "2026-12-22",
   "last_successful_update": "2026-12-24",
   "refused_comparisons": 3,
-  "releases": 393,
+  "releases": 392,
   "removed": [
     {
       "id": "openai--gpt-5.6-cyber",
@@ -71,6 +71,14 @@
       "reason": "This is Gemma 3 compressed (quantized) to run on home computers. Gemma 3 already has its own entry, and we don't count quantized copies.",
       "removed_on": "2026-12-23",
       "source_url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/"
+    },
+    {
+      "id": "meta--incoder-6.7b",
+      "model_name": "InCoder-6.7B",
+      "org": "meta",
+      "reason": "Meta's paper on InCoder came out on 2022-04-12, before the record starts on 2022-11-30. We listed the model because Epoch AI dates it 2023-04-09, which is when the third version of the paper came out.",
+      "removed_on": "2026-12-24",
+      "source_url": "https://arxiv.org/abs/2204.05999"
     }
   ],
   "revisions": 16

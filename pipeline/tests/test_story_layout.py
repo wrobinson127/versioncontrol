@@ -311,6 +311,7 @@ def test_growth_words_do_not_round_up():
     """43 to 123 is 2.86 times, which is not tripled."""
     from pipeline.build_story import _growth
     assert _growth(43, 123) == "nearly tripled"
+    assert _growth(42, 124) == "nearly tripled"
     assert _growth(100, 300) == "tripled"
     assert _growth(100, 192) == "nearly doubled"
     assert _growth(100, 200) == "doubled"

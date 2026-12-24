@@ -6,7 +6,7 @@ Live: [versioncontrol.walker-robinson.com](https://versioncontrol.walker-robinso
 
 ![The overview page: releases by lab and by week](docs/overview.png)
 
-As of 23 December 2026, the record holds 393 releases. Of 354 releases that were checked, 24% came with a document called a system card. Of 346 releases checked for both documents, 80% came with a system card or a model card. For this record, nobody graded what these documents say.
+As of 24 December 2026, the record holds 392 releases. Of 353 releases that were checked, 24% came with a document called a system card. Of 345 releases checked for both documents, 80% came with a system card or a model card. For this record, nobody graded what these documents say.
 
 Limits:
 - The record covers twelve labs only.
