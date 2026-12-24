@@ -1599,6 +1599,11 @@
     "found_by": "cdx",
     "via": "existing"
   },
+  "https://help.aliyun.com/en/model-studio/decision-model-tuning-guide": {
+    "archived_url": "https://web.archive.org/web/20261224023719/https://help.aliyun.com/en/model-studio/decision-model-tuning-guide",
+    "checked": "2026-12-24",
+    "via": "saved"
+  },
   "https://help.aliyun.com/zh/model-studio/models?scm=20140722.S_help%40%40%E6%96%87%E6%A1%A3%40%402840914.S_BB1%40bl%2BBB2%40bl%2BRQW%40ag0%2Bos0.ID_2840914-RL_plus-LOC_doc%7EUND%7Eab-OR_ser-PAR1_2102029c17437872399601371d08f3-V_4-P0_0-P1_0&spm=a2c4g.11186623.help-search.i20": {
     "archived_url": "https://web.archive.org/web/20260102000131/https://help.aliyun.com/zh/model-studio/models?scm=20140722.S_help%40%40%E6%96%87%E6%A1%A3%40%402840914.S_BB1%40bl%2BBB2%40bl%2BRQW%40ag0%2Bos0.ID_2840914-RL_plus-LOC_doc%7EUND%7Eab-OR_ser-PAR1_2102029c17437872399601371d08f3-V_4-P0_0-P1_0&spm=a2c4g.11186623.help-search.i20",
     "checked": "2026-10-19",
@@ -3574,6 +3579,11 @@
     "found_by": "cdx",
     "via": "existing"
   },
+  "https://www.alibabacloud.com/help/en/model-studio/decision-model-api": {
+    "archived_url": "https://web.archive.org/web/20261224025105/https://www.alibabacloud.com/help/en/model-studio/decision-model-api",
+    "checked": "2026-12-24",
+    "via": "saved"
+  },
   "https://www.alibabacloud.com/help/en/model-studio/machine-translation": {
     "archived_url": "https://web.archive.org/web/20260218174824/https://www.alibabacloud.com/help/en/model-studio/machine-translation",
     "checked": "2026-12-23",
@@ -3584,6 +3594,7 @@
     "archived_url": "https://web.archive.org/web/20261013084113/https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
     "checked": "2026-10-19",
     "entry_overrides": {
+      "alibaba-qwen--decision-model": "https://web.archive.org/web/20261224025039/https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
       "alibaba-qwen--qwen4-max": "https://web.archive.org/web/20261117022330/https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
     },
     "via": "existing"
