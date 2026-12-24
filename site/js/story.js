@@ -91,7 +91,7 @@
     pairs.forEach(function (p) { p.labSet = CR.labSetting(p.lab.configuration); p.indSet = CR.indSetting(p.ind.configuration); });
     return { D: D, E: E, cells: cells, labs: labs, gpqa: gpqa, gpqaPts: gpqaPts, asOf: asOf, curY: curY, prevY: prevY, prevCut: prevCut,
       curN: curN, prevN: prevN, bw: { n: wk[bw], monday: wkMon[bw] }, years: years, yearly: D.views.cadence.yearly, pairs: pairs,
-      dm: D.views.disclosure_matrix, medGap: D.views.tiles.median_gap_days_this_year };
+      dm: D.views.disclosure_matrix, avgGap: D.views.tiles.average_gap_days_this_year };
   }
 
   /* ======================= marks ======================= */
@@ -450,7 +450,7 @@
       { tx: (wkx0 + wkx1) / 2, h: narrow ? "Busiest week" : "Busiest week: " + S.bw.n + " releases", b: narrow ? S.bw.n + " releases" : "week of " + wk0 }];
     if (!narrow) {
       var bx0 = g.tx(S.curY + "-01-01"), bx1 = g.tx(S.asOf < l.date ? S.asOf : l.date);
-      list.push({ tx: (bx0 + bx1) / 2, br: [bx0, bx1], h: S.curY + " so far: " + S.curN + " releases", b: "median gap between releases: " + S.medGap + " days" });
+      list.push({ tx: (bx0 + bx1) / 2, br: [bx0, bx1], h: S.curY + " so far: " + S.curN + " releases", b: "average gap between releases: " + S.avgGap + " days" });
     }
     list.push({ tx: lm.x, ty: lm.y, r: lm.r, h: narrow ? "Newest" : "Newest: " + l.model_name, b: l.date });
     return s + callouts(list, r, r.y0 - (narrow ? 48 : 64));

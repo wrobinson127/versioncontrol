@@ -15,6 +15,7 @@ Row fields, all but `id` and `evidence` optional:
                     `model_name` and `availability_class`
   remove_variants   names to take off the entry's variant list
   parameters        a lab-stated count, where the entry had none
+  remove_sources    URLs to take off, where a page is about another version
   add_sources       lab pages to cite, each {"url", "retrieval_date"}
   epoch_access_seen Epoch's newer access value, where the entry keeps its
                     access at release (read by record_check only)
@@ -78,6 +79,8 @@ def _apply_row(entry: dict, row: dict) -> dict:
             raise ValueError(f"parameters is now {e['parameters']!r}")
         e["parameters"] = float(row["parameters"])
         e["parameters_basis"] = "lab"
+    if row.get("remove_sources"):
+        e["sources"] = [s for s in e["sources"] if s["url"] not in row["remove_sources"]]
     cited = {s["url"] for s in e["sources"]}
     for s in row.get("add_sources", []):
         if s["url"] not in cited:

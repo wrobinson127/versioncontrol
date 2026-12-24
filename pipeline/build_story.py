@@ -250,7 +250,7 @@ def _swe_copy(o):
 
 SWE_CLIMB_COPY = {o: (NMSHORT[o], _swe_copy(o)) for o in SWE_CASE_ORDER}
 
-# ---- per-year notes: labs active, first appearances, median gap, busiest week ----
+# ---- per-year notes: labs active, first appearances, average gap, busiest week ----
 traj_yr_vals = defaultdict(list)
 for r in _rel_t:
     if r["entry_id"] in score_by_entry:
@@ -274,14 +274,12 @@ for _a, _b in zip(_dates_all, _dates_all[1:]):
         _gaps_by_y[_b[:4]].append((date.fromisoformat(_b) - date.fromisoformat(_a)).days)
 
 
-def _median(v):
-    v = sorted(v); n = len(v)
-    if not n: return None
-    m = v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
-    return int(m) if float(m).is_integer() else m
+def _average(v):
+    m = round(sum(v) / len(v), 1)
+    return int(m) if m.is_integer() else m
 
 
-MEDGAP = {y: _median(v) for y, v in _gaps_by_y.items()}
+AVGGAP = {y: _average(v) for y, v in _gaps_by_y.items()}
 
 
 def _busiest_week(y):
@@ -305,8 +303,8 @@ def _pulse_note(y):
     new = [o for o, fy in _first_y.items() if fy == y]
     if new and y > slots[0]:
         s += f" First on record this year: {_list_names(new)}."
-    if MEDGAP.get(y) is not None:
-        s += f" Median time between one release and the next: {MEDGAP[y]} {'day' if MEDGAP[y] == 1 else 'days'}."
+    if AVGGAP.get(y) is not None:
+        s += f" Average time between one release and the next: {AVGGAP[y]} {'day' if AVGGAP[y] == 1 else 'days'}."
     bw = _busiest_week(y)
     if bw > 1:
         s += f" The busiest week brought {bw} releases."
@@ -437,7 +435,7 @@ def _growth(a, b):
     """How a count changed, in words a reader can check against the chart."""
     r = b / a if a else 0
     if r >= 3.05: return "more than tripled"
-    if r >= 2.95: return "tripled"
+    if r >= 3: return "tripled"
     if r >= 2.5: return "nearly tripled"
     if r >= 2.05: return "more than doubled"
     if r >= 1.95: return "doubled"
@@ -451,9 +449,9 @@ _yearly_rows = [[y["year"], str(y["releases"]), str(y["revisions"])] for y in V[
 CHOICE = (f"The {nword(N_LABS)} labs were chosen in July 2026 and the same list is applied back to {_yearly_rows[0][0]}, "
           "so part of the rise reflects that choice.")
 _n_rev = sum(y["revisions"] for y in V["cadence"]["yearly"])
-_g0, _g1 = MEDGAP[_hero_first_y], MEDGAP[_hero_last_y]
+_g0, _g1 = AVGGAP[_hero_first_y], AVGGAP[_hero_last_y]
 H1 = f"Releases {_growth(_hero_first_n, _hero_last_n)} from {_hero_first_y} to {_hero_last_y}"
-STEP1 = (f"<p>Pooled across the {nword(N_LABS)} labs, the median wait between one release and the next "
+STEP1 = (f"<p>Pooled across the {nword(N_LABS)} labs, the average wait between one release and the next "
          f"{'fell' if _g1 < _g0 else 'rose' if _g1 > _g0 else 'held'} from {_g0} days in {_hero_first_y} to {_g1} in {_hero_last_y}.</p>"
          f"<p>{CHOICE}</p>"
          f"<p>Revisions, updates to a model already on record, are left out of these counts: {_n_rev} so far.</p>")

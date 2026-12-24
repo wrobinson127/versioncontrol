@@ -207,6 +207,7 @@ def test_tiles():
     # misleading day count when updates stop
     assert t["last_release_date"] == "2026-02-10"
     assert t["median_gap_days_this_year"] == 20
+    assert t["average_gap_days_this_year"] == 20
     assert t["share_with_system_card"] == round(1 / 3, 3)
     assert t["papers_on_record"] == 0
     assert t["system_card_links_pending"] == 7
