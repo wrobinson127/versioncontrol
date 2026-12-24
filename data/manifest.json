@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "413711955ecd435850b546ceb7fb2d21a308a3a56a7a6450ae7b9f719837175a"
+      "sha256": "1a1c8c5624a8f7d51bad96a36371bc490beb39592d32d920b686d1297bdcd5fe"
     },
     "data/derived/views.json.gz": {
-      "sha256": "004a110c802c9b66c055f840a2b4df4aa8ea611123bf02367e74330234f99e1c"
+      "sha256": "2bb411d39f8d35583599fda95b461c490f2ab0eabec4174266a71792eaa4abf2"
     }
   },
-  "entry_count": 408,
+  "entry_count": 409,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -311,7 +311,7 @@
       "sha256": "d42f1ec47e735b654b006afb3019b578748ea434b2cfa27c1fca02eb3c10fa45"
     },
     "data/entries/2026.json.gz": {
-      "count": 134,
+      "count": 135,
       "ids": [
         "google-deepmind--translategemma-27b",
         "zai--glm-4.7-flash",
@@ -431,6 +431,7 @@
         "openai--gpt-6.2-sol",
         "google-deepmind--gemini-4-neon",
         "zai--glm-5.4",
+        "alibaba-qwen--decision-model",
         "mistral--mistral-multimodal-embed",
         "amazon--amazon-ergo",
         "google-deepmind--medgemma-2",
@@ -448,7 +449,7 @@
         "anthropic--claude-sonnet-5.6",
         "moonshot--kimi-k3.2-flash"
       ],
-      "sha256": "49d5ecde2a0ce6a81fbdd37fc7150aa3f1d217699880017b82e551043bdfa8d6"
+      "sha256": "d1c95dcbedca7b33ec27355a07a0f4b5b521e9c28ebd9a93958cf0e5aeac8c58"
     }
   },
   "schema_version": 1
