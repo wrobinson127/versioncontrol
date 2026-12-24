@@ -374,7 +374,7 @@ with sync_playwright() as p:
                 got = pg.evaluate("""() => [document.getElementById('hm-n').textContent, document.querySelectorAll('.hm-l').length,
                     [...document.querySelectorAll('.hm-t:not(.gone)')].map(t => t.innerText), document.querySelectorAll('.hm-t').length]""")
                 check(f"home count, one line per release and findings load from the record @{w}",
-                      got[0].replace(",", "").isdigit() and str(got[1]) == got[0].replace(",", "") and got[3] >= 2 and len(got[2]) == got[3] and any(c.isdigit() for c in got[2][0]) and " pairs are too few" in got[2][1], got)
+                      got[0].replace(",", "").isdigit() and str(got[1]) == got[0].replace(",", "") and got[3] >= 3 and len(got[2]) == got[3] and all("%" in t for t in got[2][:2]) and "nobody graded" in got[2][1] and " pairs are too few" in got[2][2], got)
                 every = pg.evaluate("document.getElementById('hm-every').textContent")
                 check(f"home title's pace matches the record @{w}", every == EXPECT_EVERY, [every, EXPECT_EVERY])
                 pg.focus("#hm-plot")

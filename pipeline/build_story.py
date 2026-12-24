@@ -447,11 +447,15 @@ def _growth(a, b):
     return f"fell by {round((1 - r) * 100)}%"
 
 
+_yearly_rows = [[y["year"], str(y["releases"]), str(y["revisions"])] for y in V["cadence"]["yearly"]]
+CHOICE = (f"The {nword(N_LABS)} labs were chosen in July 2026 and the same list is applied back to {_yearly_rows[0][0]}, "
+          "so part of the rise reflects that choice.")
 _n_rev = sum(y["revisions"] for y in V["cadence"]["yearly"])
 _g0, _g1 = MEDGAP[_hero_first_y], MEDGAP[_hero_last_y]
 H1 = f"Releases {_growth(_hero_first_n, _hero_last_n)} from {_hero_first_y} to {_hero_last_y}"
 STEP1 = (f"<p>Pooled across the {nword(N_LABS)} labs, the median wait between one release and the next "
          f"{'fell' if _g1 < _g0 else 'rose' if _g1 > _g0 else 'held'} from {_g0} days in {_hero_first_y} to {_g1} in {_hero_last_y}.</p>"
+         f"<p>{CHOICE}</p>"
          f"<p>Revisions, updates to a model already on record, are left out of these counts: {_n_rev} so far.</p>")
 
 _sc_labs_none = [o for o in REG
@@ -466,11 +470,25 @@ def _doc_share(art, y):
     return k, len(rows), (round(100 * k / len(rows)) if rows else 0)
 
 
+def _either_share():
+    """Releases with a system card or a model card, of those checked for both."""
+    rows = [c for c in (r["cells"] for r in rel if r["org"] in ro)
+            if "not_researched" not in (c.get("system_card", "not_researched"), c.get("model_card", "not_researched"))]
+    k = sum(1 for c in rows if "disclosed" in (c["system_card"], c["model_card"]))
+    return k, len(rows), (round(100 * k / len(rows)) if rows else 0)
+
+
+_sc_k, _sc_n = sum(_sc_dis.values()), sum(_sc_res.values())
+_ei_k, _ei_n, _ei_pct = _either_share()
+# The chart beside the step already gives the system card share.
+EITHER = (f"Of {_ei_n} releases checked for both documents, {_ei_pct}% came with a system card or a model card. "
+          "For this record, nobody graded what these documents say.")
 _mc0, _mc1 = _doc_share("model_card", _D0), _doc_share("model_card", _D1)
 _up0, _up1 = _doc_share("usage_policy", _D0), _doc_share("usage_policy", _D1)
 H2 = (f"{_cap(nword(len(_sc_labs_none)))} of the {nword(N_LABS)} labs have no system card on any checked release"
       if _sc_labs_none else "Every lab has a system card on record for at least one checked release")
-STEP2 = (f"<p>Model cards: {_mc0[0]} of {_mc0[1]} checked releases in {_D0} ({_mc0[2]}%), {_mc1[0]} of {_mc1[1]} in {_D1} so far ({_mc1[2]}%). "
+STEP2 = (f"<p>{EITHER}</p>"
+         f"<p>Model cards: {_mc0[0]} of {_mc0[1]} checked releases in {_D0} ({_mc0[2]}%), {_mc1[0]} of {_mc1[1]} in {_D1} so far ({_mc1[2]}%). "
          f"Usage policies: {_up0[0]} of {_up0[1]} ({_up0[2]}%), then {_up1[0]} of {_up1[1]} ({_up1[2]}%).</p>")
 
 _open_best = max(((score_by_entry[r["entry_id"]], r["date"], r["model_name"]) for r in _rel_t
@@ -578,7 +596,6 @@ def _svg(w, h, label, inner, cls="fig-svg"):
             f"{inner}</svg>")
 
 
-_yearly_rows = [[y["year"], str(y["releases"]), str(y["revisions"])] for y in V["cadence"]["yearly"]]
 _DISC_SLOTS = [("system_card", "System card"), ("model_card", "Model card"), ("usage_policy", "Usage policy"), ("paper", "Paper")]
 _lab_disc_rows = []
 for o in REG:
@@ -597,10 +614,13 @@ _pair_rows = [[esc(p["model"]), p["benchlabel"], str(p["lab"]), str(p["ind"]), e
 
 FALLBACK = ("".join(_nfb(h, b) for (_, h, b) in PULSE_NOTES)
             + _table("Releases and revisions per year. Revisions are counted apart.", ["Year", "Releases", "Revisions"], _yearly_rows)
+            + _nfb("How the labs were chosen", CHOICE)
             + "".join(_nfb(f"{ACCEL_COPY[o][0]}: the wait between releases", ACCEL_COPY[o][1]) for o in CASE_ORDER)
             + "".join(_table(f"Releases per lab, by document: {name.lower()}.", ["Lab", "On record", "Not disclosed", "Not yet checked"],
                              [[row[0]] + row[1 + 3 * i:4 + 3 * i] for row in _lab_disc_rows])
                       for i, (_, name) in enumerate(_DISC_SLOTS))
+            + _nfb("System cards and model cards", f"Across all years, {round(100 * _sc_k / _sc_n)}% of {_sc_n} checked releases "
+                   f"came with a document called a system card. {EITHER}")
             + "".join(_nfb(h, b) for (_, h, b) in TRAJ_NOTES)
             + "".join(_nfb(f"{TRAJ_COPY[o][0]}: independent GPQA Diamond scores", TRAJ_COPY[o][1]) for o in CASE_ORDER)
             + _nfb("A second benchmark", SWE_NOTE)

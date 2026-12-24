@@ -6,7 +6,7 @@ Live: [versioncontrol.walker-robinson.com](https://versioncontrol.walker-robinso
 
 ![The overview page: releases by lab and by week](docs/overview.png)
 
-As of 23 December 2026, the record holds 393 releases. Of 354 releases that were checked, 24% came with a system card, the lab's safety report.
+As of 23 December 2026, the record holds 393 releases. Of 354 releases that were checked, 24% came with a document called a system card. Of 346 releases checked for both documents, 80% came with a system card or a model card. For this record, nobody graded what these documents say.
 
 Limits:
 - The record covers twelve labs only.
@@ -33,7 +33,7 @@ The full rules, the scope and the known limits are in `docs/METHODOLOGY.md`, whi
 ## Commands
 
 ```
-python -m pytest -q                       # 414 tests
+python -m pytest -q                       # 416 tests
 python -m pipeline.validate               # every entry against the schema and provenance rules
 python -m pipeline.build_story --check    # fail if site/story.html has drifted from the data
 python tools/check_pages.py .             # browser checks on every page (Playwright + Chromium)
