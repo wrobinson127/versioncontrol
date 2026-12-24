@@ -139,6 +139,11 @@
     "found_by": "cdx",
     "via": "existing"
   },
+  "https://aistudio.google.com/docs/models/gemini-decision-1": {
+    "archived_url": "https://web.archive.org/web/20261219110443/https://aistudio.google.com/docs/models/gemini-decision-1",
+    "checked": "2026-12-23",
+    "via": "existing"
+  },
   "https://aistudio.google.com/docs/models/gemini-decision-2": {
     "archived_url": "https://web.archive.org/web/20261222003457/https://aistudio.google.com/docs/models/gemini-decision-2",
     "checked": "2026-12-23",
@@ -866,6 +871,11 @@
   "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2": {
     "archived_url": "https://web.archive.org/web/20261016010937/https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2",
     "checked": "2026-10-19",
+    "via": "existing"
+  },
+  "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/": {
+    "archived_url": "https://web.archive.org/web/20261223135610/https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+    "checked": "2026-12-23",
     "via": "existing"
   },
   "https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/": {
