@@ -169,7 +169,7 @@ change, not part of this test.
 
 - **Candidates.** Every `data/pending/<id>.json` ever committed, recovered
   from git history (all refs, `--full-history`) of this repository and the
-  pre-cutover development repository archived in the portfolio hub. 193
+  pre-cutover development repository, which is not published. 193
   distinct candidates. The headline test uses the first committed version
   of each, the nightly's output before any triage edit; the last version,
   the state Walker decided on, is the secondary check.
@@ -193,7 +193,7 @@ change, not part of this test.
   GPT-6.1 Terra; see Results). The rest are identical in their first and
   last versions.
 
-Reproduce (the development repository path is local to Walker's machine):
+Reproduce (the development repository is not published):
 
 ```
 python -m tools.auto_approve_backtest collect cands.json <dev-repo> . --first
