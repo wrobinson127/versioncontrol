@@ -115,6 +115,7 @@ def topbar(current: str, base: str = "") -> str:
     return (
         '<header class="topbar">\n'
         f'  <a class="brand" href="{base}index.html" aria-label="Version Control, home">{MARK}<span class="brand-name">Version Control</span></a>\n'
+        '  <a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>\n'
         '  <nav class="topnav" aria-label="Sections">\n'
         f"{links}\n"
         "  </nav>\n"
