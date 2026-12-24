@@ -50,8 +50,7 @@
 
     var oldest = rel[rel.length - 1];
     $("#hm-first").innerHTML = "<b>" + esc(oldest.model_name) + "</b>, <i>" + dayName(oldest.date) + "</i>";
-    $("#hm-src").textContent = "One line per release. Each band is a lab; its height is that lab's releases so far." +
-      " Source: the Version Control record, updated " + D.asOf + ".";
+    $("#hm-src").textContent = "One line per release. The height of a band is that lab's releases so far. Updated " + D.asOf + ".";
 
     /* ---------- the picture: the running total split into one band per lab ---------- */
     var DAY = 864e5, t0 = Date.parse(months[0].k + "-01"), tNow = Date.parse(D.asOf) + DAY;
@@ -59,7 +58,7 @@
     var marks = rel.slice().reverse().map(function (e) { return { e: e, t: Date.parse(e.date) + DAY / 2 }; });
     var labs = CR.ORG_ORDER.filter(function (o) { return marks.some(function (m) { return m.e.org === o; }); });
     var fig = $("#hm-pulse"), plot = $("#hm-plot"), pic = $("#hm-pic"), read = $("#hm-read"), names = $("#hm-labs");
-    var nEl = $("#hm-n"), nl = $("#hm-nl"), last = $("#hm-last"), intro = document.querySelector(".hm-intro"), open = $("#hm-open");
+    var nEl = $("#hm-n"), nl = $("#hm-nl"), when = $("#hm-when"), intro = document.querySelector(".hm-intro"), open = $("#hm-open");
 
     /* a button per lab, beside its band or in a row under the chart: pointing at
        one lifts it, a press holds it and a second press lets it go. While a lab
@@ -149,15 +148,11 @@
       sofar.forEach(function (m) { by[m.e.org]++; });
       nEl.textContent = mine.length.toLocaleString("en-GB");
       nl.textContent = (lab ? CR.ORG_NAMES[lab] + " " : "") + (mine.length === 1 ? "release" : "releases") + (today ? " on record" : " by " + dayName(day(at)));
-      var nw = mine[mine.length - 1];
-      last.innerHTML = nw ? "Newest: <b>" + esc(nw.e.model_name) + "</b>, <i>" + dayName(nw.e.date) + "</i>" : "&nbsp;";
       labs.forEach(function (o) {
         btn[o].lastElementChild.textContent = by[o];
         btn[o].classList.toggle("up", o === up);
         btn[o].setAttribute("aria-pressed", o === held);
       });
-      /* the cue has done its work once someone has moved, or held a lab */
-      if (cur || held) { fig.classList.add("used"); }
       open.hidden = !held;
       if (held) { open.href = "explorer.html?lab=" + held + "&type=release"; open.textContent = "Open in the explorer"; open.setAttribute("aria-label", "Open " + CR.ORG_NAMES[held] + " in the explorer"); }
       /* in the row under the chart, the lifted lab comes into view */
@@ -170,6 +165,12 @@
       veil.setAttribute("x", x.toFixed(1)); veil.setAttribute("width", Math.max(0, edge - x + 1).toFixed(1));
       tl.setAttribute("x1", x); tl.setAttribute("x2", x); tl.setAttribute("y1", top); tl.setAttribute("y2", H + 8);
       dot.setAttribute("x", x - 5.5); dot.setAttribute("y", top - 5.5);
+      /* the handle at the foot of the line: the day being read. A year it
+         covers gives way, as the day names the year. */
+      $("#hm-day").textContent = dayName(day(at));
+      var ww = when.offsetWidth, wl = Math.max(4, Math.min(W - ww - 4, x - ww / 2));
+      when.style.left = wl.toFixed(1) + "px";
+      Array.prototype.forEach.call($("#hm-years").children, function (s) { var l = s.offsetLeft; s.style.visibility = l < wl + ww + 6 && l + s.offsetWidth > wl - 6 ? "hidden" : ""; });
       $("#hm-on").innerHTML = cur ? rect(cur.x - 1.5, cur.y, 3, cur.h, "hm-hot") : "";
       fig.classList.toggle("reading", !!cur);
       var l = marks.filter(inLab(held)), said = nEl.textContent + " " + nl.textContent;
@@ -200,7 +201,7 @@
       var w = read.offsetWidth, h = read.offsetHeight, best = null, cost = 1e9, max = (wide ? edge : W) - w - 12;
       var tries = [[x - w - 14, 0], [x + 14, 30], [x - w / 2, 60]];
       for (var s = 12; across && s <= max; s += 8) { tries.push([s, 90 + Math.abs(s + w / 2 - x)]); }
-      var off = words.concat(firstAt, [{ l: x - 8, t: top - 8, r: x + 8, b: top + 8 }], wide ? [] : textBoxes([nEl, nl, last].concat(held ? [open] : [])));
+      var off = words.concat(firstAt, [{ l: x - 8, t: top - 8, r: x + 8, b: top + 8 }], wide ? [] : textBoxes([nEl, nl].concat(held ? [open] : [])));
       tries.forEach(function (c) {
         var l = Math.max(12, Math.min(max, c[0]));
         for (var y = 4; y <= H - h - 4; y += 6) {
@@ -239,7 +240,7 @@
     function rest() {
       if (resting) { return; }
       unsettle();
-      fig.classList.remove("opening"); cur = null; over = null; resting = true;
+      fig.classList.remove("opening"); cur = null; over = null; resting = true; parked = false;
       glide(tNow, 350, function () { resting = false; });
     }
     /* back to today where a moment or a lab is being read */
@@ -300,7 +301,25 @@
       if (touch) { if (v.hit && v.hit === cur) { go(v.hit); } else { set(v.t, v.m, v.o); } return; }
       if (v.hit) { go(v.hit); } else { hold(v.band === held ? null : v.band); }
     });
-    document.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse" && !plot.contains(ev.target) && reading()) { rest(); } });
+    document.addEventListener("pointerdown", function (ev) { if ((parked || ev.pointerType !== "mouse") && !plot.contains(ev.target) && !when.contains(ev.target) && reading()) { rest(); } });
+
+    /* the handle: a drag moves the line and leaves it where it is let go,
+       until something else on the page is pressed or the pointer enters the chart */
+    var grip = null, parked = false;
+    when.addEventListener("pointerdown", function (ev) {
+      if (ev.button) { return; }
+      grip = ev.clientX - plot.getBoundingClientRect().left - X(at);
+      when.setPointerCapture(ev.pointerId); ev.preventDefault();
+    });
+    when.addEventListener("pointermove", function (ev) {
+      if (grip === null) { return; }
+      var x = ev.clientX - plot.getBoundingClientRect().left - grip, m = null;
+      var t = Math.max(marks[0].t, Math.min(tNow, t0 + (tNow - t0) * x / edge));
+      marks.filter(inLab(held)).forEach(function (k) { if (k.t <= t) { m = k; } });
+      parked = t < tNow;
+      set(t, parked ? m : null, null);
+    });
+    ["pointerup", "pointercancel"].forEach(function (n) { when.addEventListener(n, function () { grip = null; }); });
 
     /* labs */
     /* letting go of a lab lets go of its count too, though the pointer is still there */
