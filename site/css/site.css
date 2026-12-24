@@ -1146,7 +1146,7 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .hm-years span { position: absolute; font-size: 13px; line-height: 16px; color: var(--muted); padding-left: 6px; }
 .hm-years span::before { content: ""; position: absolute; left: 0; top: -8px; height: 22px; border-left: 1px solid var(--control-strong); }
 .hm-when { position: absolute; z-index: 3; left: 0; top: -4px; display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 9px; border-radius: var(--r-ctl); background: var(--text); color: var(--ground); font-size: 13px; line-height: 16px; white-space: nowrap; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.hm-when::after { content: ""; position: absolute; inset: -12px -6px -6px; }
+.hm-when::after { content: ""; position: absolute; inset: -12px -4px -6px; }
 .hm-years .hm-when span { position: static; padding: 0; color: inherit; }
 .hm-years .hm-when span::before { content: none; }
 .hm-when path { fill: none; stroke: currentColor; stroke-width: 1.5; }
