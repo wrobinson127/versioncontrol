@@ -375,8 +375,15 @@
     console.assert(Math.abs(sc.share - D.views.tiles.share_with_system_card) < 0.005, "system card share matches the derived tile");
     if (sc.researched) {
       setTake("t-card", Math.round(100 * sc.share) + "%",
-        "of " + sc.researched + " checked releases came with a system card, the lab's safety report");
+        "of " + sc.researched + " checked releases came with a document called a system card");
     } else { setTake("t-card", null); }
+    /* either document, among releases checked for both */
+    var both = rel.filter(function (e) { return e._disc.system_card !== "not_researched" && e._disc.model_card !== "not_researched"; });
+    var either = both.filter(function (e) { return e._disc.system_card === "disclosed" || e._disc.model_card === "disclosed"; });
+    if (both.length) {
+      setTake("t-either", Math.round(100 * either.length / both.length) + "%",
+        "of " + both.length + " releases checked for both came with a system card or a model card. For this record, nobody graded what these documents say.");
+    } else { setTake("t-either", null); }
 
     /* how often the lab's own number was the higher one is on the
        overview; here, only that so few pairs cannot test the claim */

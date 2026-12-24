@@ -1155,6 +1155,7 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 
 .hm-takes { padding: 64px var(--edge) 0; }
 .hm-tl { display: grid; grid-template-columns: repeat(2, minmax(0, 34ch)); gap: 32px 64px; }
+@media (min-width: 1100px) { .hm-tl { grid-template-columns: repeat(3, minmax(0, 34ch)); } }
 .hm-t { display: flex; flex-direction: column; gap: 12px; }
 .hm-tn { font-size: clamp(44px, 4.4vw, 64px); line-height: 1; font-weight: 420; color: var(--text); letter-spacing: -0.01em; }
 .hm-tn .sk { width: 2.4em; height: 0.8em; }

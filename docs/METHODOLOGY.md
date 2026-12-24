@@ -82,7 +82,7 @@ Every headline number is computed from the published files by a stated rule. Not
 - **Releases per year and per month**: raw counts by date. Revisions are counted separately and left out of release counts.
 - **Open-weights share**: releases with open weights in a calendar year, divided by all releases that year. Availability is on record for every release.
 - **Releases with a paper link, or a system card link**: the number of releases with a link on record for that item.
-- **Percentages**: a percentage of releases with a paper, system card, model card or usage policy on record divides by the releases we have checked for that item, never by all releases. A release we have not checked is not in the denominator. A parameter-count percentage divides by all releases, because those counts come from Epoch AI's data. Each percentage states its denominator.
+- **Percentages**: a percentage of releases with a paper, system card, model card or usage policy on record divides by the releases we have checked for that item, never by all releases. A release we have not checked is not in the denominator. The share with a system card or a model card divides by the releases checked for both. A parameter-count percentage divides by all releases, because those counts come from Epoch AI's data. Each percentage states its denominator.
 
 ## Sources
 
