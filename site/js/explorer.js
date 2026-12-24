@@ -394,6 +394,7 @@
         return;
       }
       var b = ev.target.closest(".rbtn"); if (!b) { return; }
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) { return; }  /* Ctrl+K stays the search shortcut */
       var i = +b.getAttribute("data-i"), page = Math.max(1, Math.floor($("#grid-scroll").clientHeight / RH) - 2);
       var map = { ArrowDown: i + 1, j: i + 1, ArrowUp: i - 1, k: i - 1, PageDown: i + page, PageUp: i - page, Home: 0, End: rows.length - 1 };
       if (ev.key in map) {
