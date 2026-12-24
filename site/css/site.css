@@ -174,6 +174,8 @@ select { padding-right: 24px; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; min-height: 32px; }
 .brand-name { font-weight: 650; font-stretch: 118%; letter-spacing: -0.01em; font-size: 15px; }
+.topbar .byline { display: inline-flex; align-items: center; min-height: 32px; margin-left: -8px; color: var(--muted); font-size: 13px; white-space: nowrap; text-underline-offset: 3px; }
+.topbar .byline:hover { color: var(--text); }
 .mark rect { fill: var(--cell0); }
 .mark .m1 { fill: var(--lv1); } .mark .m2 { fill: var(--lv2); } .mark .m3 { fill: var(--lv3); } .mark .m4 { fill: var(--lv4); }
 .topnav { display: flex; gap: 2px; }
@@ -485,22 +487,25 @@ svg .cmp-over { fill: var(--accent-text); }
 .tabbar { display: none; }
 
 /* ---------- widths ---------- */
+@media (max-width: 1100px) { .search-btn { min-width: 0; } }
 @media (max-width: 1040px) {
-  .search-btn { min-width: 0; }
   .topnav a { padding: 6px 8px; }
 }
 /* the bar fits beside a visible scrollbar at every width */
+@media (max-width: 980px) { .search-more { display: none; } }
 @media (max-width: 960px) { .btn-help { display: none; } }
 @media (max-width: 900px) {
   .brand-name { display: none; }
   .topbar { gap: 12px; }
 }
 @media (max-width: 760px) { .topnav a { padding: 6px; } }
+@media (min-width: 721px) and (max-width: 900px) { .topbar .byline { margin-left: 0; } }
 @media (max-width: 720px) {
   body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   .topbar { padding: 0 16px; gap: 12px; height: 48px; }
   .topnav, .search-btn, .btn-help { display: none; }
   .brand-name { display: inline; }
+  .topbar .byline { display: inline-flex; min-height: 44px; margin-left: 0; }
   .canvas { padding: 14px 16px 28px; }
   .titlerow { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 16px; }
   h1 { font-size: 22px; line-height: 28px; }
@@ -1074,7 +1079,7 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .hm-hero { display: flex; flex-direction: column; min-height: calc(100dvh - 52px); }
 .hm-intro { padding: 18px var(--edge) 22px; }
 .home h1 { font-size: clamp(34px, 6.6cqi, 60px); line-height: 1.05; font-weight: 650; font-stretch: 112%; letter-spacing: -0.03em; text-wrap: balance; }
-.hm-what { margin-top: 4px; font-size: 16px; line-height: 23px; color: var(--muted); max-width: 24.6em; }
+.hm-what { margin-top: 4px; font-size: 16px; line-height: 23px; color: var(--muted); max-width: 30em; }
 .hm-paths { display: flex; align-items: center; gap: 22px; margin-top: 16px; }
 .hm-go { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: var(--r-ctl); background: var(--text); color: var(--ground); font-size: 16px; font-weight: 600; text-decoration: none; transition: background 0.15s; }
 .hm-go:hover { background: var(--accent-text); }
@@ -1131,22 +1136,20 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .hm-end { font-size: 13px; line-height: 18px; color: var(--muted); }
 .hm-end b { color: var(--text); font-weight: 600; }
 .hm-end i { font-style: normal; white-space: nowrap; }
-/* room for a long name on two lines, so nothing moves while the chart is read */
-.hm-total .hm-end { min-height: 36px; }
-/* one line for the cue, then for the held lab's link */
-.hm-slot { display: grid; min-height: 24px; }
-.hm-slot > * { grid-area: 1 / 1; font-size: 14px; line-height: 20px; font-weight: 600; }
-.hm-cue { color: var(--muted); transition: opacity 0.6s; }
-.hm-cue::before { content: "\2194\00a0"; }
-.hm-cue-m { display: none; }
-@media (hover: hover) and (pointer: fine) { .hm-cue-m { display: inline; } .hm-cue-t { display: none; } .hm-labs { scrollbar-width: thin; } }
-.used .hm-cue { opacity: 0; }
+/* one line held for the lab's link, so nothing moves when it appears */
+.hm-slot { min-height: 24px; font-size: 14px; line-height: 20px; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .hm-labs { scrollbar-width: thin; } }
 .hm-open { position: relative; pointer-events: auto; color: var(--text); text-underline-offset: 4px; }
 .hm-open::after { content: ""; position: absolute; inset: -12px 0; }
 .hm-end-l { display: none; }
 .hm-years { grid-area: 2 / 1; position: relative; height: 16px; margin-top: 8px; }
 .hm-years span { position: absolute; font-size: 13px; line-height: 16px; color: var(--muted); padding-left: 6px; }
 .hm-years span::before { content: ""; position: absolute; left: 0; top: -8px; height: 22px; border-left: 1px solid var(--control-strong); }
+.hm-when { position: absolute; z-index: 3; left: 0; top: -4px; display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 9px; border-radius: var(--r-ctl); background: var(--text); color: var(--ground); font-size: 13px; line-height: 16px; white-space: nowrap; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hm-when::after { content: ""; position: absolute; inset: -12px -4px -6px; }
+.hm-years .hm-when span { position: static; padding: 0; color: inherit; }
+.hm-years .hm-when span::before { content: none; }
+.hm-when path { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .hm-src, .chart-src { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
 .hm-pulse .hm-src { grid-area: 4 / 1; margin: 0; padding: 6px var(--edge) 10px; }
 
@@ -1160,7 +1163,7 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .hm-t.gone { display: none; }
 
 /* a short window: the title gives way so the chart shows */
-@media (max-height: 560px) { .home h1 { font-size: clamp(28px, 4.6cqi, 40px); } .hm-what { display: none; } }
+@media (max-height: 560px) { .home h1 { font-size: clamp(28px, 4.6cqi, 40px); } }
 /* names beside the chart, the count on the record's highest point. The title
    may share the chart's cell: it stands where the record is still low. */
 @container hero (min-width: 960px) {
@@ -1177,7 +1180,6 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
   .hm-total { grid-area: 1 / 2 / 2 / 3; align-self: end; justify-self: end; max-width: none; padding: 24px 0 12px; justify-items: end; text-align: right; }
   .hm-n { font-size: clamp(64px, 7.6cqi, 124px); }
   .hm-nl { margin-top: 12px; font-size: 15px; white-space: nowrap; }
-  .hm-total .hm-end { min-height: 18px; }
   .hm-end-l { display: block; grid-area: 2 / 1 / 3 / 2; align-self: end; justify-self: start; margin-bottom: 32px; padding-left: var(--edge); pointer-events: none; }
   .hm-years { grid-area: 3 / 1 / 4 / 4; }
   .hm-pulse .hm-src { grid-area: 3 / 1 / 4 / 4; padding: 34px var(--edge) 10px; }
@@ -1190,7 +1192,8 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
   .hm-tn { font-size: 44px; }
 }
 @media (max-width: 340px) { .topbar { padding: 0 8px; gap: 6px; } .hm-pulse { grid-template-rows: minmax(330px, 1fr) 30px auto auto; } }
-@media (max-width: 720px) and (max-height: 780px) { .hm-n { font-size: 52px; } .hm-what { display: none; } }
+@media (max-width: 720px) { .hm-what { font-size: 15px; } }
+@media (max-width: 720px) and (max-height: 780px) { .hm-n { font-size: 52px; } }
 @media (forced-colors: active) {
   .hm-l { fill: CanvasText; }
   .hm-go { border: 1px solid CanvasText; }
@@ -1200,7 +1203,3 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .pg-data section[aria-labelledby="fields"] .file-table td:first-child { white-space: normal; width: 200px; }
 /* methodology, models kept off the record: a ruling date stays on one line */
 @media (min-width: 1041px) { .pg-method h3 + p + .file-table td:nth-child(3):not(:last-child) { white-space: nowrap; } }
-
-/* room for the longest name, so the opening never moves the chart */
-@media (min-width: 1000px) { .hm-total .hm-end { white-space: nowrap; } }
-@media (min-width: 721px) and (max-width: 999.98px) { .hm-total .hm-end { min-height: 36px; } }

@@ -44,6 +44,7 @@ def test_every_page_names_its_maintainer_and_its_last_update():
     for name in PAGES:
         html = (SITE / name).read_text(encoding="utf-8")
         foot = html[html.index('<footer class="foot">'):]
+        assert '<a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>' in html, name
         assert 'Maintained by <a href="https://walker-robinson.com">Walker Robinson</a>' in foot, name
         assert 'id="foot-update"' in foot, name
         assert "data-theme-toggle" in foot, name

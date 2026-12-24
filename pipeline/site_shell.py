@@ -115,11 +115,12 @@ def topbar(current: str, base: str = "") -> str:
     return (
         '<header class="topbar">\n'
         f'  <a class="brand" href="{base}index.html" aria-label="Version Control, home">{MARK}<span class="brand-name">Version Control</span></a>\n'
+        '  <a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>\n'
         '  <nav class="topnav" aria-label="Sections">\n'
         f"{links}\n"
         "  </nav>\n"
         '  <div class="topact">\n'
-        '    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views">Search models, labs, views</button>\n'
+        '    <button type="button" class="search-btn" data-open-palette aria-label="Search models, labs and views">Search<span class="search-more">&nbsp;models, labs, views</span></button>\n'
         '    <button type="button" class="btn btn-icon btn-help" data-open-help aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>\n'
         "  </div>\n"
         "</header>\n")

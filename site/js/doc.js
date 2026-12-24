@@ -297,7 +297,7 @@
       return '<p class="chg-add"><span>' + entryLink(x.e) + "</span><span>source first read " + esc(x.d) + "</span></p>";
     }), "No entry has been added since the initial build.");
     if (backfill.length) {
-      $("#changes-build").textContent = "The initial build added " + backfill.length + " entries from Epoch AI's dataset, read " + firstRead(backfill[0]) + ".";
+      $("#changes-build").textContent = backfill.length + " entries on record come from the initial build, which a script generated from Epoch AI's dataset, read " + firstRead(backfill[0]) + ".";
     }
   }
 

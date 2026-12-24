@@ -46,7 +46,7 @@ Each night a script watches four independent sources: Epoch AI's models dataset,
 
 Entries reach the record by three paths. We used AI tools on all three, and this is where.
 
-- **The nightly check.** When the script finds a new release, a language model (Claude Haiku) drafts the entry's summary and pulls the lab's stated benchmark numbers from its announcement. Code checks every draft: a number with no source, or with a benchmark name that is not tied to a version, is rejected. Walker Robinson reads and approves every entry before it appears.
+- **The nightly check.** When the script finds a new release, a language model (Claude Haiku) drafts the entry's summary and pulls the lab's stated benchmark numbers from its announcement. Code checks every draft: a number with no source, or with a benchmark name that is not tied to a version, is rejected. Walker Robinson reads and approves every entry found this way before it appears.
 - **The October 2026 catch-up.** Releases from September and October 2026 waited in the review queue while it was stalled. Their entries were drafted with AI tools from the labs' own pages. Every URL was fetched, and Walker Robinson approved each entry.
 - **The record built from Epoch AI's data** (up to its 2026-08-24 release). A script generated these entries from Epoch AI's data. No language model wrote them. Their disclosure links were researched with AI tools, every URL was fetched, and Walker Robinson approved the links. The lab-reported scores on older entries were also found with AI tools from the labs' own pages; each number and its URL was checked and approved the same way. The research evidence is in `docs/evidence/`.
 
@@ -78,6 +78,7 @@ Every headline number is computed from the published files by a stated rule. Not
 - **Gap rule**: when releases from all twelve labs are pooled, a gap counts only between two releases in the same calendar year.
 - **Median gap between releases** (in the published views file): the median number of days between one release and the next, across all twelve labs, over the 365 days before each release. Because it pools twelve labs, it drops to a few days once the record is well populated. Releases on the same day count as a gap of zero. The window runs across year boundaries, but the gap from one year's last release to the next year's first is left out. The story's per-lab gaps count a lab's same-day releases once and do run across years.
 - **Median gap this year** (in the published views file): the median number of days between one release and the next, limited to releases in the current calendar year. A different window, stated where it appears. The story's median for each year uses the same rule.
+- **Pace on the home page**: 365 divided by the number of releases in the 365 days up to the last update, across all twelve labs, rounded to a whole number of days.
 - **Releases per year and per month**: raw counts by date. Revisions are counted separately and left out of release counts.
 - **Open-weights share**: releases with open weights in a calendar year, divided by all releases that year. Availability is on record for every release.
 - **Releases with a paper link, or a system card link**: the number of releases with a link on record for that item.

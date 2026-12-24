@@ -23,7 +23,7 @@ def test_home_loads_its_script():
 
 
 def test_no_count_is_typed_into_the_page():
-    for id_ in ("hm-n", "hm-labs", "hm-first", "hm-last"):
+    for id_ in ("hm-n", "hm-labs", "hm-first", "hm-day"):
         assert not re.search(r"\d", re.sub(r"<[^>]+>", "", _el(id_))), id_
     for id_ in ("t-card", "t-pair"):
         assert not re.search(r"\d", re.sub(r"<[^>]+>", "", _el(id_))), id_
@@ -51,6 +51,11 @@ def test_a_share_shows_how_many_were_checked():
 
 def test_the_home_line_claims_no_more_than_the_scope():
     """Image, video, speech and preview models are out of scope, and entries
-    wait for review, so the page cannot say "every new AI model"."""
+    wait for review, so the page cannot say "every new AI model". The title's
+    pace is true only of twelve labs over the last 365 days, so the line under
+    it says that, at every size."""
     assert "Every new AI model" not in HTML
-    assert "Language and multimodal models from twelve major labs" in HTML
+    assert "The pace at twelve major labs over the past year." in HTML
+    css = (SITE / "css" / "site.css").read_text(encoding="utf-8")
+    assert not re.search(r"\.hm-what \{ display: none", css)
+    assert "Pace on the home page" in (SITE / "methodology.html").read_text(encoding="utf-8")
