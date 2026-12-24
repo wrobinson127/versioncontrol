@@ -1,10 +1,19 @@
 # Version Control
 
-Version Control is a public record of AI model releases from twelve labs since ChatGPT launched on 2022-11-30: when each model shipped, how the public can use it, what it scored on two pinned benchmarks, and which disclosure documents the lab published. A static site renders the record, and a nightly pipeline in this repository finds new releases and queues them for a person to approve.
+Version Control is a public record of AI model releases from twelve labs since ChatGPT, and it shows a new model about every three days over the past year.
 
-Live site: [versioncontrol.walker-robinson.com](https://versioncontrol.walker-robinson.com)
+Live: [versioncontrol.walker-robinson.com](https://versioncontrol.walker-robinson.com)
 
-![The overview: releases per week for each lab since 2023, headline measures and the newest entries](docs/overview.png)
+![The overview page: releases by lab and by week](docs/overview.png)
+
+As of 23 December 2026, the record holds 393 releases. Of 354 releases that were checked, 24% came with a system card, the lab's safety report.
+
+Limits:
+- The record covers twelve labs only.
+- A lab's own score can be compared with an independent score only six times, which is too few to say whether labs overstate.
+- A script generated the older entries from Epoch AI's data. A person approved their disclosure links, not the whole entries.
+
+Walker Robinson specified and checked this project, and AI tools wrote the code.
 
 ## How it works
 
@@ -24,7 +33,7 @@ The full rules, the scope and the known limits are in `docs/METHODOLOGY.md`, whi
 ## Commands
 
 ```
-python -m pytest -q                       # 339 tests
+python -m pytest -q                       # 414 tests
 python -m pipeline.validate               # every entry against the schema and provenance rules
 python -m pipeline.build_story --check    # fail if site/story.html has drifted from the data
 python tools/check_pages.py .             # browser checks on every page (Playwright + Chromium)
