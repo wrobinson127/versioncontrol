@@ -74,7 +74,7 @@
   --accent: #b26a00;
   --accent-text: #965800;
   --ind: #0b7fa6;
-  --ind-text: #0a6f91;
+  --ind-text: #07607e;
   --lab: #c2406a;
   --lab-text: #b0355e;
   --disc-yes: #1a1a18;
@@ -1204,3 +1204,5 @@ code, pre, kbd, samp { font-family: var(--mono); font-stretch: 87.5%; }
 .pg-data section[aria-labelledby="fields"] .file-table td:first-child { white-space: normal; width: 200px; }
 /* methodology, models kept off the record: a ruling date stays on one line */
 @media (min-width: 1041px) { .pg-method h3 + p + .file-table td:nth-child(3):not(:last-child) { white-space: nowrap; } }
+
+@media (max-width: 360px) { .lead .legend .lg-item { white-space: normal; } }  /* the longest key wraps at 320px */
