@@ -459,16 +459,18 @@
     var r = R[1], g = geo[1], s = "", yr = {};
     S.yearly.forEach(function (y) { yr[y.year] = y; });
     s += L(r.x0, g.base + 1, r.x1, g.base + 1, "ax-l");
-    var ly = g.base - Math.ceil(S.prevN / g.c) * g.s;
+    /* The line carries last year's total across to this year. It has no label:
+       the count stands over last year's column. Early in a year last year's
+       count to the same date is below its total, so no line is drawn. */
+    var ly = yr[S.prevY] && S.prevN === yr[S.prevY].releases ? g.base - Math.ceil(S.prevN / g.c) * g.s : null;
     g.cols.forEach(function (c) {
       var y = yr[c.y] || { releases: 0 }, partial = c.y === S.curY;
-      var top = partial ? Math.min(c.top, ly - (narrow ? 22 : 28)) : c.top;
+      var top = partial && ly !== null ? Math.min(c.top, ly) : c.top;
       s += T(c.cx, g.base + (narrow ? 17 : 22), c.y + (partial ? (narrow ? "*" : ", so far") : ""), "ax-t", "middle");
       s += '<g class="call">' + T(c.cx, top - (narrow ? 20 : 26), String(y.releases), "c-big", "middle") + T(c.cx, top - (narrow ? 7 : 9), "releases", "c-b", "middle") + "</g>";
-      if (c.y === S.prevY) {
+      if (c.y === S.prevY && ly !== null) {
         var nxt = g.cols.filter(function (k) { return k.y === S.curY; })[0];
-        s += '<g class="call">' + L(c.x0 - 4, ly, nxt ? nxt.x1 + 4 : c.x1 + 4, ly, "bracket");
-        s += T(nxt ? nxt.cx : c.x1 + 8, ly - 7, narrow ? S.prevN + " in " + S.prevY : S.prevN + " in " + S.prevY + " by " + S.prevCut.slice(5), "c-b", nxt ? "middle" : null) + "</g>";
+        s += '<g class="call">' + L(c.x0 - 4, ly, nxt ? nxt.x1 + 4 : c.x1 + 4, ly, "bracket") + "</g>";
       }
     });
     if (narrow) { s += T(r.x0, r.y1 + 8, "* " + S.curY + " so far, to " + S.asOf, "ax-t"); }
