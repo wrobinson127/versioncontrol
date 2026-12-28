@@ -1,0 +1,26 @@
+{
+  "announcement_url": "https://arxiv.org/abs/2607.02770",
+  "confidence": 1,
+  "date_hint": "2026-07-02",
+  "detected_on": "2026-12-28",
+  "detectors": [
+    "epoch-full"
+  ],
+  "draft_entry": null,
+  "id": "check--google-deepmind--gemma-4-e4b",
+  "model_hints": [
+    "Gemma 4 E4B"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2026-07-02",
+      "detector": "epoch-full",
+      "model_hint": "Gemma 4 E4B",
+      "org": "google-deepmind",
+      "title": "Gemma 4 E4B: in Epoch AI's data, not on the record",
+      "url": "https://arxiv.org/abs/2607.02770"
+    }
+  ],
+  "status": "pending-review"
+}

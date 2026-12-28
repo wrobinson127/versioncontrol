@@ -1,0 +1,26 @@
+{
+  "announcement_url": "https://huggingface.co/deepseek-ai/Janus-1.3B",
+  "confidence": 1,
+  "date_hint": null,
+  "detected_on": "2026-12-28",
+  "detectors": [
+    "hf-license"
+  ],
+  "draft_entry": null,
+  "id": "check--deepseek--janus-1.3b--hf-mit",
+  "model_hints": [
+    "Janus 1.3B"
+  ],
+  "org": "deepseek",
+  "signals": [
+    {
+      "date_hint": null,
+      "detector": "hf-license",
+      "model_hint": "Janus 1.3B",
+      "org": "deepseek",
+      "title": "deepseek--janus-1.3b: the record says 'Open weights (restricted use)', the Hugging Face license tag is 'mit'",
+      "url": "https://huggingface.co/deepseek-ai/Janus-1.3B"
+    }
+  ],
+  "status": "pending-review"
+}
