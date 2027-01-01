@@ -4,13 +4,13 @@
       "sha256": "84dfb2dd0c5f307fbd23d0296df2aacb2218a465b956af2344656333e5d21f55"
     },
     "data/derived/site_meta.json": {
-      "sha256": "ae9aba29723bfb5eb1c1519f32a2a77584d2a75b7127844d65e7c056c26857fe"
+      "sha256": "7610f334c0d27e4a92d2ebfc71215dd71821ff9929400a8da63abe05315cca55"
     },
     "data/derived/views.json.gz": {
-      "sha256": "494aad378f66aeff5dbea68ee68d392a8671fc0e32bc4803f9348079b91797fb"
+      "sha256": "49ae4ceaa281455547921960f0e49bdfdfb6e0e00efebed78e6f2a6b3516a98a"
     }
   },
-  "entry_count": 408,
+  "entry_count": 411,
   "files": {
     "data/entries/2022.json.gz": {
       "count": 2,
@@ -70,7 +70,7 @@
       "sha256": "19f9a6645273c189dd69b860e64a1228835dd8abc4300e64cad0fd6e930f7f5d"
     },
     "data/entries/2024.json.gz": {
-      "count": 97,
+      "count": 98,
       "ids": [
         "deepseek--deepseekmoe-16b",
         "zai--glm-4",
@@ -124,6 +124,7 @@
         "openai--gpt-4o-mini",
         "meta--llama-3.1-405b",
         "mistral--mistral-large-2",
+        "alibaba-qwen--mgte",
         "openai--gpt-4o-aug-2024",
         "alibaba-qwen--qwen2-math-72b",
         "xai--grok-2",
@@ -170,10 +171,10 @@
         "alibaba-qwen--qvq",
         "deepseek--deepseek-v3"
       ],
-      "sha256": "bfc26a1464fdb3e63e623ff54bced5c659513572bca43c89c34da3ab9733afd3"
+      "sha256": "a31011e7f1679c26e089b9f38002bc61732ca66ee0c46532fe6fbfc186411f86"
     },
     "data/entries/2025.json.gz": {
-      "count": 131,
+      "count": 133,
       "ids": [
         "mistral--codestral-25.01",
         "deepseek--deepseek-r1",
@@ -210,6 +211,7 @@
         "meta--llama-4-maverick",
         "google-deepmind--t5gemma-gemma-9b-9b",
         "google-deepmind--txgemma-27b",
+        "moonshot--kimi-vl",
         "openai--gpt-4.1",
         "zai--glm-4-32b-0414",
         "cohere--cohere-embed-4",
@@ -304,10 +306,11 @@
         "mistral--devstral-2-123b",
         "mistral--devstral-small-2",
         "openai--gpt-5.2-pro",
+        "google-deepmind--gemini-3-flash",
         "openai--gpt-5.2-codex",
         "zai--glm-4.7"
       ],
-      "sha256": "0e585f5cbb030cbfa9b4198f75c7017eb7e69705793df340f2999b982e078704"
+      "sha256": "682498131bc01464572f2af26278f12629a8ca96eb513a752759b8e202a3f187"
     },
     "data/entries/2026.json.gz": {
       "count": 135,

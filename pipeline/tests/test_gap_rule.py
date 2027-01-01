@@ -62,4 +62,8 @@ def test_story_and_record_agree_on_every_year():
 def test_current_year_matches_the_derived_tile():
     views = json.loads(gzip.decompress((ROOT / "data" / "derived" / "views.json.gz").read_bytes()))
     year = json.loads((ROOT / "data" / "derived" / "site_meta.json").read_text(encoding="utf-8"))["last_successful_update"][:4]
-    assert _averages([year])[year] == views["tiles"]["average_gap_days_this_year"]
+    tile = views["tiles"]["average_gap_days_this_year"]
+    if sum(d[:4] == year for d in _releases()) < 2:
+        assert tile is None, "a year with fewer than two releases has no gap to average"
+    else:
+        assert _averages([year])[year] == tile

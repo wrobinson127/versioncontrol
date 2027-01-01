@@ -154,6 +154,9 @@ def esc(s):
 
 
 slots = ["2023", "2024", "2025", "2026"]
+# The last year shown is "so far" only while AS_OF is still inside it.
+_RUNNING = AS_OF[:4] == slots[-1]
+_SO_FAR = " so far" if _RUNNING else ""
 _rel_t = [r for r in rel if r["org"] in ro]
 
 # hero line: the first and last complete years on record, read from the data
@@ -322,13 +325,14 @@ PULSE_NOTES = [
     ("2023", f'2023: {yearly["2023"]} releases', "The first full year after ChatGPT. " + _pulse_note("2023")),
     ("2024", f'2024: {yearly["2024"]} releases', _pulse_note("2024")),
     ("2025", f'2025: {yearly["2025"]} releases', _pulse_note("2025")),
-    ("2026", f'2026: {yearly["2026"]} so far', _PARTIAL_NOTE + " " + _pulse_note("2026")),
+    ("2026", f'2026: {yearly["2026"]} {"so far" if _RUNNING else "releases"}',
+     (_PARTIAL_NOTE + " " if _RUNNING else "") + _pulse_note("2026")),
 ]
 TRAJ_NOTES = [
     ("2023", "2023", f"The first {_tn('2023')} independent scores on record; the highest is {_tmax('2023')} on GPQA Diamond."),
     ("2024", "2024", f"{_tn('2024')} scored this year; the highest is {_tmax('2024')}."),
     ("2025", "2025", f"{_tn('2025')} scored this year; the highest is {_tmax('2025')}."),
-    ("2026", "2026", f"{_tn('2026')} scored so far; the highest is {_tmax('2026')}."),
+    ("2026", "2026", f"{_tn('2026')} scored{_SO_FAR or ' this year'}; the highest is {_tmax('2026')}."),
 ]
 
 # ---- disclosure shares: every share states its denominator ----
@@ -368,11 +372,11 @@ def _skew_sentence(sk, what):
 
 
 DPAPER_NOTE = (f"In {_D0}, {byyr_pap[_D0]} of {byyr_pap_res[_D0]} checked releases had a paper on record "
-               f"({_paperpct(_D0)}%). In {_D1} so far, {byyr_pap[_D1]} of {byyr_pap_res[_D1]} "
+               f"({_paperpct(_D0)}%). In {_D1}{_SO_FAR}, {byyr_pap[_D1]} of {byyr_pap_res[_D1]} "
                f"({_paperpct(_D1)}%). Papers can come out weeks after a release, so recent years may rise."
                + (_skew_sentence(_SKEW_PAPER, "the share") if _SKEW_PAPER else ""))
 DPARAM_NOTE = (f"In {_D0}, {byyr_par[_D0]} of {byyr_n[_D0]} releases had a parameter count on record "
-               f"({_parampct(_D0)}%). In {_D1} so far, {byyr_par[_D1]} of {byyr_n[_D1]} ({_parampct(_D1)}%). "
+               f"({_parampct(_D0)}%). In {_D1}{_SO_FAR}, {byyr_par[_D1]} of {byyr_n[_D1]} ({_parampct(_D1)}%). "
                f"Counts reported by others are left out. "
                f"Epoch often adds counts for recent models late, and we have not checked the blanks against the labs' own pages.")
 _sc_dis = defaultdict(int); _sc_res = defaultdict(int)
@@ -486,7 +490,7 @@ _up0, _up1 = _doc_share("usage_policy", _D0), _doc_share("usage_policy", _D1)
 H2 = (f"{_cap(nword(len(_sc_labs_none)))} of the {nword(N_LABS)} labs have no system card on any checked release"
       if _sc_labs_none else "Every lab has a system card on record for at least one checked release")
 STEP2 = (f"<p>{EITHER}</p>"
-         f"<p>Model cards: {_mc0[0]} of {_mc0[1]} checked releases in {_D0} ({_mc0[2]}%), {_mc1[0]} of {_mc1[1]} in {_D1} so far ({_mc1[2]}%). "
+         f"<p>Model cards: {_mc0[0]} of {_mc0[1]} checked releases in {_D0} ({_mc0[2]}%), {_mc1[0]} of {_mc1[1]} in {_D1}{_SO_FAR} ({_mc1[2]}%). "
          f"Usage policies: {_up0[0]} of {_up0[1]} ({_up0[2]}%), then {_up1[0]} of {_up1[1]} ({_up1[2]}%).</p>")
 
 _open_best = max(((score_by_entry[r["entry_id"]], r["date"], r["model_name"]) for r in _rel_t
@@ -550,7 +554,7 @@ def _fig_disclosure():
               f'<text x="{sx(lo) - 8:.1f}" y="{y + 4:.1f}" text-anchor="end" class="f-v">{lo}%</text>'
               f'<text x="{sx(hi) + 8:.1f}" y="{y + 4:.1f}" class="f-v">{hi}%</text>')
     s += (f'<rect x="{l + 4 - 4:.1f}" y="{h - 6 - 4:.1f}" width="8" height="8" class="f-dot-0"/><text x="{l + 12}" y="{h - 2}" class="f-ax">{_D0}</text>'
-          f'<rect x="{l + 64 - 4:.1f}" y="{h - 6 - 4:.1f}" width="8" height="8" class="f-dot-1"/><text x="{l + 72}" y="{h - 2}" class="f-ax">{_D1} so far</text>')
+          f'<rect x="{l + 64 - 4:.1f}" y="{h - 6 - 4:.1f}" width="8" height="8" class="f-dot-1"/><text x="{l + 72}" y="{h - 2}" class="f-ax">{_D1}{_SO_FAR}</text>')
     label = (f"Shares in {_D0} and {_D1}: paper {_paperpct(_D0)}% then {_paperpct(_D1)}% of checked releases; "
              f"parameter count {_parampct(_D0)}% then {_parampct(_D1)}% of all releases; "
              f"system card {_scpct(_D0)}% then {_scpct(_D1)}% of checked releases.")
