@@ -1112,5 +1112,77 @@
     "urls": [
       "https://www.kimi.com/capabilities/3d-game-creator"
     ]
+  },
+  {
+    "id": "openai--gpt-6.2-cyber",
+    "reason": "The public can't use this model. OpenAI's page says \"Your API organization needs Daybreak Red and approval for GPT-6.2 Cyber\". Precedent: the 2026-12-23 exclusion of openai--gpt-5.6-cyber.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://openrouter.ai/openai/gpt-6.2-cyber"
+    ]
+  },
+  {
+    "id": "google-deepmind--gemma-3-qat",
+    "reason": "Quantized copy of Gemma 3, from the same post as google-deepmind--gemma-3-qat-27b, which was removed on 2026-12-23 because we don't count quantized copies.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/"
+    ]
+  },
+  {
+    "id": "meta--incoder",
+    "reason": "The same model as meta--incoder-6.7b, removed on 2026-12-24 because the paper came out before the record starts on 2022-11-30.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://arxiv.org/abs/2204.05999"
+    ]
+  },
+  {
+    "id": "meta--toolformer",
+    "reason": "Research paper. Epoch lists no access class, and the paper's arXiv page announces no weights or API. Precedent: anthropic--anthropic-lm.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://arxiv.org/abs/2302.04761"
+    ]
+  },
+  {
+    "id": "google-deepmind--datarater-test-model",
+    "reason": "Research paper on a method for choosing training data; this is a model trained to test it. Epoch lists no access class, and the arXiv page announces no weights or API. Precedent: anthropic--anthropic-lm.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://arxiv.org/abs/2505.17895"
+    ]
+  },
+  {
+    "id": "check--google-deepmind--gemma-4-e4b",
+    "reason": "The record stands. Gemma 4 E4B is a size announced in the same post as Gemma 4 26B A4B and 31B IT, both on record, and the methodology counts sizes announced together as one release. The same answer covers Gemma 4 E2B. Precedent: google-deepmind--medgemma-2-e4b.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://arxiv.org/abs/2607.02770"
+    ]
+  },
+  {
+    "id": "check--google-deepmind--gemma-4-31b-it-qat",
+    "reason": "The record stands. Rejected on 2026-12-23 as google-deepmind--gemma-4-it-qat, same URL: quantized checkpoints of models already on record.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/"
+    ]
+  },
+  {
+    "id": "check--deepseek--janus-1.3b--hf-mit",
+    "reason": "The record stands. The model card says \"The use of Janus models is subject to DeepSeek Model License\"; the MIT license covers the code.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://huggingface.co/deepseek-ai/Janus-1.3B"
+    ]
+  },
+  {
+    "id": "check--deepseek--janus-pro-7b--hf-mit",
+    "reason": "The record stands. The model card says \"The use of Janus-Pro models is subject to DeepSeek Model License\"; the MIT license covers the code.",
+    "rejected_on": "2027-01-01",
+    "urls": [
+      "https://huggingface.co/deepseek-ai/Janus-Pro-7B"
+    ]
   }
 ]
