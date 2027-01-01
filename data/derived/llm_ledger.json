@@ -29,6 +29,12 @@
       "input_tokens": 280805,
       "output_tokens": 110762,
       "usd": 0.083463
+    },
+    "2027-01": {
+      "calls": 1,
+      "input_tokens": 7237,
+      "output_tokens": 6197,
+      "usd": 0.003822
     }
   }
 }

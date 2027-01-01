@@ -1,0 +1,164 @@
+{
+  "announcement_url": "https://x.ai/news/grok-5",
+  "confidence": 2,
+  "date_hint": "2026-12-31",
+  "detected_on": "2027-01-01",
+  "detectors": [
+    "epoch",
+    "html_diff"
+  ],
+  "draft_entry": {
+    "availability_class": "public_api",
+    "benchmarks": [],
+    "date": "2026-12-31",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2027-01-01",
+      "source_url": "https://x.ai/news/grok-5"
+    },
+    "model_name": "Grok 5",
+    "organization": "None",
+    "review_note": "the lab page mentions Artificial Analysis: check each benchmark figure's footnote before approving it as LAB_REPORTED.",
+    "summary": "The announcement reports that Grok 5 launched in beta on 2026-12-31, with beta access requested through the lab and API pricing stated for the beta period. The lab reports benchmark results for Grok 5 Beta against Grok 4.7, Claude Opus 5.6, Claude Opus 5.5, GPT-6.3 Astra, and Gemini 4 Neon. It also reports safety evaluation figures, a 1.8 trillion parameter architecture, and serving throughput of 5x more tokens per GPU than Grok 4.7.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "AA Intelligence Index v5.1.1",
+        "value": "60"
+      },
+      {
+        "benchmark_as_stated": "GDPx 1.0",
+        "value": "30%"
+      },
+      {
+        "benchmark_as_stated": "CodeBench 4.1",
+        "value": "67.5%"
+      },
+      {
+        "benchmark_as_stated": "TeslaBench",
+        "value": "85.3%"
+      },
+      {
+        "benchmark_as_stated": "SWE-Marathon v1.2",
+        "value": "85.0%"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench 4.1",
+        "value": "67.7%"
+      },
+      {
+        "benchmark_as_stated": "FrontierSWE V2",
+        "value": "71.9%"
+      },
+      {
+        "benchmark_as_stated": "FrontierRSI v1.2 (max 150)",
+        "value": "83.44"
+      },
+      {
+        "benchmark_as_stated": "APEX-Agents",
+        "value": "84.0%"
+      },
+      {
+        "benchmark_as_stated": "OfficeQA Pro V2",
+        "value": "78.9%"
+      },
+      {
+        "benchmark_as_stated": "AA-Briefcase v1.1 (Elo)",
+        "value": "1822"
+      },
+      {
+        "benchmark_as_stated": "DAYJOB: Finance",
+        "value": "51.7%"
+      },
+      {
+        "benchmark_as_stated": "DeepFinance",
+        "value": "63.1%"
+      },
+      {
+        "benchmark_as_stated": "Harvey LAB 2.0 (Elo)",
+        "value": "2186"
+      },
+      {
+        "benchmark_as_stated": "LatchBio Suite",
+        "value": "45.1%"
+      },
+      {
+        "benchmark_as_stated": "BenchBench-Protocols",
+        "value": "64.3%"
+      },
+      {
+        "benchmark_as_stated": "Terminal-Bench-Science",
+        "value": "78.6%"
+      },
+      {
+        "benchmark_as_stated": "HLE-Diamond",
+        "value": "60.2%"
+      },
+      {
+        "benchmark_as_stated": "DeepCVE",
+        "value": "58.1%"
+      },
+      {
+        "benchmark_as_stated": "SpaceX GNC Eval",
+        "value": "94.8% at 122k tokens"
+      },
+      {
+        "benchmark_as_stated": "BioUseBench Dual-use refusal (higher is better)",
+        "value": "92.9%"
+      },
+      {
+        "benchmark_as_stated": "CBRN / weapons refusals (Autointent-Bio) Bio refusal recall (higher is better)",
+        "value": "100.0%"
+      },
+      {
+        "benchmark_as_stated": "LatchBio BioSecBench BioSecBench Redteam Refusal (higher is better)",
+        "value": "90.6%"
+      },
+      {
+        "benchmark_as_stated": "BioSecBench-Surveillance (pass rate)",
+        "value": "53.3%"
+      },
+      {
+        "benchmark_as_stated": "BioSecBench-Function (pass rate)",
+        "value": "52.3%"
+      }
+    ]
+  },
+  "id": "xai--grok-5",
+  "model_hints": [
+    "Grok 5"
+  ],
+  "org": "xai",
+  "signals": [
+    {
+      "date_hint": null,
+      "detector": "html_diff",
+      "model_hint": "Grok 5",
+      "org": "xai",
+      "title": "Read post : Introducing Grok 5",
+      "url": "https://x.ai/news/grok-5"
+    },
+    {
+      "date_hint": null,
+      "detector": "html_diff",
+      "model_hint": "Grok 5",
+      "org": "xai",
+      "title": "Grok 5 Dec 2026",
+      "url": "https://x.ai/news/grok-5"
+    },
+    {
+      "date_hint": "2026-12-31",
+      "detector": "epoch",
+      "model_hint": "Grok 5",
+      "org": "xai",
+      "title": "Grok 5",
+      "url": "https://spacexsi.com/news/grok-5"
+    }
+  ],
+  "status": "pending-review"
+}
