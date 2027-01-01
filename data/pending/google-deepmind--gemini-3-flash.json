@@ -1,0 +1,26 @@
+{
+  "announcement_url": null,
+  "confidence": 1,
+  "date_hint": "2025-12-17",
+  "detected_on": "2026-12-24",
+  "detectors": [
+    "epoch"
+  ],
+  "draft_entry": null,
+  "id": "google-deepmind--gemini-3-flash",
+  "model_hints": [
+    "Gemini 3 Flash"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2025-12-17",
+      "detector": "epoch",
+      "model_hint": "Gemini 3 Flash",
+      "org": "google-deepmind",
+      "title": "Gemini 3 Flash",
+      "url": null
+    }
+  ],
+  "status": "pending-review"
+}

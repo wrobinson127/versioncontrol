@@ -1,0 +1,50 @@
+{
+  "announcement_url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/",
+  "confidence": 1,
+  "date_hint": "2025-04-18",
+  "detected_on": "2026-12-24",
+  "detectors": [
+    "epoch"
+  ],
+  "draft_entry": {
+    "availability_class": "open_weights",
+    "benchmarks": [],
+    "date": "2025-04-18",
+    "disclosure_links": {
+      "model_card": "NOT_DISCLOSED",
+      "paper": "NOT_DISCLOSED",
+      "system_card": "NOT_DISCLOSED",
+      "usage_policy": "NOT_DISCLOSED"
+    },
+    "extraction": {
+      "model": "claude-haiku-5-5",
+      "retrieval_date": "2026-12-24",
+      "source_url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/"
+    },
+    "model_name": "Gemma 3 QAT Models",
+    "organization": "Google",
+    "summary": "Google announces Gemma 3 QAT Models, quantization-aware trained versions of its Gemma 3 open models, dated April 18, 2025. Google reports reduced VRAM needed to load model weights, for example from 54 GB to 14.1 GB for Gemma 3 27B at int4. Google reports a 54% reduction in perplexity drop when quantizing to Q4_0, measured with llama.cpp perplexity evaluation. The official int4 and Q4_0 checkpoints are available on Hugging Face and Kaggle, with support in Ollama, LM Studio, MLX, Gemma.cpp, and llama.cpp.",
+    "unpinned_claims": [
+      {
+        "benchmark_as_stated": "llama.cpp perplexity evaluation",
+        "value": "54%"
+      }
+    ]
+  },
+  "id": "google-deepmind--gemma-3-qat",
+  "model_hints": [
+    "Gemma 3 QAT 1B"
+  ],
+  "org": "google-deepmind",
+  "signals": [
+    {
+      "date_hint": "2025-04-18",
+      "detector": "epoch",
+      "model_hint": "Gemma 3 QAT 1B",
+      "org": "google-deepmind",
+      "title": "Gemma 3 QAT 1B",
+      "url": "https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/"
+    }
+  ],
+  "status": "pending-review"
+}
